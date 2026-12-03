@@ -1,0 +1,271 @@
+{
+  "passed": true,
+  "dist_binary_count": 22,
+  "dist_binaries": [
+    {
+      "name": "stat_client-general-linux-386",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-386",
+      "bytes": 6365368,
+      "mib": 6.07,
+      "sha256": "e9b1e08f1858b8d0f93d1cf9de203e07a19979284f053efac340077db0c091bd",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-general-linux-amd64",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-amd64",
+      "bytes": 6570168,
+      "mib": 6.27,
+      "sha256": "c6a8acb765664e067a57474133e9545d45570c37718cd46fbb203f64fbc6f8dc",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-general-linux-amd64-upx",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-amd64-upx",
+      "bytes": 2078876,
+      "mib": 1.98,
+      "sha256": "ac53f2b5370817537e1f0b481fe10c5bc294a361b8ee7d279b3e9ef868a10830",
+      "is_upx": true,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-general-linux-arm64",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-arm64",
+      "bytes": 6160568,
+      "mib": 5.88,
+      "sha256": "8d0a98426d152089fcd3f0b837cb4026e0f6369889c492efa3bb3fd5622a58ff",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-general-linux-armv5",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-armv5",
+      "bytes": 6488248,
+      "mib": 6.19,
+      "sha256": "a1e9eb338379e39b71c783c2cd0c63abd2dbd04486c4a7c04c8d887843582fee",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-general-linux-armv7",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-armv7",
+      "bytes": 6488248,
+      "mib": 6.19,
+      "sha256": "6762693c9b0ab93cb797a58310759d6b53a67fd6a6016e66963c3833c3d97ddf",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-general-linux-mips-softfloat",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-mips-softfloat",
+      "bytes": 7274711,
+      "mib": 6.94,
+      "sha256": "9a92a27226e90738d4414847b231dd0ec468a7271b5241c28849e4db471979e7",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-general-linux-mips64le-softfloat",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-mips64le-softfloat",
+      "bytes": 7143608,
+      "mib": 6.81,
+      "sha256": "07e381e6c186175fa0607ceb4c2c6671d737caf756491b906897bcaa9c2e4d84",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-general-linux-mipsle-softfloat",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-mipsle-softfloat",
+      "bytes": 7274711,
+      "mib": 6.94,
+      "sha256": "3422951c9459de47aa6e7757ad7f326af90225294a3eacb337ed48a8e7652e59",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-general-linux-mipsle-softfloat-upx",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-mipsle-softfloat-upx",
+      "bytes": 1795376,
+      "mib": 1.71,
+      "sha256": "0d69b5469d32980beb38a642313690949acd163c8639903d0ff0410705776fcc",
+      "is_upx": true,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-general-linux-riscv64",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-riscv64",
+      "bytes": 6291640,
+      "mib": 6.0,
+      "sha256": "8ff345cfdb3a02953a07a8644c00ecf799ffb306e44079e1225bbbddcea2479b",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-386",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-386",
+      "bytes": 6545592,
+      "mib": 6.24,
+      "sha256": "2fb192e760127ab86679f32b388bcde8b5f0e1c9f95292948eb2800dba87438c",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-amd64",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-amd64",
+      "bytes": 6754488,
+      "mib": 6.44,
+      "sha256": "24f145226582782cea1b74de9408c5487a2a3c3462be15ed75da4ed20e894e9d",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-amd64-upx",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-amd64-upx",
+      "bytes": 2197564,
+      "mib": 2.1,
+      "sha256": "e1a26a31819f06454266b3911113c2e3c817dbdf9ce71176a1f040d63b5fc8db",
+      "is_upx": true,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-arm64",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-arm64",
+      "bytes": 6422712,
+      "mib": 6.13,
+      "sha256": "76bf7847e6786a7e50a8f1f262f5a58915d7e48a233d422f20f442cd70ff216e",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-armv5",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-armv5",
+      "bytes": 6619320,
+      "mib": 6.31,
+      "sha256": "939007ecbad25aa83c59480df9220984436b5afee8dbc57726266504df7e2141",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-armv7",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-armv7",
+      "bytes": 6619320,
+      "mib": 6.31,
+      "sha256": "2d882cf8d52ab3549da83f8ddbfa052ebab35922f83f96c71c05ac7b7c7c0dd7",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-mips-softfloat",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-mips-softfloat",
+      "bytes": 7405783,
+      "mib": 7.06,
+      "sha256": "2a212edce4d44f7fe6fc7aa51c9db623f88b2e4d6ba90e762c0fc7f674b9779a",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-mips64le-softfloat",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-mips64le-softfloat",
+      "bytes": 7405752,
+      "mib": 7.06,
+      "sha256": "7a78d6a13bfd2867c29350c9dc063de9cb6801442f1350a0e2e76056c51f732b",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-mipsle-softfloat",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-mipsle-softfloat",
+      "bytes": 7405783,
+      "mib": 7.06,
+      "sha256": "1d315dbd708c740f7f06c6a0d83fce7910fbd502a4bc54d1aede31af6a76bc79",
+      "is_upx": false,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-mipsle-softfloat-upx",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-mipsle-softfloat-upx",
+      "bytes": 1915752,
+      "mib": 1.83,
+      "sha256": "9b4ae759ca8f413e9280c07c00daf01890f8ce544b941261a6e4edc3cf3d2585",
+      "is_upx": true,
+      "source": "dist"
+    },
+    {
+      "name": "stat_client-router-linux-riscv64",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-riscv64",
+      "bytes": 6488248,
+      "mib": 6.19,
+      "sha256": "cf5ea90ea3dd5c90d0598725418775e7ca26d717cbb392b445aca97754626365",
+      "is_upx": false,
+      "source": "dist"
+    }
+  ],
+  "amd64_upx_controls": {
+    "source": "dist",
+    "general": {
+      "name": "stat_client-general-linux-amd64-upx",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-amd64-upx",
+      "bytes": 2078876,
+      "mib": 1.98,
+      "sha256": "ac53f2b5370817537e1f0b481fe10c5bc294a361b8ee7d279b3e9ef868a10830",
+      "is_upx": true,
+      "source": "dist"
+    },
+    "router": {
+      "name": "stat_client-router-linux-amd64-upx",
+      "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-amd64-upx",
+      "bytes": 2197564,
+      "mib": 2.1,
+      "sha256": "e1a26a31819f06454266b3911113c2e3c817dbdf9ce71176a1f040d63b5fc8db",
+      "is_upx": true,
+      "source": "dist"
+    }
+  },
+  "upstream_binaries": {
+    "rust_x86_64_raw": {
+      "name": "stat_client_rust_x86_64",
+      "path": "/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64",
+      "bytes": 9363512,
+      "mib": 8.93,
+      "sha256": "6fb3d0fd9a6a05b12a8b59fcc6b7a3c252b6ac458f819fab9a50d8c29b24b220"
+    },
+    "rust_x86_64_upx": {
+      "name": "stat_client_rust_x86_64_upx",
+      "path": "/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx",
+      "bytes": 2305988,
+      "mib": 2.2,
+      "sha256": "1724a0d86f90a909400ea8503eaeaae31ef4e51c96918064621b1dd4685168c8"
+    },
+    "stat_server_v181": {
+      "name": "stat_server",
+      "path": "/home/antigravity/upstream_ref/bin/stat_server",
+      "bytes": 3431992,
+      "mib": 3.27,
+      "sha256": "67561219323a414f2c3ba9117d1d2383be48a161d724d637ef7fc8309812f128"
+    }
+  },
+  "m4_stripped_rust_control_reference": {
+    "source": "/home/antigravity/upstream_ref/UPSTREAM_RUST_MT7620_EXPERIMENT.md",
+    "rust_x86_64_stripped_raw_bytes": 7662776,
+    "rust_x86_64_stripped_raw_mib": 7.31,
+    "rust_x86_64_stripped_upx_bytes": 2105344,
+    "rust_x86_64_stripped_upx_mib": 2.01,
+    "note": "Ephemeral strip control from M4 for fair comparison against Go -ldflags='-s -w' alongside unmodified upstream Rust release artifacts."
+  },
+  "comparisons": {
+    "rust_x86_64_upx_vs_raw_pct": 24.63,
+    "go_general_amd64_upx_vs_raw_pct": 31.64,
+    "go_router_amd64_upx_vs_raw_pct": 32.53,
+    "go_general_mipsle_upx_vs_raw_pct": 24.68,
+    "go_router_mipsle_upx_vs_raw_pct": 25.87,
+    "go_general_amd64_raw_vs_rust_raw_pct": 70.17,
+    "go_router_amd64_raw_vs_rust_raw_pct": 72.14,
+    "go_general_amd64_upx_vs_rust_upx_pct": 90.15,
+    "go_router_amd64_upx_vs_rust_upx_pct": 95.3,
+    "mt7620_router_upx_under_4mib": true,
+    "mt7620_router_raw_under_12mib": true,
+    "mt7620_router_upx_lt_raw": true,
+    "mt7620_general_upx_lt_raw": true
+  }
+}

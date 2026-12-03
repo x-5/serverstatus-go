@@ -1,0 +1,50 @@
+=== MT7620 Soft-Float Binary Audit ===
+Tools: readelf=mipsel-linux-gnu-readelf objdump=mipsel-linux-gnu-objdump qemu=/usr/bin/qemu-mipsel (-cpu 24KEc) min_insns=1000
+
+[1] Auditing: /home/antigravity/stat_client_go/dist/stat_client-router-linux-mipsle-softfloat
+  Info: size=7405783 bytes (7.06 MiB), packed_upx=0
+  [PASS] ELF header: ELF32 little-endian MIPS
+  [PASS] MIPS e_flags valid for MT7620:   Flags:                             0x50001004, cpic, o32, mips32
+  [PASS] PT_LOAD present
+  [PASS] PT_INTERP absent (100% static)
+  [PASS] PT_DYNAMIC absent on raw binary
+  [PASS] MIPS ABI flags confirm Soft float (zero hard-float ABI)
+  [PASS] Full objdump -d scan clean: total_instructions=1009982 cop1_violations=0
+  [PASS] QEMU (-cpu 24KEc) --version OK: stat_client 1.8.2-go (edition=router, commit=nogit, built=2026-12-03T06:59:12Z, go1.24.3, linux/mipsle)
+  [PASS] QEMU (-cpu 24KEc) --sys-info OK (OS Arch=mips, sys_id=f53a8da7ac83d7e066ad9799f40c3614)
+
+[2] Auditing: /home/antigravity/stat_client_go/dist/stat_client-general-linux-mipsle-softfloat
+  Info: size=7274711 bytes (6.94 MiB), packed_upx=0
+  [PASS] ELF header: ELF32 little-endian MIPS
+  [PASS] MIPS e_flags valid for MT7620:   Flags:                             0x50001004, cpic, o32, mips32
+  [PASS] PT_LOAD present
+  [PASS] PT_INTERP absent (100% static)
+  [PASS] PT_DYNAMIC absent on raw binary
+  [PASS] MIPS ABI flags confirm Soft float (zero hard-float ABI)
+  [PASS] Full objdump -d scan clean: total_instructions=1009002 cop1_violations=0
+  [PASS] QEMU (-cpu 24KEc) --version OK: stat_client 1.8.2-go (edition=general, commit=nogit, built=2026-12-03T06:59:12Z, go1.24.3, linux/mipsle)
+  [PASS] QEMU (-cpu 24KEc) --sys-info OK (OS Arch=mips, sys_id=f53a8da7ac83d7e066ad9799f40c3614)
+
+[3] Auditing: /home/antigravity/stat_client_go/dist/stat_client-router-linux-mipsle-softfloat-upx
+  Info: size=1915752 bytes (1.83 MiB), packed_upx=1
+  [PASS] ELF header: ELF32 little-endian MIPS
+  [PASS] MIPS e_flags valid for MT7620:   Flags:                             0x50001004, cpic, o32, mips32
+  [PASS] PT_LOAD present
+  [PASS] PT_INTERP absent (100% static)
+  [PASS] UPX integrity check passed (upx -t)
+  [PASS] UPX shrinkage verified: 1915752 B < 7405783 B (25.87% of raw)
+  [PASS] QEMU (-cpu 24KEc) --version OK: stat_client 1.8.2-go (edition=router, commit=nogit, built=2026-12-03T06:59:12Z, go1.24.3, linux/mipsle)
+  [PASS] QEMU (-cpu 24KEc) --sys-info OK (OS Arch=mips, sys_id=f53a8da7ac83d7e066ad9799f40c3614)
+
+[4] Auditing: /home/antigravity/stat_client_go/dist/stat_client-general-linux-mipsle-softfloat-upx
+  Info: size=1795376 bytes (1.71 MiB), packed_upx=1
+  [PASS] ELF header: ELF32 little-endian MIPS
+  [PASS] MIPS e_flags valid for MT7620:   Flags:                             0x50001004, cpic, o32, mips32
+  [PASS] PT_LOAD present
+  [PASS] PT_INTERP absent (100% static)
+  [PASS] UPX integrity check passed (upx -t)
+  [PASS] UPX shrinkage verified: 1795376 B < 7274711 B (24.68% of raw)
+  [PASS] QEMU (-cpu 24KEc) --version OK: stat_client 1.8.2-go (edition=general, commit=nogit, built=2026-12-03T06:59:12Z, go1.24.3, linux/mipsle)
+  [PASS] QEMU (-cpu 24KEc) --sys-info OK (OS Arch=mips, sys_id=f53a8da7ac83d7e066ad9799f40c3614)
+
+=== Audit Summary: 4/4 binaries PASSED ===

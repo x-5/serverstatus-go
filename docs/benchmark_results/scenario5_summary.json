@@ -1,0 +1,306 @@
+{
+  "passed": true,
+  "errors": [],
+  "host_proc_mounts_snapshot": "/home/antigravity/stat_client_go/docs/benchmark_results/scenario5_proc_mounts.txt",
+  "clients": {
+    "rust_x86_64_default": {
+      "host": "s5_rust_default",
+      "hdd_total_mib": 100220,
+      "hdd_used_mib": 22687,
+      "disk_count": 4,
+      "mount_points": [
+        "/overlay",
+        "/var/lib/docker",
+        "/var/lib/containerd",
+        "/var/lib/disk-mounts"
+      ],
+      "disks": [
+        {
+          "name": "/dev/vda",
+          "mp": "/overlay",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/docker",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/containerd",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/disk-mounts",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        }
+      ],
+      "has_root_overlay": false,
+      "ratio_vs_baseline": 1.0
+    },
+    "go_general_amd64_default": {
+      "host": "s5_go_general_default",
+      "hdd_total_mib": 100220,
+      "hdd_used_mib": 22687,
+      "disk_count": 4,
+      "mount_points": [
+        "/overlay",
+        "/var/lib/docker",
+        "/var/lib/containerd",
+        "/var/lib/disk-mounts"
+      ],
+      "disks": [
+        {
+          "name": "/dev/vda",
+          "mp": "/overlay",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/docker",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/containerd",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/disk-mounts",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        }
+      ],
+      "has_root_overlay": false,
+      "ratio_vs_baseline": 1.0
+    },
+    "go_router_amd64_default": {
+      "host": "s5_go_router_default",
+      "hdd_total_mib": 100220,
+      "hdd_used_mib": 22687,
+      "disk_count": 5,
+      "mount_points": [
+        "/overlay",
+        "/",
+        "/var/lib/docker",
+        "/var/lib/containerd",
+        "/var/lib/disk-mounts"
+      ],
+      "disks": [
+        {
+          "name": "/dev/vda",
+          "mp": "/overlay",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "overlay",
+          "mp": "/",
+          "fs": "overlay",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/docker",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/containerd",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/disk-mounts",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        }
+      ],
+      "has_root_overlay": true,
+      "ratio_vs_baseline": 1.0
+    },
+    "go_router_mipsle_default": {
+      "host": "s5_go_router_mips_default",
+      "hdd_total_mib": 100220,
+      "hdd_used_mib": 22687,
+      "disk_count": 5,
+      "mount_points": [
+        "/overlay",
+        "/",
+        "/var/lib/docker",
+        "/var/lib/containerd",
+        "/var/lib/disk-mounts"
+      ],
+      "disks": [
+        {
+          "name": "/dev/vda",
+          "mp": "/overlay",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "overlay",
+          "mp": "/",
+          "fs": "overlay",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/docker",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/containerd",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/disk-mounts",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        }
+      ],
+      "has_root_overlay": true,
+      "ratio_vs_baseline": 1.0
+    },
+    "go_general_amd64_plus_overlay": {
+      "host": "s5_go_general_plus_overlay",
+      "hdd_total_mib": 200441,
+      "hdd_used_mib": 45375,
+      "disk_count": 5,
+      "mount_points": [
+        "/overlay",
+        "/",
+        "/var/lib/docker",
+        "/var/lib/containerd",
+        "/var/lib/disk-mounts"
+      ],
+      "disks": [
+        {
+          "name": "/dev/vda",
+          "mp": "/overlay",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "overlay",
+          "mp": "/",
+          "fs": "overlay",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/docker",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/containerd",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        },
+        {
+          "name": "/dev/vda",
+          "mp": "/var/lib/disk-mounts",
+          "fs": "ext4",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        }
+      ],
+      "has_root_overlay": true,
+      "ratio_vs_baseline": 2.0
+    },
+    "go_general_amd64_only_overlay": {
+      "host": "s5_go_general_only_overlay",
+      "hdd_total_mib": 100220,
+      "hdd_used_mib": 22687,
+      "disk_count": 1,
+      "mount_points": [
+        "/"
+      ],
+      "disks": [
+        {
+          "name": "overlay",
+          "mp": "/",
+          "fs": "overlay",
+          "total": "97.87G",
+          "used": "22.16G",
+          "free": "75.72G"
+        }
+      ],
+      "has_root_overlay": true,
+      "ratio_vs_baseline": 1.0
+    }
+  },
+  "m2_openwrt_padavan_unit_citations": {
+    "source": "/home/antigravity/stat_client_go/internal/collector/collector_test.go:451-704",
+    "test_name": "TestDiskOpenWrtAndPadavanDeduplication",
+    "cases": [
+      "openwrt_nor_jffs2_dedup (4/1 MiB, 3 disks: / overlay + /overlay jffs2 + /rom squashfs)",
+      "openwrt_nand_ubifs_plus_usb (1088/268 MiB, 4 disks incl. USB /mnt/usb ext4 on /dev/sda1)",
+      "openwrt_extroot_and_backing_device_bind_mount (150/25 MiB, zero extroot double-count)",
+      "padavan_squashfs_root_not_over_deduped (514/113 MiB, 3 disks)",
+      "openwrt_shadowed_non_overlay_root_and_bind_mount_no_double_count (10/3 MiB, 2 visible disks; shadowed /dev/root squashfs excluded)"
+    ]
+  }
+}

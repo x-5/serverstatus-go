@@ -1,0 +1,336 @@
+================================================================
+=== SECTION: raw_sha256_before_upx ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:47Z
+CWD: /home/antigravity
+COMMAND: sha256sum /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+=== STDOUT+STDERR (VERBATIM) ===
+6fb3d0fd9a6a05b12a8b59fcc6b7a3c252b6ac458f819fab9a50d8c29b24b220  /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:47Z
+
+================================================================
+=== SECTION: upx_pack_x86_64_client ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:47Z
+CWD: /home/antigravity
+COMMAND: upx --best --lzma -o /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+=== STDOUT+STDERR (VERBATIM) ===
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2024
+UPX 4.2.2       Markus Oberhumer, Laszlo Molnar & John Reiser    Jan 3rd 2024
+
+        File size         Ratio      Format      Name
+   --------------------   ------   -----------   -----------
+   9363512 ->   2305988   24.63%   linux/amd64   stat_client_rust_x86_64_upx
+
+Packed 1 file.
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 8
+TIMESTAMP_UTC_END: 2026-12-02T19:41:55Z
+
+================================================================
+=== SECTION: raw_sha256_after_upx ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:55Z
+CWD: /home/antigravity
+COMMAND: sha256sum /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+=== STDOUT+STDERR (VERBATIM) ===
+6fb3d0fd9a6a05b12a8b59fcc6b7a3c252b6ac458f819fab9a50d8c29b24b220  /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:55Z
+
+================================================================
+=== SECTION: exact_byte_sizes ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:55Z
+CWD: /home/antigravity
+COMMAND: stat -c %s %n /home/antigravity/upstream_ref/bin/stat_server /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx
+=== STDOUT+STDERR (VERBATIM) ===
+16827192 /home/antigravity/upstream_ref/bin/stat_server
+9363512 /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+2305988 /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:55Z
+
+================================================================
+=== SECTION: sha256sums ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:55Z
+CWD: /home/antigravity
+COMMAND: sha256sum /home/antigravity/upstream_ref/bin/stat_server /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx
+=== STDOUT+STDERR (VERBATIM) ===
+e6f9d00e7fbda4e22ec2f43911e2e442ab130dbf88bc149cbfecea8dafa7bf91  /home/antigravity/upstream_ref/bin/stat_server
+6fb3d0fd9a6a05b12a8b59fcc6b7a3c252b6ac458f819fab9a50d8c29b24b220  /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+1724a0d86f90a909400ea8503eaeaae31ef4e51c96918064621b1dd4685168c8  /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:55Z
+
+================================================================
+=== SECTION: upx_test_packed ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:55Z
+CWD: /home/antigravity
+COMMAND: upx -t /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx
+=== STDOUT+STDERR (VERBATIM) ===
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2024
+UPX 4.2.2       Markus Oberhumer, Laszlo Molnar & John Reiser    Jan 3rd 2024
+
+testing /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx [OK]
+
+Tested 1 file.
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 1
+TIMESTAMP_UTC_END: 2026-12-02T19:41:56Z
+
+================================================================
+=== SECTION: upx_test_raw_expected_not_packed ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:56Z
+CWD: /home/antigravity
+COMMAND: upx -t /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+=== STDOUT+STDERR (VERBATIM) ===
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2024
+UPX 4.2.2       Markus Oberhumer, Laszlo Molnar & John Reiser    Jan 3rd 2024
+
+upx: /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64: NotPackedException: not packed by UPX
+
+Tested 0 files.
+=== RESULT ===
+EXIT_CODE: 2
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:56Z
+
+================================================================
+=== SECTION: file_audit ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:56Z
+CWD: /home/antigravity
+COMMAND: file /home/antigravity/upstream_ref/bin/stat_server /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx
+=== STDOUT+STDERR (VERBATIM) ===
+/home/antigravity/upstream_ref/bin/stat_server:                 ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=44df78a888ff322ba712d870d45c8581bc776225, not stripped
+/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64:     ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=15396f65cfe4e936ccbe8c406355e06a726698a2, not stripped
+/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), statically linked, no section header
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:56Z
+
+================================================================
+=== SECTION: ldd_stat_server ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:56Z
+CWD: /home/antigravity
+COMMAND: ldd /home/antigravity/upstream_ref/bin/stat_server
+=== STDOUT+STDERR (VERBATIM) ===
+	linux-vdso.so.1 (0x00007fb2cc0a9000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fb2cb33d000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fb2cb254000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fb2cb041000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fb2cc0ab000)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:56Z
+
+================================================================
+=== SECTION: ldd_stat_client_raw ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:56Z
+CWD: /home/antigravity
+COMMAND: ldd /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+=== STDOUT+STDERR (VERBATIM) ===
+	linux-vdso.so.1 (0x00007fe75d73c000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fe75cfa5000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fe75cebc000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fe75cca9000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007fe75d73e000)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:56Z
+
+================================================================
+=== SECTION: ldd_stat_client_upx ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:56Z
+CWD: /home/antigravity
+COMMAND: ldd /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx
+=== STDOUT+STDERR (VERBATIM) ===
+	not a dynamic executable
+=== RESULT ===
+EXIT_CODE: 1
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:56Z
+
+================================================================
+=== SECTION: version_stat_server ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:56Z
+CWD: /home/antigravity
+COMMAND: /home/antigravity/upstream_ref/bin/stat_server --version
+=== STDOUT+STDERR (VERBATIM) ===
+stat_server v1.8.2 (255ff33, 2026-12-02 19:39:14 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:56Z
+
+================================================================
+=== SECTION: version_stat_client_raw ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:56Z
+CWD: /home/antigravity
+COMMAND: /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 --version
+=== STDOUT+STDERR (VERBATIM) ===
+stat_client v1.8.2 (255ff33, 2026-12-02 19:27:11 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:56Z
+
+================================================================
+=== SECTION: version_stat_client_upx ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:56Z
+CWD: /home/antigravity
+COMMAND: /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx --version
+=== STDOUT+STDERR (VERBATIM) ===
+stat_client v1.8.2 (255ff33, 2026-12-02 19:27:11 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:56Z
+
+================================================================
+=== SECTION: version_parity_diff ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:56Z
+CWD: /home/antigravity
+COMMAND: bash -c diff -u <(/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 --version) <(/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx --version) && echo VERSION_PARITY_OK
+=== STDOUT+STDERR (VERBATIM) ===
+VERSION_PARITY_OK
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 1
+TIMESTAMP_UTC_END: 2026-12-02T19:41:57Z
+
+================================================================
+=== SECTION: help_stat_client_raw ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:57Z
+CWD: /home/antigravity
+COMMAND: /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 --help
+=== STDOUT+STDERR (VERBATIM) ===
+A simple server monitoring tool
+
+Usage: stat_client_rust_x86_64 [OPTIONS]
+
+Options:
+  -a, --addr <ADDR>                    [env: SSR_ADDR=] [default: http://127.0.0.1:8080/report]
+  -u, --user <USER>                    username [env: SSR_USER=] [default: h1]
+  -p, --pass <PASS>                    password [env: SSR_PASS=] [default: p1]
+  -n, --vnstat                         enable vnstat, default:false [env: SSR_VNSTAT=]
+      --vnstat-mr <VNSTAT_MR>          vnstat month rotate 1-28 [env: SSR_VNSTAT_MR=] [default: 1]
+      --interval <REPORT_INTERVAL>     data report interval (s) [env: SSR_INTERVAL=] [default: 1]
+      --disable-tupd                   disable t/u/p/d, default:false [env: SSR_DISABLE_TUPD=]
+      --disable-ping                   disable ping, default:false [env: SSR_DISABLE_PING=]
+      --disable-extra                  disable extra info report, default:false [env: SSR_DISABLE_EXTRA=]
+      --ct <CT_ADDR>                   China Telecom probe addr [env: SSR_CT_ADDR=] [default: ct.tz.cloudcpp.com:80]
+      --cm <CM_ADDR>                   China Mobile probe addr [env: SSR_CM_ADDR=] [default: cm.tz.cloudcpp.com:80]
+      --cu <CU_ADDR>                   China Unicom probe addr [env: SSR_CU_ADDR=] [default: cu.tz.cloudcpp.com:80]
+      --sys-info                       show sys info, default:false
+      --ip-info                        show ip info, default:false
+      --ip-source <IP_SOURCE>          ip info source [env: SSR_IP_SOURCE=] [default: ip-api.com]
+      --ipv4-addr <IPV4_ADDRESS>       ipv4 check address [env: SSR_IPV4_ADDR=] [default: ipv4.google.com:80]
+      --ipv6-addr <IPV6_ADDRESS>       ipv6 check address [env: SSR_IPV6_ADDR=] [default: ipv6.google.com:80]
+  -o, --online <ONLINE>                online 1:ipv4, 2:ipv6, 3:both [env: SSR_ONLINE=] [default: 0]
+      --json                           use json protocol, default:false
+  -6, --ipv6                           ipv6 only, default:false
+  -g, --gid <GID>                      group id [env: SSR_GID=] [default: ]
+      --alias <ALIAS>                  alias for host [env: SSR_ALIAS=] [default: unknown]
+  -w, --weight <WEIGHT>                weight for rank [env: SSR_WEIGHT=] [default: 0]
+      --disable-notify                 disable notify, default:false [env: SSR_DISABLE_NOTIFY=]
+  -t, --type <HOST_TYPE>               host type [env: SSR_TYPE=] [default: ]
+      --mtls                           enable mTLS, default:false [env: SSR_MTLS=]
+      --tls-dir <TLS_DIR>              tls certs dir [env: SSR_TLS_DIR=] [default: tls]
+      --location <LOCATION>            location [env: SSR_LOC=] [default: ]
+  -d, --debug                          debug mode, default:false [env: SSR_DEBUG=]
+  -i, --iface <IFACE>                  iface list, eg: eth0,eth1 [env: SSR_IFACE=]
+  -e, --exclude-iface <EXCLUDE_IFACE>  exclude iface [env: SSR_EXCLUDE_IFACE=] [default: lo,docker,vnet,veth,vmbr,kube,br-]
+      --proxy <PROXY>                  proxy [env: SSR_PROXY=] [default: ]
+      --no-proxy <NO_PROXY>            no proxy, eg: ip-api.com [env: SSR_NO_PROXY=] [default: ]
+  -h, --help                           Print help
+  -V, --version                        Print version
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:57Z
+
+================================================================
+=== SECTION: help_parity_diff ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:57Z
+CWD: /home/antigravity
+COMMAND: bash -c diff -u <(/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 --help) <(/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx --help) && echo HELP_PARITY_OK
+=== STDOUT+STDERR (VERBATIM) ===
+--- /dev/fd/63	2026-12-02 19:41:57.046655883 +0000
++++ /dev/fd/62	2026-12-02 19:41:57.050656181 +0000
+@@ -1,6 +1,6 @@
+ A simple server monitoring tool
+ 
+-Usage: stat_client_rust_x86_64 [OPTIONS]
++Usage: stat_client_rust_x86_64_upx [OPTIONS]
+ 
+ Options:
+   -a, --addr <ADDR>                    [env: SSR_ADDR=] [default: http://127.0.0.1:8080/report]
+=== RESULT ===
+EXIT_CODE: 1
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:41:57Z
+
+================================================================
+=== SECTION: ephemeral_strip_and_upx_measurement ===
+TIMESTAMP_UTC_START: 2026-12-02T19:41:57Z
+CWD: /home/antigravity
+COMMAND: bash -euo pipefail -c 
+STRIP_TMP=$(mktemp -d /tmp/m4_strip_check.XXXXXX)
+trap 'rm -rf "$STRIP_TMP"' EXIT
+cp -f "/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64" "$STRIP_TMP/stat_client_stripped"
+strip "$STRIP_TMP/stat_client_stripped"
+file "$STRIP_TMP/stat_client_stripped"
+stat -c '%s %n' "$STRIP_TMP/stat_client_stripped"
+sha256sum "$STRIP_TMP/stat_client_stripped"
+upx --best --lzma -o "$STRIP_TMP/stat_client_stripped_upx" "$STRIP_TMP/stat_client_stripped"
+upx -t "$STRIP_TMP/stat_client_stripped_upx"
+stat -c '%s %n' "$STRIP_TMP/stat_client_stripped_upx"
+sha256sum "$STRIP_TMP/stat_client_stripped_upx"
+"$STRIP_TMP/stat_client_stripped_upx" --version
+cp -f "/home/antigravity/upstream_ref/bin/stat_server" "$STRIP_TMP/stat_server_stripped"
+strip "$STRIP_TMP/stat_server_stripped"
+stat -c '%s %n' "$STRIP_TMP/stat_server_stripped"
+
+=== STDOUT+STDERR (VERBATIM) ===
+/tmp/m4_strip_check.p5OerG/stat_client_stripped: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=15396f65cfe4e936ccbe8c406355e06a726698a2, stripped
+7662776 /tmp/m4_strip_check.p5OerG/stat_client_stripped
+799fdf8fc1489bf802daa579158e4e7cc7b3a4734ce7f84f39ffbe03a4b40cc0  /tmp/m4_strip_check.p5OerG/stat_client_stripped
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2024
+UPX 4.2.2       Markus Oberhumer, Laszlo Molnar & John Reiser    Jan 3rd 2024
+
+        File size         Ratio      Format      Name
+   --------------------   ------   -----------   -----------
+   7662776 ->   2105344   27.47%   linux/amd64   stat_client_stripped_upx
+
+Packed 1 file.
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2024
+UPX 4.2.2       Markus Oberhumer, Laszlo Molnar & John Reiser    Jan 3rd 2024
+
+testing /tmp/m4_strip_check.p5OerG/stat_client_stripped_upx [OK]
+
+Tested 1 file.
+2105344 /tmp/m4_strip_check.p5OerG/stat_client_stripped_upx
+296edbdecd214f0d7af5f563c4fffc2a97ffd9b4d9fb8bf5fcf2313ff2c48d58  /tmp/m4_strip_check.p5OerG/stat_client_stripped_upx
+stat_client v1.8.2 (255ff33, 2026-12-02 19:27:11 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+13779728 /tmp/m4_strip_check.p5OerG/stat_server_stripped
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 8
+TIMESTAMP_UTC_END: 2026-12-02T19:42:05Z
+

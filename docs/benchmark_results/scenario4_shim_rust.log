@@ -1,0 +1,8 @@
+ps -ef
+ps -eLf
+ps -ef
+ps -eLf
+ps -ef
+ps -eLf
+ps -ef
+ps -eLf

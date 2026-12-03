@@ -1,0 +1,56 @@
+=== LOG META ===
+TIMESTAMP_UTC_START: 2026-12-02T19:56:11Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+NOTE: Incremental continuation of Attempt 2b-1 with identical env vars (reusing all cached MIPS crates and 258/457 protobuf-src .o files).
+ENV_OVERRIDES:
+  CARGO_TARGET_DIR=/home/antigravity/upstream_ref/build_target
+  CARGO_TERM_COLOR=never
+  CMAKE_BUILD_PARALLEL_LEVEL=2
+  PATH=/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/bin:/opt/antigravity/bin:/opt/nvm/current/bin:/opt/pyenv/shims:/opt/pyenv/bin:/opt/pipx/bin:/opt/cargo/bin:/usr/local/bun/bin:/go/bin:/usr/local/go/bin:/usr/share/maven/bin:/usr/share/gradle/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/usr/lib/dotnet:/opt/flutter/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/antigravity/.dotnet/tools
+  CC_mipsel_unknown_linux_musl=/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/bin/mipsel-linux-muslsf-gcc
+  CXX_mipsel_unknown_linux_musl=/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/bin/mipsel-linux-muslsf-g++
+  AR_mipsel_unknown_linux_musl=/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/bin/mipsel-linux-muslsf-ar
+  RANLIB_mipsel_unknown_linux_musl=/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/bin/mipsel-linux-muslsf-ranlib
+  CARGO_TARGET_MIPSEL_UNKNOWN_LINUX_MUSL_LINKER=/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/bin/mipsel-linux-muslsf-gcc
+  RUSTFLAGS=-C target-feature=+crt-static -C link-self-contained=no
+  HOST_CC_UNSET_CHECK: CC=<unset> CXX=<unset> CFLAGS=<unset> AWS_LC_SYS_NO_ASM=<unset>
+COMMAND: timeout 300 cargo +nightly build --release --locked --bin stat_client -Z build-std=core,alloc,std,panic_abort --target mipsel-unknown-linux-musl
+=== STDOUT+STDERR (VERBATIM) ===
+warning: `package.homepage` is redundant with `package.repository`
+  --> common/Cargo.toml:12:12
+   |
+12 | homepage = "https://github.com/zdz/ServerStatus-Rust"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 | repository = "https://github.com/zdz/ServerStatus-Rust"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `stat_common` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> client/Cargo.toml:14:12
+   |
+14 | homepage = "https://github.com/zdz/ServerStatus-Rust"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 | repository = "https://github.com/zdz/ServerStatus-Rust"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `stat_client` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> server/Cargo.toml:14:12
+   |
+14 | homepage = "https://github.com/zdz/ServerStatus-Rust"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 | repository = "https://github.com/zdz/ServerStatus-Rust"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `stat_server` (manifest) generated 1 warning
+   Compiling protobuf-src v2.1.1+27.1
+=== RESULT ===
+EXIT_CODE: 124
+DURATION_SEC: 300
+TIMESTAMP_UTC_END: 2026-12-02T20:01:11Z

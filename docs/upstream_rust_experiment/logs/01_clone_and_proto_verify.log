@@ -1,0 +1,102 @@
+================================================================
+=== SECTION: git_clone ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:41Z
+CWD: /home/antigravity
+COMMAND: git clone https://github.com/zdz/ServerStatus-Rust.git /home/antigravity/upstream_ref/ServerStatus-Rust
+=== STDOUT+STDERR (VERBATIM) ===
+Cloning into '/home/antigravity/upstream_ref/ServerStatus-Rust'...
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 2
+TIMESTAMP_UTC_END: 2026-12-02T19:22:43Z
+
+================================================================
+=== SECTION: git_rev_parse_head ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:43Z
+CWD: /home/antigravity
+COMMAND: git -C /home/antigravity/upstream_ref/ServerStatus-Rust rev-parse HEAD
+=== STDOUT+STDERR (VERBATIM) ===
+255ff339d704b943fd109c9da5d7942cdbf9e908
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:43Z
+
+================================================================
+=== SECTION: git_log_1 ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:43Z
+CWD: /home/antigravity
+COMMAND: git -C /home/antigravity/upstream_ref/ServerStatus-Rust log -1 --oneline --decorate
+=== STDOUT+STDERR (VERBATIM) ===
+255ff33 (HEAD -> master, origin/master, origin/HEAD) feat: add internetdata.io as an ip source
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:43Z
+
+================================================================
+=== SECTION: proto_stat ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:43Z
+CWD: /home/antigravity
+COMMAND: stat -c %s %n /home/antigravity/upstream_ref/ServerStatus-Rust/common/proto/server_status.proto
+=== STDOUT+STDERR (VERBATIM) ===
+2141 /home/antigravity/upstream_ref/ServerStatus-Rust/common/proto/server_status.proto
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:43Z
+
+================================================================
+=== SECTION: proto_sha256 ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:43Z
+CWD: /home/antigravity
+COMMAND: sha256sum /home/antigravity/upstream_ref/ServerStatus-Rust/common/proto/server_status.proto
+=== STDOUT+STDERR (VERBATIM) ===
+58eb213e9763b2ec7ed6601fd059f18e8f271a353da1d41303859388be630879  /home/antigravity/upstream_ref/ServerStatus-Rust/common/proto/server_status.proto
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:43Z
+
+================================================================
+=== SECTION: proto_diff_v1_8_1 ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:43Z
+CWD: /home/antigravity
+COMMAND: git -C /home/antigravity/upstream_ref/ServerStatus-Rust diff v1.8.1..HEAD -- common/proto/server_status.proto
+=== STDOUT+STDERR (VERBATIM) ===
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:43Z
+
+================================================================
+=== SECTION: root_cargo_toml ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:43Z
+CWD: /home/antigravity
+COMMAND: cat /home/antigravity/upstream_ref/ServerStatus-Rust/Cargo.toml
+=== STDOUT+STDERR (VERBATIM) ===
+[workspace]
+members = ["common", "server", "client"]
+resolver = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "z"
+panic = "abort"
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:43Z
+
+================================================================
+=== SECTION: git_status_porcelain_ignored ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:43Z
+CWD: /home/antigravity
+COMMAND: git -C /home/antigravity/upstream_ref/ServerStatus-Rust status --porcelain --ignored
+=== STDOUT+STDERR (VERBATIM) ===
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:43Z
+

@@ -1,0 +1,87 @@
+================================================================
+=== SECTION: rustup_install_nightly ===
+TIMESTAMP_UTC_START: 2026-12-02T19:43:52Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+COMMAND: timeout 240 rustup toolchain install nightly --profile minimal --component rust-src --no-self-update
+=== STDOUT+STDERR (VERBATIM) ===
+info: syncing channel updates for nightly-x86_64-unknown-linux-gnu
+info: latest update on 2026-12-02 for version 1.102.0-nightly (852931e6d 2026-12-01)
+info: downloading 4 components
+
+  nightly-x86_64-unknown-linux-gnu installed - rustc 1.102.0-nightly (852931e6d 2026-12-01)
+
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 25
+TIMESTAMP_UTC_END: 2026-12-02T19:44:17Z
+
+================================================================
+=== SECTION: active_toolchain_check ===
+TIMESTAMP_UTC_START: 2026-12-02T19:44:17Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+COMMAND: rustup show active-toolchain
+=== STDOUT+STDERR (VERBATIM) ===
+stable-x86_64-unknown-linux-gnu (default)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 1
+TIMESTAMP_UTC_END: 2026-12-02T19:44:18Z
+
+================================================================
+=== SECTION: toolchain_list ===
+TIMESTAMP_UTC_START: 2026-12-02T19:44:18Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+COMMAND: rustup toolchain list
+=== STDOUT+STDERR (VERBATIM) ===
+stable-x86_64-unknown-linux-gnu (active, default)
+nightly-x86_64-unknown-linux-gnu
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:44:18Z
+
+================================================================
+=== SECTION: nightly_rustc_version ===
+TIMESTAMP_UTC_START: 2026-12-02T19:44:18Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+COMMAND: rustc +nightly --version
+=== STDOUT+STDERR (VERBATIM) ===
+rustc 1.102.0-nightly (852931e6d 2026-12-01)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:44:18Z
+
+================================================================
+=== SECTION: nightly_cargo_version ===
+TIMESTAMP_UTC_START: 2026-12-02T19:44:18Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+COMMAND: cargo +nightly --version
+=== STDOUT+STDERR (VERBATIM) ===
+cargo 1.102.0-nightly (39eba940b 2026-11-27)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:44:18Z
+
+================================================================
+=== SECTION: nightly_installed_components ===
+TIMESTAMP_UTC_START: 2026-12-02T19:44:18Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
+COMMAND: rustup component list --toolchain nightly --installed
+=== STDOUT+STDERR (VERBATIM) ===
+cargo-x86_64-unknown-linux-gnu
+rust-src
+rust-std-x86_64-unknown-linux-gnu
+rustc-x86_64-unknown-linux-gnu
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:44:18Z
+

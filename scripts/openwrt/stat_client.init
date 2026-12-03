@@ -1,0 +1,127 @@
+#!/bin/sh /etc/rc.common
+# OpenWrt / LEDE procd init script for stat_client (stat_client_go Router Edition)
+# Install:
+#   cp scripts/openwrt/stat_client.init /etc/init.d/stat_client
+#   chmod +x /etc/init.d/stat_client
+#   /etc/init.d/stat_client enable
+#   /etc/init.d/stat_client start
+
+START=95
+STOP=15
+USE_PROCD=1
+
+PROG="/usr/bin/stat_client"
+
+# --- Default Configuration (edit below or override via /etc/config/stat_client) ---
+ENABLED="1"
+ADDR="http://127.0.0.1:8080/report"
+USER="h1"
+PASS="p1"
+GID=""
+ALIAS=""
+HOST_TYPE="openwrt"
+LOCATION=""
+INTERVAL="1"
+SYS_ID_FILE="/etc/stat_client_sys_id"
+MEM_LIMIT="8MiB"
+IFACE=""
+EXCLUDE_IFACE=""
+CA_CERT=""
+INSECURE="0"
+USE_JSON="0"
+DISABLE_TUPD="0"
+DISABLE_PING="0"
+DISABLE_EXTRA="0"
+DISABLE_NOTIFY="0"
+RESPAWN_THRESHOLD="3600"
+RESPAWN_TIMEOUT="5"
+RESPAWN_RETRY="0"
+
+load_uci_config() {
+	if type config_load >/dev/null 2>&1 && [ -f /etc/config/stat_client ]; then
+		config_load stat_client
+		config_get_bool ENABLED main enabled "$ENABLED"
+		config_get PROG main prog "$PROG"
+		config_get ADDR main addr "$ADDR"
+		config_get USER main user "$USER"
+		config_get PASS main pass "$PASS"
+		config_get GID main gid "$GID"
+		config_get ALIAS main alias "$ALIAS"
+		config_get HOST_TYPE main type "$HOST_TYPE"
+		config_get LOCATION main location "$LOCATION"
+		config_get INTERVAL main interval "$INTERVAL"
+		config_get SYS_ID_FILE main sys_id_file "$SYS_ID_FILE"
+		config_get MEM_LIMIT main mem_limit "$MEM_LIMIT"
+		config_get IFACE main iface "$IFACE"
+		config_get EXCLUDE_IFACE main exclude_iface "$EXCLUDE_IFACE"
+		config_get CA_CERT main ca_cert "$CA_CERT"
+		config_get_bool INSECURE main insecure "$INSECURE"
+		config_get_bool USE_JSON main json "$USE_JSON"
+		config_get_bool DISABLE_TUPD main disable_tupd "$DISABLE_TUPD"
+		config_get_bool DISABLE_PING main disable_ping "$DISABLE_PING"
+		config_get_bool DISABLE_EXTRA main disable_extra "$DISABLE_EXTRA"
+		config_get_bool DISABLE_NOTIFY main disable_notify "$DISABLE_NOTIFY"
+		config_get RESPAWN_THRESHOLD main respawn_threshold "$RESPAWN_THRESHOLD"
+		config_get RESPAWN_TIMEOUT main respawn_timeout "$RESPAWN_TIMEOUT"
+		config_get RESPAWN_RETRY main respawn_retry "$RESPAWN_RETRY"
+	fi
+}
+
+start_service() {
+	load_uci_config
+
+	[ "$ENABLED" = "1" ] || return 0
+
+	if [ ! -x "$PROG" ]; then
+		if type logger >/dev/null 2>&1; then
+			logger -t stat_client "ERROR: binary not found or not executable: $PROG"
+		else
+			printf 'stat_client: ERROR: binary not found or not executable: %s\n' "$PROG" >&2
+		fi
+		return 1
+	fi
+
+	set -- -a "$ADDR" -p "$PASS" --interval "$INTERVAL"
+
+	if [ -n "$GID" ]; then
+		set -- "$@" -g "$GID"
+		if [ -n "$USER" ] && [ "$USER" != "h1" ]; then
+			set -- "$@" -u "$USER"
+		fi
+		if [ -n "$ALIAS" ]; then
+			set -- "$@" --alias "$ALIAS"
+		fi
+	else
+		set -- "$@" -u "$USER"
+	fi
+
+	[ -n "$HOST_TYPE" ] && set -- "$@" -t "$HOST_TYPE"
+	[ -n "$LOCATION" ] && set -- "$@" --location "$LOCATION"
+	[ -n "$SYS_ID_FILE" ] && set -- "$@" --sys-id-file "$SYS_ID_FILE"
+	[ -n "$MEM_LIMIT" ] && set -- "$@" --mem-limit "$MEM_LIMIT"
+	[ -n "$IFACE" ] && set -- "$@" -i "$IFACE"
+	[ -n "$EXCLUDE_IFACE" ] && set -- "$@" -e "$EXCLUDE_IFACE"
+	[ -n "$CA_CERT" ] && set -- "$@" --ca-cert "$CA_CERT"
+	[ "$INSECURE" = "1" ] && set -- "$@" -k
+	[ "$USE_JSON" = "1" ] && set -- "$@" --json
+	[ "$DISABLE_TUPD" = "1" ] && set -- "$@" --disable-tupd
+	[ "$DISABLE_PING" = "1" ] && set -- "$@" --disable-ping
+	[ "$DISABLE_EXTRA" = "1" ] && set -- "$@" --disable-extra
+	[ "$DISABLE_NOTIFY" = "1" ] && set -- "$@" --disable-notify
+
+	procd_open_instance
+	procd_set_param command "$PROG" "$@"
+	procd_set_param respawn "${RESPAWN_THRESHOLD:-3600}" "${RESPAWN_TIMEOUT:-5}" "${RESPAWN_RETRY:-0}"
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_close_instance
+}
+
+reload_service() {
+	stop
+	start
+}
+
+service_triggers() {
+	procd_add_reload_trigger "stat_client"
+}

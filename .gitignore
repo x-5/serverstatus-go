@@ -1,0 +1,15 @@
+# Compiled release binaries (published via GitHub Releases; keep checksums in git)
+dist/*
+!dist/SHA256SUMS.txt
+
+# Go build & test artifacts
+*.test
+*.out
+coverage.txt
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local runtime state
+.server_status_sys_id

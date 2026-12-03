@@ -1,0 +1,147 @@
+================================================================
+=== SECTION: rustup_show_before_nightly ===
+TIMESTAMP_UTC_START: 2026-12-02T19:43:28Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: CARGO_TARGET_DIR=/home/antigravity/upstream_ref/build_target CARGO_TERM_COLOR=never
+COMMAND: rustup show
+=== STDOUT+STDERR (VERBATIM) ===
+Default host: x86_64-unknown-linux-gnu
+rustup home:  /opt/rustup
+
+installed toolchains
+--------------------
+stable-x86_64-unknown-linux-gnu (active, default)
+
+active toolchain
+----------------
+name: stable-x86_64-unknown-linux-gnu
+active because: it's the default toolchain
+installed targets:
+  x86_64-unknown-linux-gnu
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:43:28Z
+
+================================================================
+=== SECTION: rustup_target_list_mips ===
+TIMESTAMP_UTC_START: 2026-12-02T19:43:28Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: CARGO_TARGET_DIR=/home/antigravity/upstream_ref/build_target CARGO_TERM_COLOR=never
+COMMAND: bash -c set -o pipefail; rustup target list | grep -i mips
+=== STDOUT+STDERR (VERBATIM) ===
+=== RESULT ===
+EXIT_CODE: 1
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:43:28Z
+
+================================================================
+=== SECTION: rustc_print_target_list_mips ===
+TIMESTAMP_UTC_START: 2026-12-02T19:43:28Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: CARGO_TARGET_DIR=/home/antigravity/upstream_ref/build_target CARGO_TERM_COLOR=never
+COMMAND: bash -c set -o pipefail; rustc --print target-list | grep -i mips
+=== STDOUT+STDERR (VERBATIM) ===
+mips-mti-none-elf
+mips-unknown-linux-gnu
+mips-unknown-linux-musl
+mips-unknown-linux-uclibc
+mips64-openwrt-linux-musl
+mips64-unknown-linux-gnuabi64
+mips64-unknown-linux-muslabi64
+mips64el-unknown-linux-gnuabi64
+mips64el-unknown-linux-muslabi64
+mipsel-mti-none-elf
+mipsel-sony-psp
+mipsel-sony-psx
+mipsel-unknown-linux-gnu
+mipsel-unknown-linux-musl
+mipsel-unknown-linux-uclibc
+mipsel-unknown-netbsd
+mipsel-unknown-none
+mipsisa32r6-unknown-linux-gnu
+mipsisa32r6el-unknown-linux-gnu
+mipsisa64r6-unknown-linux-gnuabi64
+mipsisa64r6el-unknown-linux-gnuabi64
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:43:28Z
+
+================================================================
+=== SECTION: rustup_target_add_mipsel ===
+TIMESTAMP_UTC_START: 2026-12-02T19:43:28Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: CARGO_TARGET_DIR=/home/antigravity/upstream_ref/build_target CARGO_TERM_COLOR=never
+COMMAND: timeout 60 rustup target add mipsel-unknown-linux-musl
+=== STDOUT+STDERR (VERBATIM) ===
+error: toolchain 'stable-x86_64-unknown-linux-gnu' has no prebuilt artifacts available for target 'mipsel-unknown-linux-musl'
+note: this may happen to a low-tier target as per https://doc.rust-lang.org/nightly/rustc/platform-support.html
+note: you can find instructions on that page to build the target support from source
+=== RESULT ===
+EXIT_CODE: 1
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:43:28Z
+
+================================================================
+=== SECTION: cargo_build_stable_mipsel ===
+TIMESTAMP_UTC_START: 2026-12-02T19:43:28Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: CARGO_TARGET_DIR=/home/antigravity/upstream_ref/build_target CARGO_TERM_COLOR=never
+COMMAND: timeout 120 cargo build --release --locked --bin stat_client --target mipsel-unknown-linux-musl
+=== STDOUT+STDERR (VERBATIM) ===
+warning: `package.homepage` is redundant with `package.repository`
+  --> common/Cargo.toml:12:12
+   |
+12 | homepage = "https://github.com/zdz/ServerStatus-Rust"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 | repository = "https://github.com/zdz/ServerStatus-Rust"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `stat_common` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> client/Cargo.toml:14:12
+   |
+14 | homepage = "https://github.com/zdz/ServerStatus-Rust"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 | repository = "https://github.com/zdz/ServerStatus-Rust"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `stat_client` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> server/Cargo.toml:14:12
+   |
+14 | homepage = "https://github.com/zdz/ServerStatus-Rust"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 | repository = "https://github.com/zdz/ServerStatus-Rust"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `stat_server` (manifest) generated 1 warning
+   Compiling serde_core v1.0.228
+   Compiling libc v0.2.180
+   Compiling serde v1.0.228
+error[E0463]: can't find crate for `std`
+  |
+  = note: the `mipsel-unknown-linux-musl` target may not be installed
+  = help: consider building the standard library from source with `cargo build -Zbuild-std`
+
+For more information about this error, try `rustc --explain E0463`.
+error: could not compile `serde_core` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error[E0463]: can't find crate for `core`
+  |
+  = note: the `mipsel-unknown-linux-musl` target may not be installed
+  = help: consider building the standard library from source with `cargo build -Zbuild-std`
+
+error: could not compile `libc` (lib) due to 1 previous error
+=== RESULT ===
+EXIT_CODE: 101
+DURATION_SEC: 1
+TIMESTAMP_UTC_END: 2026-12-02T19:43:29Z
+

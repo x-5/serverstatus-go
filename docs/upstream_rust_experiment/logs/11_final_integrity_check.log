@@ -1,0 +1,282 @@
+================================================================
+=== SECTION: git_head ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:27Z
+CWD: /home/antigravity
+COMMAND: git -C /home/antigravity/upstream_ref/ServerStatus-Rust rev-parse HEAD
+=== STDOUT+STDERR (VERBATIM) ===
+255ff339d704b943fd109c9da5d7942cdbf9e908
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:27Z
+
+================================================================
+=== SECTION: git_status_porcelain ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:27Z
+CWD: /home/antigravity
+COMMAND: git -C /home/antigravity/upstream_ref/ServerStatus-Rust status --porcelain
+=== STDOUT+STDERR (VERBATIM) ===
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:27Z
+
+================================================================
+=== SECTION: git_status_porcelain_ignored ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:27Z
+CWD: /home/antigravity
+COMMAND: git -C /home/antigravity/upstream_ref/ServerStatus-Rust status --porcelain --ignored
+=== STDOUT+STDERR (VERBATIM) ===
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:27Z
+
+================================================================
+=== SECTION: rustup_active_toolchain ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:27Z
+CWD: /home/antigravity
+COMMAND: rustup show active-toolchain
+=== STDOUT+STDERR (VERBATIM) ===
+stable-x86_64-unknown-linux-gnu (default)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:27Z
+
+================================================================
+=== SECTION: rustup_toolchain_list ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:27Z
+CWD: /home/antigravity
+COMMAND: rustup toolchain list
+=== STDOUT+STDERR (VERBATIM) ===
+stable-x86_64-unknown-linux-gnu (active, default)
+nightly-x86_64-unknown-linux-gnu
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:27Z
+
+================================================================
+=== SECTION: stray_process_check ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:27Z
+CWD: /home/antigravity
+COMMAND: python3 -c 
+import subprocess, sys
+out = subprocess.check_output(["ps", "-eo", "pid,comm,args"], text=True)
+bad = []
+for line in out.splitlines()[1:]:
+    parts = line.strip().split(None, 2)
+    if len(parts) < 3:
+        continue
+    pid, comm, args = parts
+    if comm in ("stat_server", "stat_server_mas", "stat_client", "stat_client_rus", "qemu-mipsel"):
+        bad.append(line)
+    elif comm not in ("bash", "sh", "cmdlauncher", "python3") and ("/home/antigravity/upstream_ref/bin/" in args):
+        bad.append(line)
+if bad:
+    print("STRAY_PROCS_FOUND:")
+    for b in bad:
+        print(b)
+    sys.exit(1)
+print("ZERO_STRAY_PROCESSES_VERIFIED_OK")
+
+=== STDOUT+STDERR (VERBATIM) ===
+ZERO_STRAY_PROCESSES_VERIFIED_OK
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 1
+TIMESTAMP_UTC_END: 2026-12-02T20:13:28Z
+
+================================================================
+=== SECTION: bin_ls_la ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:28Z
+CWD: /home/antigravity
+COMMAND: ls -la /home/antigravity/upstream_ref/bin
+=== STDOUT+STDERR (VERBATIM) ===
+total 31196
+drwxr-xr-x 2 antigravity antigravity     4096 Dec  2 20:09 .
+drwxr-xr-x 7 antigravity antigravity     4096 Dec  2 19:22 ..
+-rwxr-xr-x 1 antigravity antigravity  9363512 Dec  2 19:41 stat_client_rust_x86_64
+-rwxr-xr-x 1 antigravity antigravity  2305988 Dec  2 19:41 stat_client_rust_x86_64_upx
+-rwxr-xr-x 1 antigravity antigravity  3431992 Dec  2 20:12 stat_server
+-rwxr-xr-x 1 antigravity antigravity 16827192 Dec  2 20:10 stat_server_master
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:28Z
+
+================================================================
+=== SECTION: bin_exact_sizes ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:28Z
+CWD: /home/antigravity
+COMMAND: stat -c %s %n /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx /home/antigravity/upstream_ref/bin/stat_server /home/antigravity/upstream_ref/bin/stat_server_master
+=== STDOUT+STDERR (VERBATIM) ===
+9363512 /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+2305988 /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx
+3431992 /home/antigravity/upstream_ref/bin/stat_server
+16827192 /home/antigravity/upstream_ref/bin/stat_server_master
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:28Z
+
+================================================================
+=== SECTION: bin_sha256sums ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:28Z
+CWD: /home/antigravity
+COMMAND: sha256sum /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx /home/antigravity/upstream_ref/bin/stat_server /home/antigravity/upstream_ref/bin/stat_server_master
+=== STDOUT+STDERR (VERBATIM) ===
+6fb3d0fd9a6a05b12a8b59fcc6b7a3c252b6ac458f819fab9a50d8c29b24b220  /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64
+1724a0d86f90a909400ea8503eaeaae31ef4e51c96918064621b1dd4685168c8  /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx
+67561219323a414f2c3ba9117d1d2383be48a161d724d637ef7fc8309812f128  /home/antigravity/upstream_ref/bin/stat_server
+e6f9d00e7fbda4e22ec2f43911e2e442ab130dbf88bc149cbfecea8dafa7bf91  /home/antigravity/upstream_ref/bin/stat_server_master
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:28Z
+
+================================================================
+=== SECTION: bin_file_types ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:28Z
+CWD: /home/antigravity
+COMMAND: file /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx /home/antigravity/upstream_ref/bin/stat_server /home/antigravity/upstream_ref/bin/stat_server_master
+=== STDOUT+STDERR (VERBATIM) ===
+/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64:     ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=15396f65cfe4e936ccbe8c406355e06a726698a2, not stripped
+/home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), statically linked, no section header
+/home/antigravity/upstream_ref/bin/stat_server:                 ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), statically linked, no section header
+/home/antigravity/upstream_ref/bin/stat_server_master:          ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 3.2.0, BuildID[sha1]=44df78a888ff322ba712d870d45c8581bc776225, not stripped
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:28Z
+
+================================================================
+=== SECTION: bin_versions ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:28Z
+CWD: /home/antigravity
+COMMAND: bash -c 
+for b in /home/antigravity/upstream_ref/bin/*; do
+  echo "--- $b --version ---"
+  "$b" --version
+done
+
+=== STDOUT+STDERR (VERBATIM) ===
+--- /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 --version ---
+stat_client v1.8.2 (255ff33, 2026-12-02 19:27:11 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+--- /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx --version ---
+stat_client v1.8.2 (255ff33, 2026-12-02 19:27:11 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+--- /home/antigravity/upstream_ref/bin/stat_server --version ---
+stat_server v1.8.1 (1dd5c41, 2024-03-18 14:18:45 UTC, rustc 1.76.0, x86_64-unknown-linux-musl)
+--- /home/antigravity/upstream_ref/bin/stat_server_master --version ---
+stat_server v1.8.2 (255ff33, 2026-12-02 19:39:14 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 1
+TIMESTAMP_UTC_END: 2026-12-02T20:13:29Z
+
+================================================================
+=== SECTION: bin_ldd ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:29Z
+CWD: /home/antigravity
+COMMAND: bash -c 
+for b in /home/antigravity/upstream_ref/bin/*; do
+  echo "--- ldd $b ---"
+  ldd "$b" 2>&1 || true
+done
+
+=== STDOUT+STDERR (VERBATIM) ===
+--- ldd /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64 ---
+	linux-vdso.so.1 (0x00007f561e6bb000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f561df24000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f561de3b000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f561dc28000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f561e6bd000)
+--- ldd /home/antigravity/upstream_ref/bin/stat_client_rust_x86_64_upx ---
+	not a dynamic executable
+--- ldd /home/antigravity/upstream_ref/bin/stat_server ---
+	not a dynamic executable
+--- ldd /home/antigravity/upstream_ref/bin/stat_server_master ---
+	linux-vdso.so.1 (0x00007f4249e5e000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f42490f2000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f4249009000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f4248df6000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f4249e60000)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:29Z
+
+================================================================
+=== SECTION: bin_no_mipsel_placeholder ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:29Z
+CWD: /home/antigravity
+COMMAND: bash -c 
+if ls /home/antigravity/upstream_ref/bin/stat_client_rust_mipsel* 2>/dev/null; then
+  echo "UNEXPECTED_MIPSEL_BINARY_FOUND"
+  exit 1
+else
+  echo "NO_MIPSEL_PLACEHOLDER_VERIFIED_OK"
+fi
+
+=== STDOUT+STDERR (VERBATIM) ===
+NO_MIPSEL_PLACEHOLDER_VERIFIED_OK
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:29Z
+
+================================================================
+=== SECTION: logs_ls_la ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:29Z
+CWD: /home/antigravity
+COMMAND: ls -la /home/antigravity/upstream_ref/logs
+=== STDOUT+STDERR (VERBATIM) ===
+total 180
+drwxr-xr-x 2 antigravity antigravity  4096 Dec  2 20:13 .
+drwxr-xr-x 7 antigravity antigravity  4096 Dec  2 19:22 ..
+-rw-r--r-- 1 antigravity antigravity 10866 Dec  2 19:22 00_env_and_tools.log
+-rw-r--r-- 1 antigravity antigravity  3610 Dec  2 19:22 01_clone_and_proto_verify.log
+-rw-r--r-- 1 antigravity antigravity 18020 Dec  2 19:38 02_build_x86_64_client.log
+-rw-r--r-- 1 antigravity antigravity  4585 Dec  2 19:41 02_build_x86_64_server.log
+-rw-r--r-- 1 antigravity antigravity 12010 Dec  2 20:10 03b_stat_server_master_issue347.log
+-rw-r--r-- 1 antigravity antigravity  8803 Dec  2 20:12 03c_stat_server_v181_full_verify.log
+-rw-r--r-- 1 antigravity antigravity  1605 Dec  2 19:43 03_stat_server_smoke_test.log
+-rw-r--r-- 1 antigravity antigravity 16290 Dec  2 19:42 04_x86_64_client_upx_and_audit.log
+-rw-r--r-- 1 antigravity antigravity  5929 Dec  2 19:43 05_attempt1_stable_mipsel.log
+-rw-r--r-- 1 antigravity antigravity  3184 Dec  2 19:44 06_nightly_install.log
+-rw-r--r-- 1 antigravity antigravity 28807 Dec  2 19:45 07_attempt2a_nightly_no_cc.log
+-rw-r--r-- 1 antigravity antigravity  6860 Dec  2 19:46 08_attempt2b_toolchain_download.log
+-rw-r--r-- 1 antigravity antigravity  3516 Dec  2 20:01 09_attempt2b_01b_static_crt_resume.log
+-rw-r--r-- 1 antigravity antigravity  3530 Dec  2 20:08 09_attempt2b_01c_static_crt_final.log
+-rw-r--r-- 1 antigravity antigravity 11056 Dec  2 19:55 09_attempt2b_01_static_crt.log
+-rw-r--r-- 1 antigravity antigravity 10014 Dec  2 20:13 11_final_integrity_check.log
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:29Z
+
+================================================================
+=== SECTION: worker_metadata_dir_check ===
+TIMESTAMP_UTC_START: 2026-12-02T20:13:29Z
+CWD: /home/antigravity
+COMMAND: bash -c 
+ls -la /home/antigravity/.agents/teamwork/m4_iter1_worker_1
+NON_MD=$(find /home/antigravity/.agents/teamwork/m4_iter1_worker_1 -type f ! -name "*.md")
+if [ -n "$NON_MD" ]; then
+  echo "NON_MD_FILES_FOUND: $NON_MD"
+  exit 1
+fi
+echo "METADATA_DIR_MD_ONLY_OK"
+
+=== STDOUT+STDERR (VERBATIM) ===
+total 16
+drwxr-xr-x  2 antigravity antigravity 4096 Dec  2 19:21 .
+drwxr-xr-x 44 antigravity antigravity 4096 Dec  2 20:13 ..
+-rw-r--r--  1 antigravity antigravity 8129 Dec  2 20:09 progress.md
+METADATA_DIR_MD_ONLY_OK
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T20:13:29Z
+

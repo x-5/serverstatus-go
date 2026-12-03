@@ -1,0 +1,256 @@
+================================================================
+=== SECTION: host_baseline ===
+TIMESTAMP_UTC_START: 2026-12-02T19:21:42Z
+CWD: /home/antigravity
+COMMAND: bash -c uname -a; lsb_release -ds 2>/dev/null || cat /etc/os-release; nproc; free -h; df -h /home/antigravity /opt /tmp; id
+=== STDOUT+STDERR (VERBATIM) ===
+Linux devbox 6.18.65 #1-NixOS SMP PREEMPT_DYNAMIC @1795419406 x86_64 x86_64 x86_64 GNU/Linux
+Ubuntu 24.04.5 LTS
+2
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       660Mi       6.9Gi       2.7Mi       558Mi       7.1Gi
+Swap:          8.0Gi          0B       8.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          98G  8.4G   85G   9% /
+overlay          98G  8.4G   85G   9% /
+overlay          98G  8.4G   85G   9% /
+uid=1001(antigravity) gid=1001(antigravity) groups=1001(antigravity),27(sudo),990(docker)
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:21:42Z
+
+================================================================
+=== SECTION: apt_get_update ===
+TIMESTAMP_UTC_START: 2026-12-02T19:21:42Z
+CWD: /home/antigravity
+COMMAND: sudo apt-get update
+=== STDOUT+STDERR (VERBATIM) ===
+Hit:1 http://us-central1.gce.archive.ubuntu.com/ubuntu noble InRelease
+Get:2 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:3 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:4 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:5 https://download.docker.com/linux/ubuntu noble InRelease [48.5 kB]
+Get:6 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1,865 kB]
+Get:7 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [74.6 kB]
+Get:8 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [2,196 kB]
+Get:9 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2,480 kB]
+Get:10 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [36.3 kB]
+Get:11 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1,591 kB]
+Hit:12 https://ppa.launchpadcontent.net/git-core/ppa/ubuntu noble InRelease
+Get:13 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [2,316 kB]
+Get:14 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1,547 kB]
+Get:15 https://download.docker.com/linux/ubuntu noble/stable amd64 Packages [91.8 kB]
+Fetched 12.6 MB in 1s (9,774 kB/s)
+Reading package lists...
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 3
+TIMESTAMP_UTC_END: 2026-12-02T19:21:45Z
+
+================================================================
+=== SECTION: apt_get_install ===
+TIMESTAMP_UTC_START: 2026-12-02T19:21:45Z
+CWD: /home/antigravity
+COMMAND: sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends qemu-user upx-ucl binutils-mipsel-linux-gnu
+=== STDOUT+STDERR (VERBATIM) ===
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Suggested packages:
+  binutils-doc
+Recommended packages:
+  qemu-user-binfmt
+The following NEW packages will be installed:
+  binutils-mipsel-linux-gnu qemu-user upx-ucl
+0 upgraded, 3 newly installed, 0 to remove and 99 not upgraded.
+Need to get 13.4 MB of archives.
+After this operation, 85.4 MB of additional disk space will be used.
+Get:1 http://us-central1.gce.archive.ubuntu.com/ubuntu noble-updates/universe amd64 qemu-user amd64 1:8.2.2+ds-0ubuntu1.18 [9,635 kB]
+Get:2 http://us-central1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 upx-ucl amd64 4.2.2-3 [705 kB]
+Get:3 http://us-central1.gce.archive.ubuntu.com/ubuntu noble/universe amd64 binutils-mipsel-linux-gnu amd64 2.42-2ubuntu1cross5 [3,054 kB]
+Fetched 13.4 MB in 0s (32.8 MB/s)
+Selecting previously unselected package qemu-user.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 79060 files and directories currently installed.)
+Preparing to unpack .../qemu-user_1%3a8.2.2+ds-0ubuntu1.18_amd64.deb ...
+Unpacking qemu-user (1:8.2.2+ds-0ubuntu1.18) ...
+Selecting previously unselected package upx-ucl.
+Preparing to unpack .../upx-ucl_4.2.2-3_amd64.deb ...
+Unpacking upx-ucl (4.2.2-3) ...
+Selecting previously unselected package binutils-mipsel-linux-gnu.
+Preparing to unpack .../binutils-mipsel-linux-gnu_2.42-2ubuntu1cross5_amd64.deb ...
+Unpacking binutils-mipsel-linux-gnu (2.42-2ubuntu1cross5) ...
+Setting up qemu-user (1:8.2.2+ds-0ubuntu1.18) ...
+Setting up binutils-mipsel-linux-gnu (2.42-2ubuntu1cross5) ...
+Setting up upx-ucl (4.2.2-3) ...
+update-alternatives: error: no alternatives for upx
+update-alternatives: using /usr/bin/upx-ucl to provide /usr/bin/upx (upx) in auto mode
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 6
+TIMESTAMP_UTC_END: 2026-12-02T19:21:51Z
+
+================================================================
+=== SECTION: dpkg_query ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:08Z
+CWD: /home/antigravity
+COMMAND: dpkg-query -W -f=${Package}\t${Version}\t${Status}\n qemu-user upx-ucl binutils-mipsel-linux-gnu
+=== STDOUT+STDERR (VERBATIM) ===
+binutils-mipsel-linux-gnu	2.42-2ubuntu1cross5	install ok installed
+qemu-user	1:8.2.2+ds-0ubuntu1.18	install ok installed
+upx-ucl	4.2.2-3	install ok installed
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:08Z
+
+================================================================
+=== SECTION: command_v ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:08Z
+CWD: /home/antigravity
+COMMAND: bash -c command -v qemu-mipsel upx upx-ucl mipsel-linux-gnu-objdump mipsel-linux-gnu-readelf && echo "upx_resolved=$(readlink -f $(command -v upx))"
+=== STDOUT+STDERR (VERBATIM) ===
+/usr/bin/qemu-mipsel
+/usr/bin/upx
+/usr/bin/upx-ucl
+/usr/bin/mipsel-linux-gnu-objdump
+/usr/bin/mipsel-linux-gnu-readelf
+upx_resolved=/usr/bin/upx-ucl
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:08Z
+
+================================================================
+=== SECTION: qemu_mipsel_version ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:08Z
+CWD: /home/antigravity
+COMMAND: qemu-mipsel --version
+=== STDOUT+STDERR (VERBATIM) ===
+qemu-mipsel version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:08Z
+
+================================================================
+=== SECTION: qemu_mipsel_cpu_help ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:08Z
+CWD: /home/antigravity
+COMMAND: qemu-mipsel -cpu help
+=== STDOUT+STDERR (VERBATIM) ===
+MIPS '4Kc'
+MIPS '4Km'
+MIPS '4KEcR1'
+MIPS 'XBurstR1'
+MIPS '4KEmR1'
+MIPS '4KEc'
+MIPS '4KEm'
+MIPS '24Kc'
+MIPS '24KEc'
+MIPS '24Kf'
+MIPS '34Kf'
+MIPS '74Kf'
+MIPS 'XBurstR2'
+MIPS 'M14K'
+MIPS 'M14Kc'
+MIPS 'P5600'
+MIPS 'mips32r6-generic'
+MIPS 'I7200'
+=== RESULT ===
+EXIT_CODE: 1
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:08Z
+
+================================================================
+=== SECTION: upx_version ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:08Z
+CWD: /home/antigravity
+COMMAND: upx --version
+=== STDOUT+STDERR (VERBATIM) ===
+upx 4.2.2
+UCL data compression library 1.03
+zlib data compression library 1.3.0.1-motley
+LZMA SDK version 4.43
+doctest C++ testing framework version 2.4.11
+Copyright (C) 1996-2024 Markus Franz Xaver Johannes Oberhumer
+Copyright (C) 1996-2024 Laszlo Molnar
+Copyright (C) 2000-2024 John F. Reiser
+Copyright (C) 2002-2024 Jens Medoch
+Copyright (C) 1995-2023 Jean-loup Gailly and Mark Adler
+Copyright (C) 1999-2006 Igor Pavlov
+Copyright (C) 2016-2023 Viktor Kirilov
+UPX comes with ABSOLUTELY NO WARRANTY; for details type 'upx -L'.
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:08Z
+
+================================================================
+=== SECTION: mipsel_objdump_version ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:08Z
+CWD: /home/antigravity
+COMMAND: mipsel-linux-gnu-objdump --version
+=== STDOUT+STDERR (VERBATIM) ===
+GNU objdump (GNU Binutils for Ubuntu) 2.42
+Copyright (C) 2024 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) any later version.
+This program has absolutely no warranty.
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:08Z
+
+================================================================
+=== SECTION: mipsel_readelf_version ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:08Z
+CWD: /home/antigravity
+COMMAND: mipsel-linux-gnu-readelf --version
+=== STDOUT+STDERR (VERBATIM) ===
+GNU readelf (GNU Binutils for Ubuntu) 2.42
+Copyright (C) 2024 Free Software Foundation, Inc.
+This program is free software; you may redistribute it under the terms of
+the GNU General Public License version 3 or (at your option) any later version.
+This program has absolutely no warranty.
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:08Z
+
+================================================================
+=== SECTION: rust_baseline ===
+TIMESTAMP_UTC_START: 2026-12-02T19:22:08Z
+CWD: /home/antigravity
+COMMAND: bash -c which rustup rustc cargo; echo RUSTUP_HOME=${RUSTUP_HOME:-}; echo CARGO_HOME=${CARGO_HOME:-}; rustup --version; rustc --version; cargo --version; rustup show
+=== STDOUT+STDERR (VERBATIM) ===
+/opt/cargo/bin/rustup
+/opt/cargo/bin/rustc
+/opt/cargo/bin/cargo
+RUSTUP_HOME=/opt/rustup
+CARGO_HOME=/opt/cargo
+rustup 1.29.3 (edbc831ce 2026-11-02)
+info: This is the version for the rustup toolchain manager, not the rustc compiler.
+info: the currently active `rustc` version is `rustc 1.100.0 (0ef1bc386 2026-11-09)`
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+Default host: x86_64-unknown-linux-gnu
+rustup home:  /opt/rustup
+
+installed toolchains
+--------------------
+stable-x86_64-unknown-linux-gnu (active, default)
+
+active toolchain
+----------------
+name: stable-x86_64-unknown-linux-gnu
+active because: it's the default toolchain
+installed targets:
+  x86_64-unknown-linux-gnu
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:22:08Z
+

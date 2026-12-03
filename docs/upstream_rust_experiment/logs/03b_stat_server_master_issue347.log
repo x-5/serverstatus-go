@@ -1,0 +1,126 @@
+=== LOG META ===
+TIMESTAMP_UTC_START: 2026-12-02T20:10:23Z
+CWD: /home/antigravity
+BINARY: /home/antigravity/upstream_ref/bin/stat_server_master
+COMMAND: Empirical verification of upstream Issue #347 (jsonwebtoken + rustls CryptoProvider panic) on self-built master stat_server
+=== STDOUT+STDERR (VERBATIM) ===
+=== Binary Metadata ===
+16827192 /home/antigravity/upstream_ref/bin/stat_server_master
+e6f9d00e7fbda4e22ec2f43911e2e442ab130dbf88bc149cbfecea8dafa7bf91  /home/antigravity/upstream_ref/bin/stat_server_master
+stat_server v1.8.2 (255ff33, 2026-12-02 19:39:14 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+
+=== TEST A: POST /api/admin/authorize (jsonwebtoken CryptoProvider panic) ===
+Calling POST http://127.0.0.1:45425/api/admin/authorize with payload {"username":"admin","password":"adminpass"} ...
+curl: (52) Empty reply from server
+bash: line 58: 152382 Aborted                 env --chdir="$TMPDIR" RUST_BACKTRACE=1 "$BIN" -c "$TMPDIR/a.toml" > "$TMPDIR/a_server.log" 2>&1
+
+CURL_EXIT_CODE=52
+SERVER_EXIT_CODE=134 (note: 134 = 128+6 SIGABRT from panic=abort)
+--- Server A verbatim stdout+stderr ---
+✨ stat_server v1.8.2 (255ff33, 2026-12-02 19:39:14 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+✨ run in normal mode, load conf from local file `/tmp/m4_issue347_check.uG46hT/a.toml
+✨ admin_user: admin
+✨ admin_pass: adminpass
+🚀 listening on grpc://127.0.0.1:52823
+🚀 listening on http://127.0.0.1:45425
+
+thread 'tokio-runtime-worker' (152385) panicked at /opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/jsonwebtoken-10.3.0/src/crypto/mod.rs:124:40:
+
+Could not automatically determine the process-level CryptoProvider from jsonwebtoken crate features.
+Call CryptoProvider::install_default() before this point to select a provider manually, or make sure exactly one of the 'rust_crypto' and 'aws_lc_rs' features is enabled.
+See the documentation of the CryptoProvider type for more information.
+
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::panicking::panic_display::<&str>
+   3: <<jsonwebtoken::crypto::CryptoProvider>::from_crate_features::INSTANCE::{closure#0} as core::ops::function::FnOnce<(&jsonwebtoken::algorithms::Algorithm, &jsonwebtoken::encoding::EncodingKey)>>::call_once
+   4: <stat_server::jwt::authorize as axum::handler::Handler<(axum_core::extract::private::ViaRequest, axum::json::Json<stat_server::jwt::AuthPayload>), ()>>::call::{closure#0}
+   5: <axum::util::MapIntoResponseFuture<axum::handler::future::IntoServiceFuture<core::pin::Pin<alloc::boxed::Box<dyn core::future::future::Future<Output = http::response::Response<axum_core::body::Body>> + core::marker::Send>>>> as core::future::future::Future>::poll
+   6: <tower::util::oneshot::Oneshot<tower::util::boxed_clone_sync::BoxCloneSyncService<http::request::Request<axum_core::body::Body>, http::response::Response<axum_core::body::Body>, !>, http::request::Request<axum_core::body::Body>> as core::future::future::Future>::poll
+   7: <axum::routing::route::RouteFuture<!> as core::future::future::Future>::poll
+   8: <axum::util::MapIntoResponseFuture<tower::util::map_err::MapErrFuture<tower_http::cors::ResponseFuture<axum::routing::route::RouteFuture<!>>, <! as core::convert::Into<!>>::into>> as core::future::future::Future>::poll
+   9: <tower::util::oneshot::Oneshot<tower::util::boxed_clone_sync::BoxCloneSyncService<http::request::Request<axum_core::body::Body>, http::response::Response<axum_core::body::Body>, !>, http::request::Request<axum_core::body::Body>> as core::future::future::Future>::poll
+  10: <axum::routing::route::RouteFuture<!> as core::future::future::Future>::poll
+  11: <hyper_util::service::glue::TowerToHyperServiceFuture<tower::util::map_request::MapRequest<axum::routing::Router, axum::serve::handle_connection<tokio::net::tcp::listener::TcpListener, axum::routing::Router, axum::routing::Router>::{closure#0}::{closure#2}>, http::request::Request<hyper::body::incoming::Incoming>> as core::future::future::Future>::poll
+  12: <hyper_util::server::conn::auto::UpgradeableConnection<hyper_util::rt::tokio::TokioIo<tokio::net::tcp::stream::TcpStream>, hyper_util::service::glue::TowerToHyperService<tower::util::map_request::MapRequest<axum::routing::Router, axum::serve::handle_connection<tokio::net::tcp::listener::TcpListener, axum::routing::Router, axum::routing::Router>::{closure#0}::{closure#2}>>, hyper_util::rt::tokio::TokioExecutor> as core::future::future::Future>::poll
+  13: axum::serve::handle_connection::<tokio::net::tcp::listener::TcpListener, axum::routing::Router, axum::routing::Router>::{closure#0}::{closure#3}
+  14: tokio::runtime::task::raw::poll::<axum::serve::handle_connection<tokio::net::tcp::listener::TcpListener, axum::routing::Router, axum::routing::Router>::{closure#0}::{closure#3}, alloc::sync::Arc<tokio::runtime::scheduler::multi_thread::handle::Handle>>
+  15: <tokio::runtime::scheduler::multi_thread::worker::Context>::run_task
+  16: tokio::runtime::task::raw::poll::<tokio::runtime::blocking::task::BlockingTask<<tokio::runtime::scheduler::multi_thread::worker::Launch>::launch::{closure#0}>, tokio::runtime::blocking::schedule::BlockingSchedule>
+  17: <tokio::runtime::task::UnownedTask<tokio::runtime::blocking::schedule::BlockingSchedule>>::run
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+=== Generating Ephemeral Self-Signed CA + Server Certs ===
+.+..+.+...........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.......+...+..+..........+............+.....+......+.+........+...+....+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..............+......+...+.+............+.....+...+....+...+..+...+..........+............+..+....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+...+...+.......+...........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*....+...+..+.+..+............+.+........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.....+.+...+..+.......+..+.+...+..+.......+..+....+............+..+......+................+.........+..+...+.+.....+.........+....+...............+..+.+.........+.........+..+.............+....................+.+.....+...+.+..+...+....+...............+......+..+.........+...+.+......+...+..+...+...............+.+..+....+......+...+..............+...+...+.+........+.....................+......+.+...+.........+........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----
+....+.....+......+.......+..+......+...+....+........+.......+...+.....+....+...........+............+.......+......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+.....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+..+......+....+...+.........+...+......+..+...+....+..+...+............+......+....+........+.+..+....+...+..+...+.......+.....+....+.....................+......+........+....+.................+...+...+....+...........+..........+..+...............+.+.........+...+...............+....................+.......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+..+...+....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+.....+.+...+.........+...+..+...+..........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..........+.....+....+.....+..................+.+...........+......+..........+...+.....+....+..+.+...+.........+.....+.......+...+............+......+...+..............+.+..+...+......+...+............+.+.....+...+....+...+.....+....+...........+...+.+.........+......+......+...+.....+.+........+............+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----
+Certificate request self-signature ok
+subject=CN = 127.0.0.1
+
+=== TEST B: grpc_tls = 1 (rustls CryptoProvider panic) ===
+bash: line 101: 152502 Aborted                 timeout 5 env --chdir="$TMPDIR" RUST_BACKTRACE=1 "$BIN" -c "$TMPDIR/b.toml" > "$TMPDIR/b_server.log" 2>&1
+SERVER_GRPC_TLS_1_EXIT_CODE=134 (134 = 128+6 SIGABRT)
+--- Server B verbatim stdout+stderr ---
+✨ stat_server v1.8.2 (255ff33, 2026-12-02 19:39:14 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+✨ run in normal mode, load conf from local file `/tmp/m4_issue347_check.uG46hT/b.toml
+✨ admin_user: admin
+✨ admin_pass: e5b5cba1-f509-401c-a3c6-c753c7de5917
+🚀 listening on grpc://127.0.0.1:44915 + TLS
+
+thread 'tokio-runtime-worker' (152505) panicked at /opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-0.23.36/src/crypto/mod.rs:249:14:
+
+Could not automatically determine the process-level CryptoProvider from Rustls crate features.
+Call CryptoProvider::install_default() before this point to select a provider manually, or make sure exactly one of the 'aws-lc-rs' and 'ring' features is enabled.
+See the documentation of the CryptoProvider type for more information.
+            
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::option::expect_failed
+   3: <rustls::crypto::CryptoProvider>::get_default_or_install_from_crate_features
+   4: stat_server::main::{closure#0}::{closure#0}
+   5: tokio::runtime::task::raw::poll::<stat_server::main::{closure#0}::{closure#0}, alloc::sync::Arc<tokio::runtime::scheduler::multi_thread::handle::Handle>>
+   6: <tokio::runtime::scheduler::multi_thread::worker::Context>::run_task
+   7: tokio::runtime::task::raw::poll::<tokio::runtime::blocking::task::BlockingTask<<tokio::runtime::scheduler::multi_thread::worker::Launch>::launch::{closure#0}>, tokio::runtime::blocking::schedule::BlockingSchedule>
+   8: <tokio::runtime::task::UnownedTask<tokio::runtime::blocking::schedule::BlockingSchedule>>::run
+🚀 listening on http://127.0.0.1:40563
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+=== TEST C: grpc_tls = 2 / mTLS (rustls CryptoProvider panic) ===
+bash: line 117: 152614 Aborted                 timeout 5 env --chdir="$TMPDIR" RUST_BACKTRACE=1 "$BIN" -c "$TMPDIR/c.toml" > "$TMPDIR/c_server.log" 2>&1
+SERVER_GRPC_TLS_2_EXIT_CODE=134 (134 = 128+6 SIGABRT)
+--- Server C verbatim stdout+stderr ---
+✨ stat_server v1.8.2 (255ff33, 2026-12-02 19:39:14 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+✨ run in normal mode, load conf from local file `/tmp/m4_issue347_check.uG46hT/c.toml
+✨ admin_user: admin
+✨ admin_pass: fe389a83-2917-44e4-8b16-7251eb04c0e9
+🚀 listening on grpc://127.0.0.1:55547 + mTLS
+
+thread 'tokio-runtime-worker' (152617) panicked at /opt/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-0.23.36/src/crypto/mod.rs:249:14:
+
+Could not automatically determine the process-level CryptoProvider from Rustls crate features.
+Call CryptoProvider::install_default() before this point to select a provider manually, or make sure exactly one of the 'aws-lc-rs' and 'ring' features is enabled.
+See the documentation of the CryptoProvider type for more information.
+            
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+   1: core::panicking::panic_fmt
+   2: core::option::expect_failed
+   3: <rustls::crypto::CryptoProvider>::get_default_or_install_from_crate_features
+   4: stat_server::main::{closure#0}::{closure#0}
+   5: tokio::runtime::task::raw::poll::<stat_server::main::{closure#0}::{closure#0}, alloc::sync::Arc<tokio::runtime::scheduler::multi_thread::handle::Handle>>
+   6: <tokio::runtime::scheduler::multi_thread::worker::Context>::run_task
+   7: tokio::runtime::task::raw::poll::<tokio::runtime::blocking::task::BlockingTask<<tokio::runtime::scheduler::multi_thread::worker::Launch>::launch::{closure#0}>, tokio::runtime::blocking::schedule::BlockingSchedule>
+   8: <tokio::runtime::task::UnownedTask<tokio::runtime::blocking::schedule::BlockingSchedule>>::run
+🚀 listening on http://127.0.0.1:33353
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+=== Post-Test Stray Process Check ===
+NO_STRAY_PROCS_OK
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 2
+TIMESTAMP_UTC_END: 2026-12-02T20:10:25Z

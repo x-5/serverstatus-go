@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "errors": [],
+  "clients": {
+    "rust_x86_64": {
+      "host": "s4_rust_busybox",
+      "online4": true,
+      "tcp_count": 4294967295,
+      "udp_count": 4294967295,
+      "process_count": 4294967294,
+      "thread_count": 4294967294,
+      "shim_call_count": 8,
+      "shim_sample_calls": [
+        "ps -ef",
+        "ps -eLf",
+        "ps -ef",
+        "ps -eLf",
+        "ps -ef",
+        "ps -eLf",
+        "ps -ef",
+        "ps -eLf"
+      ],
+      "underflow_detected": true
+    },
+    "go_general_amd64": {
+      "host": "s4_go_general_busybox",
+      "online4": true,
+      "tcp_count": 323,
+      "udp_count": 2,
+      "process_count": 79,
+      "thread_count": 128,
+      "shim_call_count": 0,
+      "shim_sample_calls": [],
+      "underflow_detected": false
+    },
+    "go_router_amd64": {
+      "host": "s4_go_router_busybox",
+      "online4": true,
+      "tcp_count": 324,
+      "udp_count": 2,
+      "process_count": 79,
+      "thread_count": 128,
+      "shim_call_count": 0,
+      "shim_sample_calls": [],
+      "underflow_detected": false
+    },
+    "go_router_mipsle_qemu": {
+      "host": "s4_go_router_mips_busybox",
+      "online4": true,
+      "tcp_count": 323,
+      "udp_count": 2,
+      "process_count": 79,
+      "thread_count": 128,
+      "shim_call_count": 0,
+      "shim_sample_calls": [],
+      "underflow_detected": false
+    }
+  }
+}

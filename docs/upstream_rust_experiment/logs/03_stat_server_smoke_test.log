@@ -1,0 +1,39 @@
+=== LOG META ===
+TIMESTAMP_UTC_START: 2026-12-02T19:43:03Z
+CWD: /home/antigravity
+COMMAND: stat_server smoke test in ephemeral mktemp -d /tmp/stat_server_smoke.XXXXXX
+=== STDOUT+STDERR (VERBATIM) ===
+SMOKE_DIR=/tmp/stat_server_smoke.QTvpYi
+Picked ephemeral ports: HTTP=38865 GRPC=41739
+=== Config Validation (-t -c) ===
+✨ stat_server v1.8.2 (255ff33, 2026-12-02 19:39:14 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+✨ the conf file /tmp/stat_server_smoke.QTvpYi/smoke.toml syntax is ok
+✨ the conf file /tmp/stat_server_smoke.QTvpYi/smoke.toml test is successful
+Started stat_server PID=74897
+Ready on poll attempt 3 (HTTP 200)
+=== HTTP Headers & Body ===
+HTTP/1.1 200 OK
+content-type: application/json
+vary: origin, access-control-request-method, access-control-request-headers
+access-control-allow-origin: *
+content-length: 35
+date: Wed, 02 Dec 2026 19:43:04 GMT
+
+{"updated":1796240584,"servers":[]}
+=== gRPC TCP Port Check ===
+GRPC_PORT_OPEN_OK
+=== Server Startup Log ===
+✨ stat_server v1.8.2 (255ff33, 2026-12-02 19:39:14 UTC, rustc 1.100.0, x86_64-unknown-linux-gnu)
+✨ run in normal mode, load conf from local file `/tmp/stat_server_smoke.QTvpYi/smoke.toml
+✨ admin_user: admin
+✨ admin_pass: e01cff6c-18cc-408b-b363-f3919d559405
+🚀 listening on http://127.0.0.1:38865
+🚀 listening on grpc://127.0.0.1:41739
+stat_server cleanly stopped
+=== Post-Smoke Stray Process & Git Cleanliness Check ===
+NO_STRAY_STAT_SERVER_OK (pgrep -x stat_server returned empty)
+GIT_STATUS_PORCELAIN_IGNORED_CLEAN_OK
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 1
+TIMESTAMP_UTC_END: 2026-12-02T19:43:04Z

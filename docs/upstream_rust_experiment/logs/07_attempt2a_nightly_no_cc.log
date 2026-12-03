@@ -1,0 +1,510 @@
+=== LOG META ===
+TIMESTAMP_UTC_START: 2026-12-02T19:44:46Z
+CWD: /home/antigravity/upstream_ref/ServerStatus-Rust
+ENV_OVERRIDES: CARGO_TARGET_DIR=/home/antigravity/upstream_ref/build_target CARGO_TERM_COLOR=never CMAKE_BUILD_PARALLEL_LEVEL=2
+PATH: /opt/antigravity/bin:/opt/nvm/current/bin:/opt/pyenv/shims:/opt/pyenv/bin:/opt/pipx/bin:/opt/cargo/bin:/usr/local/bun/bin:/go/bin:/usr/local/go/bin:/usr/share/maven/bin:/usr/share/gradle/bin:/opt/android-sdk/cmdline-tools/latest/bin:/opt/android-sdk/platform-tools:/usr/lib/dotnet:/opt/flutter/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/antigravity/.dotnet/tools
+MIPS_CC_CHECK: NONE_FOUND
+COMMAND: timeout 360 cargo +nightly build --release --locked --bin stat_client -Z build-std=core,alloc,std,panic_abort --target mipsel-unknown-linux-musl
+=== STDOUT+STDERR (VERBATIM) ===
+warning: `package.homepage` is redundant with `package.repository`
+  --> common/Cargo.toml:12:12
+   |
+12 | homepage = "https://github.com/zdz/ServerStatus-Rust"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13 | repository = "https://github.com/zdz/ServerStatus-Rust"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `stat_common` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> client/Cargo.toml:14:12
+   |
+14 | homepage = "https://github.com/zdz/ServerStatus-Rust"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 | repository = "https://github.com/zdz/ServerStatus-Rust"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `stat_client` (manifest) generated 1 warning
+warning: `package.homepage` is redundant with `package.repository`
+  --> server/Cargo.toml:14:12
+   |
+14 | homepage = "https://github.com/zdz/ServerStatus-Rust"
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+15 | repository = "https://github.com/zdz/ServerStatus-Rust"
+   |              ------------------------------------------
+   |
+   = note: `cargo::redundant_homepage` is set to `warn` by default
+help: consider removing `package.homepage`
+warning: `stat_server` (manifest) generated 1 warning
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cfg-if v1.0.4
+  Downloaded getopts v0.2.24
+  Downloaded memchr v2.8.3
+  Downloaded foldhash v0.2.0
+  Downloaded addr2line v0.27.1
+  Downloaded rustc-literal-escaper v0.0.8
+  Downloaded rustc-demangle v0.1.28
+  Downloaded hashbrown v0.17.1
+  Downloaded miniz_oxide v0.9.1
+  Downloaded gimli v0.34.0
+  Downloaded object v0.39.1
+  Downloaded libc v0.2.191
+   Compiling compiler_builtins v0.1.160 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.191
+   Compiling object v0.39.1
+   Compiling std v0.0.0 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.12
+   Compiling quote v1.0.36
+   Compiling syn v2.0.114
+   Compiling libc v0.2.180
+   Compiling serde_core v1.0.228
+   Compiling autocfg v1.2.0
+   Compiling serde v1.0.228
+   Compiling serde_derive v1.0.228
+   Compiling jobserver v0.1.30
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.8
+   Compiling cc v1.2.54
+   Compiling portable-atomic v1.13.0
+   Compiling cmake v0.1.57
+   Compiling lock_api v0.4.11
+   Compiling rustc-std-workspace-core v1.99.0 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling unwind v0.0.0 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling memchr v2.8.3
+   Compiling adler2 v2.0.1
+   Compiling rustc-demangle v0.1.28
+   Compiling cfg-if v1.0.4
+   Compiling rustc-std-workspace-alloc v1.99.0 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling gimli v0.34.0
+   Compiling addr2line v0.27.1
+   Compiling miniz_oxide v0.9.1
+   Compiling std_detect v0.1.5 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling hashbrown v0.17.1
+   Compiling panic_unwind v0.0.0 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling panic_abort v0.0.0 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling rustc-literal-escaper v0.0.8
+   Compiling parking_lot_core v0.9.9
+   Compiling tokio-macros v2.6.0
+   Compiling synstructure v0.13.2
+   Compiling version_check v0.9.4
+   Compiling anyhow v1.0.100
+   Compiling unicase v2.7.0
+   Compiling zerofrom-derive v0.1.6
+   Compiling slab v0.4.9
+   Compiling tracing-attributes v0.1.27
+   Compiling dunce v1.0.5
+   Compiling fs_extra v1.3.0
+   Compiling aws-lc-sys v0.39.1
+   Compiling proc_macro v0.0.0 (/opt/rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling cfg-if v1.0.0
+   Compiling memchr v2.7.2
+   Compiling smallvec v1.13.2
+   Compiling bytes v1.11.1
+   Compiling pin-project-lite v0.2.14
+   Compiling log v0.4.29
+   Compiling futures-core v0.3.31
+   Compiling itoa v1.0.11
+   Compiling once_cell v1.21.3
+   Compiling scopeguard v1.2.0
+   Compiling mio v1.1.1
+   Compiling parking_lot v0.12.1
+   Compiling signal-hook-registry v1.4.1
+   Compiling socket2 v0.6.2
+   Compiling tokio v1.49.0
+   Compiling tracing-core v0.1.32
+   Compiling fnv v1.0.7
+   Compiling http v1.1.0
+   Compiling tracing v0.1.40
+   Compiling zerofrom v0.1.6
+   Compiling stable_deref_trait v1.2.1
+   Compiling yoke-derive v0.8.1
+   Compiling yoke v0.8.1
+   Compiling pin-utils v0.1.0
+   Compiling futures-task v0.3.31
+   Compiling futures-sink v0.3.31
+   Compiling futures-io v0.3.31
+   Compiling hashbrown v0.16.1
+   Compiling equivalent v1.0.1
+   Compiling zeroize v1.8.2
+warning: aws-lc-sys@0.39.1: Environment Variable found 'CARGO_ENCODED_RUSTFLAGS': ''
+warning: aws-lc-sys@0.39.1: Emitting configuration: cargo:rustc-cfg=universal_no_u1
+warning: aws-lc-sys@0.39.1: Building with: CC
+warning: aws-lc-sys@0.39.1: Symbol Prefix: Some("aws_lc_0_39_1")
+warning: aws-lc-sys@0.39.1: Target platform: 'mipsel-unknown-linux-musl'
+warning: aws-lc-sys@0.39.1: No target-specific source found: linux-mips
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compilation of 'c11.c' failed - Err(Error { kind: ToolNotFound, message: "failed to find tool \"mipsel-linux-musl-gcc\": No such file or directory (os error 2)" }).
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: NOTICE: Build environment source paths might be visible in release binary.
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compilation of 'stdalign_check.c' failed - Err(Error { kind: ToolNotFound, message: "failed to find tool \"mipsel-linux-musl-gcc\": No such file or directory (os error 2)" }).
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compilation of 'builtin_swap_check.c' failed - Err(Error { kind: ToolNotFound, message: "failed to find tool \"mipsel-linux-musl-gcc\": No such file or directory (os error 2)" }).
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compilation of 'linux_random_h.c' failed - Err(Error { kind: ToolNotFound, message: "failed to find tool \"mipsel-linux-musl-gcc\": No such file or directory (os error 2)" }).
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compilation of 'linux_random_h.c' failed - Err(Error { kind: ToolNotFound, message: "failed to find tool \"mipsel-linux-musl-gcc\": No such file or directory (os error 2)" }).
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+warning: aws-lc-sys@0.39.1: Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+error: failed to run custom build command for `aws-lc-sys v0.39.1`
+
+Caused by:
+  process didn't exit successfully: `/home/antigravity/upstream_ref/build_target/release/build/aws-lc-sys/ca3037884354a1c3/out/build_script_main` (exit status: 1)
+  --- stdout
+  cargo:rerun-if-env-changed=AWS_LC_SYS_NO_PREFIX_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_NO_PREFIX
+  cargo:rerun-if-env-changed=AWS_LC_SYS_PREGENERATING_BINDINGS_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_PREGENERATING_BINDINGS
+  cargo:rerun-if-env-changed=AWS_LC_SYS_EXTERNAL_BINDGEN_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_EXTERNAL_BINDGEN
+  cargo:rerun-if-env-changed=AWS_LC_SYS_NO_ASM_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_NO_ASM
+  cargo:rerun-if-env-changed=AWS_LC_SYS_PREBUILT_NASM_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_PREBUILT_NASM
+  cargo:rerun-if-env-changed=AWS_LC_SYS_C_STD_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_C_STD
+  cargo:rerun-if-env-changed=AWS_LC_SYS_CMAKE_BUILDER_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_CMAKE_BUILDER
+  cargo:rerun-if-env-changed=AWS_LC_SYS_NO_PREGENERATED_SRC_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_NO_PREGENERATED_SRC
+  cargo:rerun-if-env-changed=AWS_LC_SYS_EFFECTIVE_TARGET_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_EFFECTIVE_TARGET
+  cargo:rerun-if-env-changed=AWS_LC_SYS_NO_JITTER_ENTROPY_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_NO_JITTER_ENTROPY
+  cargo:rerun-if-env-changed=AWS_LC_SYS_NO_U1_BINDINGS_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_NO_U1_BINDINGS
+  cargo:rerun-if-env-changed=AWS_LC_SYS_INCLUDES_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_INCLUDES
+  cargo:rerun-if-env-changed=CARGO_ENCODED_RUSTFLAGS
+  cargo:warning=Environment Variable found 'CARGO_ENCODED_RUSTFLAGS': ''
+  cargo:warning=Emitting configuration: cargo:rustc-cfg=universal_no_u1
+  cargo:rustc-cfg=universal_no_u1
+  cargo:rerun-if-env-changed=AWS_LC_SYS_STATIC_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_STATIC
+  cargo:rerun-if-env-changed=CARGO_FEATURE_SSL
+  cargo:warning=Building with: CC
+  cargo:warning=Symbol Prefix: Some("aws_lc_0_39_1")
+  cargo:rerun-if-env-changed=CARGO_FEATURE_SSL
+  cargo:warning=Target platform: 'mipsel-unknown-linux-musl'
+  cargo:root=/home/antigravity/upstream_ref/build_target/mipsel-unknown-linux-musl/release/build/aws-lc-sys/16ec40e475aeaaa9/out
+  cargo:warning=No target-specific source found: linux-mips
+  cargo:rerun-if-env-changed=AWS_LC_SYS_TARGET_CFLAGS_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_TARGET_CFLAGS
+  cargo:rerun-if-env-changed=TARGET_CFLAGS_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  cargo:rerun-if-env-changed=AWS_LC_SYS_CFLAGS_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_CFLAGS
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=CFLAGS
+  OPT_LEVEL = Some(z)
+  OUT_DIR = Some(/home/antigravity/upstream_ref/build_target/mipsel-unknown-linux-musl/release/build/aws-lc-sys/16ec40e475aeaaa9/out)
+  TARGET = Some(mipsel-unknown-linux-musl)
+  CARGO_ENCODED_RUSTFLAGS = Some()
+  HOST = Some(x86_64-unknown-linux-gnu)
+  cargo:rerun-if-env-changed=CC_mipsel-unknown-linux-musl
+  CC_mipsel-unknown-linux-musl = None
+  cargo:rerun-if-env-changed=CC_mipsel_unknown_linux_musl
+  CC_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=TARGET_CC
+  TARGET_CC = None
+  cargo:rerun-if-env-changed=CC
+  CC = None
+  cargo:rerun-if-env-changed=CROSS_COMPILE
+  CROSS_COMPILE = None
+  RUSTC_LINKER = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  RUSTC_WRAPPER = None
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  DEBUG = Some(false)
+  CARGO_CFG_TARGET_FEATURE = None
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  CFLAGS_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel-unknown-linux-musl
+  CFLAGS_mipsel-unknown-linux-musl = None
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  OPT_LEVEL = Some(z)
+  TARGET = Some(mipsel-unknown-linux-musl)
+  CARGO_ENCODED_RUSTFLAGS = Some()
+  HOST = Some(x86_64-unknown-linux-gnu)
+  cargo:rerun-if-env-changed=CC_mipsel-unknown-linux-musl
+  CC_mipsel-unknown-linux-musl = None
+  cargo:rerun-if-env-changed=CC_mipsel_unknown_linux_musl
+  CC_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=TARGET_CC
+  TARGET_CC = None
+  cargo:rerun-if-env-changed=CC
+  CC = None
+  cargo:rerun-if-env-changed=CROSS_COMPILE
+  CROSS_COMPILE = None
+  RUSTC_LINKER = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  RUSTC_WRAPPER = None
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  DEBUG = Some(false)
+  CARGO_CFG_TARGET_FEATURE = None
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  CFLAGS_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel-unknown-linux-musl
+  CFLAGS_mipsel-unknown-linux-musl = None
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  cargo:warning=Compilation of 'c11.c' failed - Err(Error { kind: ToolNotFound, message: "failed to find tool \"mipsel-linux-musl-gcc\": No such file or directory (os error 2)" }).
+  cargo:rerun-if-env-changed=AWS_LC_SYS_TARGET_CC_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_TARGET_CC
+  cargo:rerun-if-env-changed=TARGET_CC_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=TARGET_CC
+  cargo:rerun-if-env-changed=AWS_LC_SYS_CC_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_CC
+  cargo:rerun-if-env-changed=CC_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=CC
+  cargo:rerun-if-env-changed=AWS_LC_SYS_TARGET_CXX_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_TARGET_CXX
+  cargo:rerun-if-env-changed=TARGET_CXX_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=TARGET_CXX
+  cargo:rerun-if-env-changed=AWS_LC_SYS_CXX_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_CXX
+  cargo:rerun-if-env-changed=CXX_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=CXX
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  OUT_DIR = Some(/home/antigravity/upstream_ref/build_target/mipsel-unknown-linux-musl/release/build/aws-lc-sys/16ec40e475aeaaa9/out)
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  TARGET = Some(mipsel-unknown-linux-musl)
+  CARGO_CFG_TARGET_FEATURE = None
+  HOST = Some(x86_64-unknown-linux-gnu)
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  CFLAGS_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel-unknown-linux-musl
+  CFLAGS_mipsel-unknown-linux-musl = None
+  cargo:warning=NOTICE: Build environment source paths might be visible in release binary.
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  OUT_DIR = Some(/home/antigravity/upstream_ref/build_target/mipsel-unknown-linux-musl/release/build/aws-lc-sys/16ec40e475aeaaa9/out)
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  TARGET = Some(mipsel-unknown-linux-musl)
+  CARGO_CFG_TARGET_FEATURE = None
+  HOST = Some(x86_64-unknown-linux-gnu)
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  CFLAGS_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel-unknown-linux-musl
+  CFLAGS_mipsel-unknown-linux-musl = None
+  OPT_LEVEL = Some(z)
+  TARGET = Some(mipsel-unknown-linux-musl)
+  CARGO_ENCODED_RUSTFLAGS = Some()
+  HOST = Some(x86_64-unknown-linux-gnu)
+  cargo:rerun-if-env-changed=CC_mipsel-unknown-linux-musl
+  CC_mipsel-unknown-linux-musl = None
+  cargo:rerun-if-env-changed=CC_mipsel_unknown_linux_musl
+  CC_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=TARGET_CC
+  TARGET_CC = None
+  cargo:rerun-if-env-changed=CC
+  CC = None
+  cargo:rerun-if-env-changed=CROSS_COMPILE
+  CROSS_COMPILE = None
+  RUSTC_LINKER = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  RUSTC_WRAPPER = None
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  DEBUG = Some(false)
+  CARGO_CFG_TARGET_FEATURE = None
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  CFLAGS_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel-unknown-linux-musl
+  CFLAGS_mipsel-unknown-linux-musl = None
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  cargo:warning=Compilation of 'stdalign_check.c' failed - Err(Error { kind: ToolNotFound, message: "failed to find tool \"mipsel-linux-musl-gcc\": No such file or directory (os error 2)" }).
+  OPT_LEVEL = Some(z)
+  TARGET = Some(mipsel-unknown-linux-musl)
+  CARGO_ENCODED_RUSTFLAGS = Some()
+  HOST = Some(x86_64-unknown-linux-gnu)
+  cargo:rerun-if-env-changed=CC_mipsel-unknown-linux-musl
+  CC_mipsel-unknown-linux-musl = None
+  cargo:rerun-if-env-changed=CC_mipsel_unknown_linux_musl
+  CC_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=TARGET_CC
+  TARGET_CC = None
+  cargo:rerun-if-env-changed=CC
+  CC = None
+  cargo:rerun-if-env-changed=CROSS_COMPILE
+  CROSS_COMPILE = None
+  RUSTC_LINKER = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  RUSTC_WRAPPER = None
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  DEBUG = Some(false)
+  CARGO_CFG_TARGET_FEATURE = None
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  CFLAGS_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel-unknown-linux-musl
+  CFLAGS_mipsel-unknown-linux-musl = None
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  cargo:warning=Compilation of 'builtin_swap_check.c' failed - Err(Error { kind: ToolNotFound, message: "failed to find tool \"mipsel-linux-musl-gcc\": No such file or directory (os error 2)" }).
+  OPT_LEVEL = Some(z)
+  TARGET = Some(mipsel-unknown-linux-musl)
+  CARGO_ENCODED_RUSTFLAGS = Some()
+  HOST = Some(x86_64-unknown-linux-gnu)
+  cargo:rerun-if-env-changed=CC_mipsel-unknown-linux-musl
+  CC_mipsel-unknown-linux-musl = None
+  cargo:rerun-if-env-changed=CC_mipsel_unknown_linux_musl
+  CC_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=TARGET_CC
+  TARGET_CC = None
+  cargo:rerun-if-env-changed=CC
+  CC = None
+  cargo:rerun-if-env-changed=CROSS_COMPILE
+  CROSS_COMPILE = None
+  RUSTC_LINKER = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  RUSTC_WRAPPER = None
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  DEBUG = Some(false)
+  CARGO_CFG_TARGET_FEATURE = None
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  CFLAGS_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel-unknown-linux-musl
+  CFLAGS_mipsel-unknown-linux-musl = None
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  cargo:warning=Compilation of 'linux_random_h.c' failed - Err(Error { kind: ToolNotFound, message: "failed to find tool \"mipsel-linux-musl-gcc\": No such file or directory (os error 2)" }).
+  OPT_LEVEL = Some(z)
+  TARGET = Some(mipsel-unknown-linux-musl)
+  CARGO_ENCODED_RUSTFLAGS = Some()
+  HOST = Some(x86_64-unknown-linux-gnu)
+  cargo:rerun-if-env-changed=CC_mipsel-unknown-linux-musl
+  CC_mipsel-unknown-linux-musl = None
+  cargo:rerun-if-env-changed=CC_mipsel_unknown_linux_musl
+  CC_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=TARGET_CC
+  TARGET_CC = None
+  cargo:rerun-if-env-changed=CC
+  CC = None
+  cargo:rerun-if-env-changed=CROSS_COMPILE
+  CROSS_COMPILE = None
+  RUSTC_LINKER = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  RUSTC_WRAPPER = None
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  DEBUG = Some(false)
+  CARGO_CFG_TARGET_FEATURE = None
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  CFLAGS_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel-unknown-linux-musl
+  CFLAGS_mipsel-unknown-linux-musl = None
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  cargo:warning=Compilation of 'linux_random_h.c' failed - Err(Error { kind: ToolNotFound, message: "failed to find tool \"mipsel-linux-musl-gcc\": No such file or directory (os error 2)" }).
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  cargo:rerun-if-env-changed=AWS_LC_SYS_TARGET_CFLAGS_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_TARGET_CFLAGS
+  cargo:rerun-if-env-changed=TARGET_CFLAGS_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  cargo:rerun-if-env-changed=AWS_LC_SYS_CFLAGS_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=AWS_LC_SYS_CFLAGS
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  cargo:rerun-if-env-changed=CFLAGS
+  OUT_DIR = Some(/home/antigravity/upstream_ref/build_target/mipsel-unknown-linux-musl/release/build/aws-lc-sys/16ec40e475aeaaa9/out)
+  OPT_LEVEL = Some(z)
+  TARGET = Some(mipsel-unknown-linux-musl)
+  CARGO_ENCODED_RUSTFLAGS = Some()
+  HOST = Some(x86_64-unknown-linux-gnu)
+  cargo:rerun-if-env-changed=CC_mipsel-unknown-linux-musl
+  CC_mipsel-unknown-linux-musl = None
+  cargo:rerun-if-env-changed=CC_mipsel_unknown_linux_musl
+  CC_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=TARGET_CC
+  TARGET_CC = None
+  cargo:rerun-if-env-changed=CC
+  CC = None
+  cargo:rerun-if-env-changed=CROSS_COMPILE
+  CROSS_COMPILE = None
+  RUSTC_LINKER = None
+  cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+  cargo:warning=Compiler family detection failed due to error: ToolNotFound: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+  RUSTC_WRAPPER = None
+  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+  CRATE_CC_NO_DEFAULTS = None
+  DEBUG = Some(false)
+  CARGO_CFG_TARGET_FEATURE = None
+  cargo:rerun-if-env-changed=CFLAGS
+  CFLAGS = None
+  cargo:rerun-if-env-changed=TARGET_CFLAGS
+  TARGET_CFLAGS = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel_unknown_linux_musl
+  CFLAGS_mipsel_unknown_linux_musl = None
+  cargo:rerun-if-env-changed=CFLAGS_mipsel-unknown-linux-musl
+  CFLAGS_mipsel-unknown-linux-musl = None
+
+  --- stderr
+
+
+  error occurred in cc-rs: failed to find tool "mipsel-linux-musl-gcc": No such file or directory (os error 2)
+
+
+warning: build failed, waiting for other jobs to finish...
+=== RESULT ===
+EXIT_CODE: 101
+DURATION_SEC: 67
+TIMESTAMP_UTC_END: 2026-12-02T19:45:53Z

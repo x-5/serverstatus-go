@@ -1,0 +1,118 @@
+=== LOG META ===
+TIMESTAMP_UTC_START: 2026-12-02T20:12:15Z
+CWD: /home/antigravity
+COMMAND: gh release download v1.8.1 -R zdz/ServerStatus-Rust -p server-x86_64-unknown-linux-musl.zip + full endpoint/TLS/mTLS verification
+=== STDOUT+STDERR (VERBATIM) ===
+=== 1. Download & Inspect Official v1.8.1 Release Asset ===
+3436125 /tmp/m4_v181_verify.GS5ELA/dl/server-x86_64-unknown-linux-musl.zip
+2b86e8e889bacbb60a31a7e5cd989d1ccb1db8639c9f49345ab3f0d74bdcb925  /tmp/m4_v181_verify.GS5ELA/dl/server-x86_64-unknown-linux-musl.zip
+ZIP_ENTRY: stat_server 3431992
+ZIP_ENTRY: stat_server.service 377
+ZIP_ENTRY: config.toml 13553
+3431992 /tmp/m4_v181_verify.GS5ELA/extracted/stat_server
+67561219323a414f2c3ba9117d1d2383be48a161d724d637ef7fc8309812f128  /tmp/m4_v181_verify.GS5ELA/extracted/stat_server
+/tmp/m4_v181_verify.GS5ELA/extracted/stat_server: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), statically linked, no section header
+--- upx -t ---
+                       Ultimate Packer for eXecutables
+                          Copyright (C) 1996 - 2024
+UPX 4.2.2       Markus Oberhumer, Laszlo Molnar & John Reiser    Jan 3rd 2024
+
+testing /tmp/m4_v181_verify.GS5ELA/extracted/stat_server [OK]
+
+Tested 1 file.
+--- ldd (guarded || true for static/UPX ELF) ---
+	not a dynamic executable
+--- --version ---
+stat_server v1.8.1 (1dd5c41, 2024-03-18 14:18:45 UTC, rustc 1.76.0, x86_64-unknown-linux-musl)
+
+=== 2. Core HTTP + JSON/Protobuf /report + JWT /api/admin/* + gRPC (grpc_tls=0) ===
+Ports: HTTP=35499 GRPC=34977
+✨ stat_server v1.8.1 (1dd5c41, 2024-03-18 14:18:45 UTC, rustc 1.76.0, x86_64-unknown-linux-musl)
+✨ the conf file /tmp/m4_v181_verify.GS5ELA/v181_core.toml syntax is ok
+✨ the conf file /tmp/m4_v181_verify.GS5ELA/v181_core.toml test is successful
+GET /json/stats.json ready on attempt 5 (HTTP 200): {"updated":1796242339,"servers":[]}
+--- 2a. POST /report (Content-Type: application/json) ---
+POST /report (JSON) HTTP=200 BODY=
+--- 2b. POST /report (Content-Type: application/octet-stream via real stat_client_rust_x86_64) ---
+Both h_json (JSON) and h_pb (Protobuf) confirmed in /json/stats.json on poll 2!
+{"updated":1796242340,"count":2,"names":["h_json","h_pb"],"h_json_cpu":12.5,"h_pb_online4":true}
+--- 2c. POST /api/admin/authorize + GET /api/admin/stats.json ---
+POST /api/admin/authorize HTTP=200 BODY={"access_token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJkZXZAc3NyLnJzIiwiY29tcGFueSI6IkNvbXBhbnkiLCJleHAiOjE3OTY4NDcxNDB9.OP8DI4rENgfobk8u2xtLmGNVZ6se0mJtYO6AQe-W88A","token_type":"Bearer"}
+GET /api/admin/stats.json HTTP=200
+{"updated":1796242340,"count":2,"names":["h_json","h_pb"]}
+--- 2d. gRPC (grpc_tls=0) TCP Port & Real stat_client_rust_x86_64 Report Check ---
+GRPC_TLS_0_TCP_OK
+h_grpc (real gRPC report from stat_client_rust_x86_64 v1.8.2) confirmed in /json/stats.json on poll 3!
+{"updated":1796242341,"count":3,"names":["h_json","h_pb","h_grpc"]}
+--- Core Server Log ---
+✨ stat_server v1.8.1 (1dd5c41, 2024-03-18 14:18:45 UTC, rustc 1.76.0, x86_64-unknown-linux-musl)
+✨ run in normal mode, load conf from local file `/tmp/m4_v181_verify.GS5ELA/v181_core.toml
+✨ admin_user: admin
+✨ admin_pass: adminpass
+🚀 listening on http://127.0.0.1:35499
+🚀 listening on grpc://127.0.0.1:34977
+signal received, starting graceful shutdown
+
+=== 3. Generate Self-Signed CA, Server & Client Certs for TLS/mTLS ===
+.+.+......+.....+...+...+...+...............+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+....+..+...+......+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.....+..+.+..+.......+......+..+.......+..............+......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+..+...+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+..+...+.+......+.....+....+......+.....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*....+............+....+.....+.+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----
+.....+...+........+.+.....+.+.....+....+...+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*..+..+...+...+...+.+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...........+.........+......+.........+......+...+.+....................+.........+.+......+.................+..........+...+........+......+..........+...+.....+......+................+......+........+.........+.+..+....+...+...+..............+....+..+...+......+.+...+......+.....+...+...+...+.+........+...+....+......+..+......+............+.......+...........+.......+....................+............+.......+......+...+.....+......+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+.+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...+...+...+...........+.+...+..+....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*...+...+.+.....+...+......+......+.+...+...........+.+..............+......+....+.........+.....+....+.....+......+................+...........+.............+..+...+....+...+..+..........+............+......+.....+.............+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----
+Certificate request self-signature ok
+subject=CN = 127.0.0.1
+.....+....+..+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*......+.....+...+.+..+..........+.....+.......+......+..+.........+....+...........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.........+....+..............+.+..+...+....+...+............+...............+......+......+.........+..+....+...+........+.......+..+.+........+......+...+......+.+...+.....+......+..........+............+.....+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+..+........+......+...+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*......+......+..........+........+....+.....+.+...........+...+.......+...+......+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++*.+.....+.............+...+..+.+.....................+.........+......+...+.....+......+......+....+......+.....+.+.....+....+....................+....+......+........+......+....+...+..+.+............+..+...............+...+...+................+...+...........+.......+.....+.......+......+......+...+........+...................+.........+.....+.+...+..+...+...+.......+..+.+.....+...+....+...+.....+............+...+....+..............+....+..+.+.........+...........+...+....+..................+...+..............+.+..............+.+..+...+..........+.....+.+...+..+....+.....+.+........+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+-----
+Certificate request self-signature ok
+subject=CN = m4-client
+
+=== 4. Verify grpc_tls = 1 (gRPC + TLS) ===
+grpc_tls=1 server running cleanly (PID=156884)
+CONNECTED(00000003)
+subject=CN = 127.0.0.1
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+ALPN protocol: h2
+Verify return code: 0 (ok)
+GRPC_TLS_1_VERIFIED_OK
+--- TLS1 Server Log ---
+✨ stat_server v1.8.1 (1dd5c41, 2024-03-18 14:18:45 UTC, rustc 1.76.0, x86_64-unknown-linux-musl)
+✨ run in normal mode, load conf from local file `/tmp/m4_v181_verify.GS5ELA/v181_tls1.toml
+✨ admin_user: admin
+✨ admin_pass: 2c7905a3-d2b0-4691-81c4-1d5ac86a7cf3
+🚀 listening on http://127.0.0.1:37391
+🚀 listening on grpc://127.0.0.1:43119 + TLS
+signal received, starting graceful shutdown
+
+=== 5. Verify grpc_tls = 2 (gRPC + mTLS) ===
+grpc_tls=2 (mTLS) server running cleanly (PID=157002)
+--- mTLS Handshake WITH valid client cert ---
+CONNECTED(00000003)
+subject=CN = 127.0.0.1
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+ALPN protocol: h2
+Verify return code: 0 (ok)
+--- mTLS Handshake WITHOUT client cert (expected TLS alert/rejection) ---
+Verify return code: 0 (ok)
+GRPC_TLS_2_MTLS_VERIFIED_OK
+--- TLS2 Server Log ---
+✨ stat_server v1.8.1 (1dd5c41, 2024-03-18 14:18:45 UTC, rustc 1.76.0, x86_64-unknown-linux-musl)
+✨ run in normal mode, load conf from local file `/tmp/m4_v181_verify.GS5ELA/v181_tls2.toml
+✨ admin_user: admin
+✨ admin_pass: f5c51bf8-8342-4956-b99e-c979a5fd7ce1
+🚀 listening on http://127.0.0.1:60857
+🚀 listening on grpc://127.0.0.1:39597 + mTLS
+signal received, starting graceful shutdown
+ALL_V181_CHECKS_PASSED_OK
+=== Installed Verified Official v1.8.1 stat_server to /home/antigravity/upstream_ref/bin/stat_server ===
+3431992 /home/antigravity/upstream_ref/bin/stat_server
+16827192 /home/antigravity/upstream_ref/bin/stat_server_master
+67561219323a414f2c3ba9117d1d2383be48a161d724d637ef7fc8309812f128  /home/antigravity/upstream_ref/bin/stat_server
+e6f9d00e7fbda4e22ec2f43911e2e442ab130dbf88bc149cbfecea8dafa7bf91  /home/antigravity/upstream_ref/bin/stat_server_master
+=== Post-Verify Stray Process Check ===
+NO_STRAY_PROCS_OK
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 10
+TIMESTAMP_UTC_END: 2026-12-02T20:12:25Z

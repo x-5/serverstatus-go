@@ -1,0 +1,94 @@
+================================================================
+=== SECTION: download_muslsf_cross ===
+TIMESTAMP_UTC_START: 2026-12-02T19:46:28Z
+CWD: /home/antigravity
+COMMAND: timeout 120 curl -fSL --retry 2 -w \nHTTP_STATUS=%{http_code} SIZE_DOWNLOAD=%{size_download}\n -o /home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross.tgz https://musl.cc/mipsel-linux-muslsf-cross.tgz
+=== STDOUT+STDERR (VERBATIM) ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 37 97.2M   37 36.4M    0     0  51.7M      0  0:00:01 --:--:--  0:00:01 52.2M100 97.2M  100 97.2M    0     0  76.9M      0  0:00:01  0:00:01 --:--:-- 77.3M
+
+HTTP_STATUS=200 SIZE_DOWNLOAD=101924710
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 2
+TIMESTAMP_UTC_END: 2026-12-02T19:46:30Z
+
+================================================================
+=== SECTION: tarball_stat_and_hashes ===
+TIMESTAMP_UTC_START: 2026-12-02T19:46:30Z
+CWD: /home/antigravity
+COMMAND: bash -c stat -c "%s %n" "/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross.tgz" && sha256sum "/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross.tgz" && echo "0d42ee6f9d9fe844875d9031bdfe05cf4cb6e80c7d669452295d1b2d5e14e98a0b59aa4b06be4ac0567dfebdf4bf007fbd62ec29d4b7bf677461e132e54345a8  /home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross.tgz" | sha512sum -c -
+=== STDOUT+STDERR (VERBATIM) ===
+101924710 /home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross.tgz
+a61c3bbf9fbb0be80fe2abdb4ea8b6f5afdf664b5b4104a3784a326270905216  /home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross.tgz
+/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross.tgz: OK
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 1
+TIMESTAMP_UTC_END: 2026-12-02T19:46:31Z
+
+================================================================
+=== SECTION: extract_muslsf_cross ===
+TIMESTAMP_UTC_START: 2026-12-02T19:46:31Z
+CWD: /home/antigravity
+COMMAND: tar -xzf /home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross.tgz -C /home/antigravity/upstream_ref/toolchains
+=== STDOUT+STDERR (VERBATIM) ===
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 10
+TIMESTAMP_UTC_END: 2026-12-02T19:46:41Z
+
+================================================================
+=== SECTION: gcc_version_and_softfloat ===
+TIMESTAMP_UTC_START: 2026-12-02T19:46:41Z
+CWD: /home/antigravity
+COMMAND: /home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/bin/mipsel-linux-muslsf-gcc -v
+=== STDOUT+STDERR (VERBATIM) ===
+Using built-in specs.
+COLLECT_GCC=/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/bin/mipsel-linux-muslsf-gcc
+COLLECT_LTO_WRAPPER=/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/bin/../libexec/gcc/mipsel-linux-muslsf/11.2.1/lto-wrapper
+Target: mipsel-linux-muslsf
+Configured with: ../src_gcc/configure --enable-languages=c,c++,fortran --with-float=soft CC='gcc -static --static' CXX='g++ -static --static' FC='gfortran -static --static' CFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' CXXFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' FFLAGS='-g0 -O2 -fno-align-functions -fno-align-jumps -fno-align-loops -fno-align-labels -Wno-error' LDFLAGS='-s -static --static' --enable-default-pie --enable-static-pie --disable-cet --disable-bootstrap --disable-assembly --disable-werror --target=mipsel-linux-muslsf --prefix= --libdir=/lib --disable-multilib --with-sysroot=/mipsel-linux-muslsf --enable-tls --disable-libmudflap --disable-libsanitizer --disable-gnu-indirect-function --disable-libmpx --enable-initfini-array --enable-libstdcxx-time=rt --enable-deterministic-archives --enable-libstdcxx-time --enable-libquadmath --enable-libquadmath-support --disable-decimal-float --with-build-sysroot=/tmp/m1132/build/local/mipsel-linux-muslsf/obj_sysroot AR_FOR_TARGET=/tmp/m1132/build/local/mipsel-linux-muslsf/obj_binutils/binutils/ar AS_FOR_TARGET=/tmp/m1132/build/local/mipsel-linux-muslsf/obj_binutils/gas/as-new LD_FOR_TARGET=/tmp/m1132/build/local/mipsel-linux-muslsf/obj_binutils/ld/ld-new NM_FOR_TARGET=/tmp/m1132/build/local/mipsel-linux-muslsf/obj_binutils/binutils/nm-new OBJCOPY_FOR_TARGET=/tmp/m1132/build/local/mipsel-linux-muslsf/obj_binutils/binutils/objcopy OBJDUMP_FOR_TARGET=/tmp/m1132/build/local/mipsel-linux-muslsf/obj_binutils/binutils/objdump RANLIB_FOR_TARGET=/tmp/m1132/build/local/mipsel-linux-muslsf/obj_binutils/binutils/ranlib READELF_FOR_TARGET=/tmp/m1132/build/local/mipsel-linux-muslsf/obj_binutils/binutils/readelf STRIP_FOR_TARGET=/tmp/m1132/build/local/mipsel-linux-muslsf/obj_binutils/binutils/strip-new --build=x86_64-pc-linux-muslx32 --host=x86_64-pc-linux-muslx32
+Thread model: posix
+Supported LTO compression algorithms: zlib
+gcc version 11.2.1 20211120 (GCC) 
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:46:41Z
+
+================================================================
+=== SECTION: gcc_dumpmachine ===
+TIMESTAMP_UTC_START: 2026-12-02T19:46:41Z
+CWD: /home/antigravity
+COMMAND: /home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/bin/mipsel-linux-muslsf-gcc -dumpmachine
+=== STDOUT+STDERR (VERBATIM) ===
+mipsel-linux-muslsf
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:46:41Z
+
+================================================================
+=== SECTION: sysroot_lib_inventory ===
+TIMESTAMP_UTC_START: 2026-12-02T19:46:41Z
+CWD: /home/antigravity
+COMMAND: bash -c ls -la "/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross/mipsel-linux-muslsf/lib/" | grep -E "libc\.|libgcc|libunwind|crt" || true; echo "=== find libunwind* ==="; find "/home/antigravity/upstream_ref/toolchains/mipsel-linux-muslsf-cross" -name "*libunwind*" || true
+=== STDOUT+STDERR (VERBATIM) ===
+-rw-r--r-- 1 antigravity antigravity     1724 Nov 22  2021 crt1.o
+-rw-r--r-- 1 antigravity antigravity     1052 Nov 22  2021 crti.o
+-rw-r--r-- 1 antigravity antigravity     1016 Nov 22  2021 crtn.o
+lrwxrwxrwx 1 antigravity antigravity       12 Nov 22  2021 ld-musl-mipsel-sf.so.1 -> /lib/libc.so
+-rw-r--r-- 1 antigravity antigravity  3174904 Nov 22  2021 libc.a
+-rwxr-xr-x 1 antigravity antigravity  1116568 Nov 22  2021 libc.so
+-rw-r--r-- 1 antigravity antigravity      132 Nov 22  2021 libgcc_s.so
+-rw-r--r-- 1 antigravity antigravity  1714720 Nov 22  2021 libgcc_s.so.1
+-rw-r--r-- 1 antigravity antigravity     2512 Nov 22  2021 rcrt1.o
+-rw-r--r-- 1 antigravity antigravity     1724 Nov 22  2021 Scrt1.o
+=== find libunwind* ===
+=== RESULT ===
+EXIT_CODE: 0
+DURATION_SEC: 0
+TIMESTAMP_UTC_END: 2026-12-02T19:46:41Z
+

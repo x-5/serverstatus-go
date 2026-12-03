@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "errors": [],
+  "offline_window_sec": 3.5,
+  "rust_http_boot": {
+    "exit_code": 134,
+    "elapsed_ms": 395,
+    "log_file": "/home/antigravity/stat_client_go/docs/benchmark_results/scenario6_rust_http_panic.log",
+    "stderr_excerpt": [
+      "",
+      "thread 'main' (913176) panicked at client/src/status.rs:304:10:",
+      "called `Result::unwrap()` on an `Err` value: Custom { kind: Uncategorized, error: \"failed to lookup address information: Name or service not known\" }",
+      "note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+    ]
+  },
+  "rust_grpc_boot": {
+    "exit_code": 0,
+    "elapsed_ms": 352,
+    "log_file": "/home/antigravity/stat_client_go/docs/benchmark_results/scenario6_rust_grpc_exit.log",
+    "stderr_excerpt": [
+      "                    message: \"Connection refused\",",
+      "                },",
+      "            ),",
+      "        ),",
+      "    ),",
+      ")"
+    ]
+  },
+  "go_survived_offline_window": {
+    "s6_go_general_http": true,
+    "s6_go_router_http": true,
+    "s6_go_router_mips_http": true,
+    "s6_go_router_grpc": true
+  },
+  "server_recovery_states": {
+    "s6_rust_http": {
+      "online": false,
+      "latest_ts": 0
+    },
+    "s6_rust_grpc": {
+      "online": false,
+      "latest_ts": 0
+    },
+    "s6_go_general_http": {
+      "online": true,
+      "latest_ts": 1796281349,
+      "recovery_sec": 3.026
+    },
+    "s6_go_router_http": {
+      "online": true,
+      "latest_ts": 1796281349,
+      "recovery_sec": 3.026
+    },
+    "s6_go_router_mips_http": {
+      "online": true,
+      "latest_ts": 1796281349,
+      "recovery_sec": 0.005
+    },
+    "s6_go_router_grpc": {
+      "online": true,
+      "latest_ts": 1796281349,
+      "recovery_sec": 3.026
+    }
+  }
+}
