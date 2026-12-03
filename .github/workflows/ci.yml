@@ -1,0 +1,106 @@
+name: CI & Multi-Arch Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Dual-Edition Tests & Static Checks
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go 1.24.3
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.3"
+          cache: true
+
+      - name: Check POSIX shell script syntax
+        run: |
+          for s in \
+            scripts/openwrt/stat_client.init \
+            scripts/padavan/start_stat_client.sh \
+            scripts/check_mips_softfloat.sh \
+            scripts/benchmark_compare.sh; do
+            sh -n "$s"
+          done
+
+      - name: Verify go vet (General & Router editions)
+        run: |
+          GOTOOLCHAIN=local go vet ./...
+          GOTOOLCHAIN=local go vet -tags router ./...
+
+      - name: Verify General edition has zero third-party dependencies
+        run: |
+          ext_deps=$(GOTOOLCHAIN=local go list -deps ./cmd/stat_client | grep -E '^[a-z0-9.-]+\.[a-z]{2,}/' || true)
+          if [ -n "$ext_deps" ]; then
+            echo "ERROR: General edition unexpectedly depends on external packages:" >&2
+            echo "$ext_deps" >&2
+            exit 1
+          fi
+          echo "OK: General edition uses Go standard library only."
+
+      - name: Run unit & race tests (General edition)
+        run: make test
+
+      - name: Run unit & race tests (Router edition)
+        run: make test-router
+
+      - name: Run 32-bit tests (GOARCH=386, both editions)
+        run: |
+          GOTOOLCHAIN=local GOARCH=386 go test -count=1 ./...
+          GOTOOLCHAIN=local GOARCH=386 go test -count=1 -tags router ./...
+
+  build-and-audit:
+    name: Multi-Arch Build (22 ELFs) & MT7620 Soft-Float Audit
+    runs-on: ubuntu-24.04
+    needs: test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go 1.24.3
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.3"
+          cache: true
+
+      - name: Install UPX, QEMU user-mode & MIPS binutils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            upx-ucl \
+            qemu-user \
+            binutils-mipsel-linux-gnu \
+            file
+
+      - name: Build all 22 static multi-arch binaries & checksums
+        run: |
+          make clean
+          make -j"$(nproc)" build-all
+          ls -lh dist/
+          cd dist && sha256sum -c SHA256SUMS.txt
+
+      - name: Audit MT7620 binaries (static, soft-float, 0 COP1, qemu-mipsel 24KEc)
+        run: make audit-mips
+
+      - name: Upload multi-arch build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stat_client-linux-multiarch-${{ github.sha }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14

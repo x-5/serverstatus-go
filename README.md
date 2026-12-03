@@ -114,6 +114,13 @@ CGO_ENABLED=0 GOTOOLCHAIN=local GOOS=linux GOARCH=mipsle GOMIPS=softfloat \
 ./scripts/check_mips_softfloat.sh
 ```
 
+### GitHub Actions CI 与自动发布
+
+仓库内置两套开箱即用的 GitHub Actions 工作流：
+
+- **CI 构建与审计**（[`.github/workflows/ci.yml`](./.github/workflows/ci.yml)）：在推送至 `main`、发起 PR 或手动触发（`workflow_dispatch`）时自动运行双版本 `go vet` / `go test -race` / `GOARCH=386` / 通用版零第三方依赖校验，随后编译全部 22 份多架构静态二进制（含 UPX 与 `SHA256SUMS.txt`）、执行 `make audit-mips`（零 COP1 硬浮点与 `qemu-mipsel -cpu 24KEc` 实跑校验），并上传为 Actions Artifacts。
+- **Tag 自动发布 Release**（[`.github/workflows/release.yml`](./.github/workflows/release.yml)）：推送 `v*` 标签（如 `git tag v1.8.3-go && git push origin v1.8.3-go`）或在 Actions 页面手动运行 `Release Multi-Arch Binaries` 时，自动完成测试、全架构 22 份二进制构建、`make audit-mips` 门禁，并将全部 22 份二进制与 `SHA256SUMS.txt` 直接上传至对应 GitHub Release 附件。
+
 ---
 
 ## 5. 快速开始（常用运行示例）
