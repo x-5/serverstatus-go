@@ -2,7 +2,7 @@
 
 `stat_client_go` 是为 [`zdz/ServerStatus-Rust`](https://github.com/zdz/ServerStatus-Rust) 打造的纯 Go 静态监控客户端，重点解决 **MediaTek MT7620（MIPS32r2 小端、无硬件 FPU、32–64 MB RAM、8–16 MB Flash、Linux ≥ 3.2）** 等老旧路由器无法获取上游 Rust 预编译二进制、无法运行 Python 客户端、且在 BusyBox / OpenWrt / Padavan 环境下存在诸多兼容性问题（如 Issue `#361`）的痛点，同时提供零第三方依赖的通用 Linux 服务器版本与全架构一键静态交叉编译能力。
 
-> **预编译二进制下载**：全部 22 份双版本多架构纯静态二进制（含 MT7620 `mipsle-softfloat` Raw 与 UPX `1.83 MiB`）与 `SHA256SUMS.txt` 已发布在 [**GitHub Releases (`v1.8.2-go`)**](https://github.com/x-5/serverstatus-go/releases/tag/v1.8.2-go)。完整实测对比报告见 [`docs/COMPARISON_AND_ACCEPTANCE_REPORT.md`](./docs/COMPARISON_AND_ACCEPTANCE_REPORT.md) 与 [`docs/upstream_rust_experiment/UPSTREAM_RUST_MT7620_EXPERIMENT.md`](./docs/upstream_rust_experiment/UPSTREAM_RUST_MT7620_EXPERIMENT.md)。
+> **预编译二进制下载**：全部 22 份双版本多架构纯静态二进制（含 MT7620 `mipsle-softfloat` Raw 与 UPX `1.83 MiB`）与 `SHA256SUMS.txt` 已上传至 [**`prebuilt-v1.8.2-go` 分支**](https://github.com/x-5/serverstatus-go/tree/prebuilt-v1.8.2-go)（亦可从 [**GitHub Releases (`v1.8.2-go`)**](https://github.com/x-5/serverstatus-go/releases/tag/v1.8.2-go) 直链下载）。完整实测对比报告见 [`docs/COMPARISON_AND_ACCEPTANCE_REPORT.md`](./docs/COMPARISON_AND_ACCEPTANCE_REPORT.md) 与 [`docs/upstream_rust_experiment/UPSTREAM_RUST_MT7620_EXPERIMENT.md`](./docs/upstream_rust_experiment/UPSTREAM_RUST_MT7620_EXPERIMENT.md)。
 
 ---
 
