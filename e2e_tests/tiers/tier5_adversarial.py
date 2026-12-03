@@ -11,6 +11,8 @@ import http.server
 import json
 import os
 import re
+import select
+import signal
 import socket
 import ssl
 import stat
@@ -918,11 +920,38 @@ def test_t5_06_invalid_credentialed_urls_redact_passwords(cfg: E2EConfig) -> Non
         (["--proxy", "socks5://127.0.0.1:1080/badpath"], False, ("/badpath",), ()),
         (["--proxy", "socks5://alice:KEEP_PW_MASKED@127.0.0.1:1080/badpath"], False, ("/badpath",), ("KEEP_PW_MASKED",)),
         (["-a", "ftp://127.0.0.1:8080/report?email=a@b"], False, ("ftp://127.0.0.1:8080/report?email=a@b",), ()),
-        (["-a", "http://127.0.0.1:8080/report?email=a@b", "--version"], True, (), ()),
-        (["-a", "http://[::1]:8080/report?email=a@b", "--version"], True, (), ()),
+        (["-a", "http://127.0.0.1:8080/report?email=a@b", "--sys-info"], True, (), ()),
+        (["-a", "http://[::1]:8080/report?email=a@b", "--sys-info"], True, (), ()),
     ]
 
-    base_env = {k: v for k, v in os.environ.items() if k not in ("SSR_ADDR", "SSR_PROXY")}
+    base_env = {
+        k: v
+        for k, v in os.environ.items()
+        if k not in ("SSR_ADDR", "SSR_PROXY", "HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy")
+    }
+
+    def _unused_loopback_port(family: int, bind_host: str) -> int:
+        with socket.socket(family, socket.SOCK_STREAM) as sock:
+            sock.bind((bind_host, 0))
+            return int(sock.getsockname()[1])
+
+    dead_v4_port = _unused_loopback_port(socket.AF_INET, "127.0.0.1")
+    runtime_cases: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
+        (f"http://127.0.0.1:{dead_v4_port}/alice:RT_SECRET_1@127.0.0.1:8080/report", ("RT_SECRET_1",), ()),
+        (f"http://127.0.0.1:{dead_v4_port}/RT_SECRET_2@127.0.0.1:8080/report", ("RT_SECRET_2",), ()),
+        (f"http://127.0.0.1:{dead_v4_port}?x:RT_SECRET_4@127.0.0.1:8080/report", ("RT_SECRET_4",), ()),
+        (f"http://127.0.0.1:{dead_v4_port}#x:RT_SECRET_5@127.0.0.1:8080/report", ("RT_SECRET_5",), ()),
+        (f"http://alice:RT_PRE_6@127.0.0.1:{dead_v4_port}/RT_POST_6@127.0.0.1:8080/report", ("RT_PRE_6", "RT_POST_6"), ()),
+        (f"http://alice:RT_PRE_7@127.0.0.1:{dead_v4_port}?RT_POST_7@127.0.0.1:8080/report", ("RT_PRE_7", "RT_POST_7"), ()),
+        (f"http://alice:RT_PRE_8@127.0.0.1:{dead_v4_port}#RT_POST_8@127.0.0.1:8080/report", ("RT_PRE_8", "RT_POST_8"), ()),
+        (f"http://127.0.0.1:{dead_v4_port}/foo?x=http://alice:RT_SECRET_9@127.0.0.1:8080/report", ("RT_SECRET_9",), ()),
+        (f"http://127.0.0.1:{dead_v4_port}/report?email=a@b", (), (f"http://127.0.0.1:{dead_v4_port}/report?email=a@b",)),
+    ]
+    if detect_ipv6_loopback():
+        dead_v6_port = _unused_loopback_port(socket.AF_INET6, "::1")
+        runtime_cases.append(
+            (f"http://[::1]:{dead_v6_port}/RT_SECRET_3@127.0.0.1:8080/report", ("RT_SECRET_3",), ())
+        )
 
     with TemporarySysIdGuard(), tempfile.TemporaryDirectory(prefix="ssr_t5_06_") as tmp:
         def _run_reject_case(binary: str, args: list[str], extra_env: dict[str, str], secrets: tuple[str, ...]) -> None:
@@ -957,17 +986,110 @@ def test_t5_06_invalid_credentialed_urls_redact_passwords(cfg: E2EConfig) -> Non
                         f"Secret {tok!r} leaked in preservation check for {args}:\n{res.combined}"
                     )
 
+        def _run_runtime_case(
+            binary: str,
+            target_url: str,
+            secrets: tuple[str, ...],
+            must_contain: tuple[str, ...],
+            sid_path: str,
+        ) -> None:
+            proc = subprocess.Popen(
+                [
+                    binary,
+                    "-a", target_url,
+                    "--disable-ping", "--disable-extra",
+                    "-o", "1", "-d",
+                    "--sys-id-file", sid_path,
+                ],
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                env=base_env,
+                cwd=tmp,
+                start_new_session=True,
+            )
+            err_chunks: list[bytes] = []
+            deadline = time.monotonic() + 4.0
+            try:
+                assert proc.stderr is not None
+                err_fd = proc.stderr.fileno()
+                while time.monotonic() < deadline:
+                    remaining = max(0.01, deadline - time.monotonic())
+                    ready, _, _ = select.select([err_fd], [], [], min(0.1, remaining))
+                    if ready:
+                        chunk = os.read(err_fd, 4096)
+                        if not chunk:
+                            break
+                        err_chunks.append(chunk)
+                        if b"report error" in b"".join(err_chunks).lower():
+                            break
+                    elif proc.poll() is not None:
+                        break
+            finally:
+                if proc.poll() is None:
+                    try:
+                        os.killpg(proc.pid, signal.SIGTERM)
+                    except ProcessLookupError:
+                        pass
+                try:
+                    out_b, tail_err_b = proc.communicate(timeout=5.0)
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.killpg(proc.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    out_b, tail_err_b = proc.communicate(timeout=2.0)
+
+            stdout_text = out_b.decode("utf-8", errors="replace")
+            stderr_text = (b"".join(err_chunks) + tail_err_b).decode("utf-8", errors="replace")
+            combined_text = stdout_text + ("\n" if stdout_text and stderr_text else "") + stderr_text
+            for marker in ("panic:", "runtime error:", "fatal error:"):
+                assert marker not in combined_text, (
+                    f"Go crash marker {marker!r} during runtime check for {target_url}:\n{combined_text}"
+                )
+            assert proc.returncode == 0, (
+                f"Expected clean SIGTERM exit 0 for {target_url}, got rc={proc.returncode}:\n{combined_text}"
+            )
+            combined_lower = combined_text.lower()
+            assert "report error" in stderr_text.lower(), (
+                f"Expected runtime report error for {target_url}, got:\n{combined_text}"
+            )
+            for secret in secrets:
+                assert secret.lower() not in combined_lower, (
+                    f"Runtime cleartext secret {secret!r} leaked for {target_url}:\n{combined_text}"
+                )
+            if secrets:
+                assert "xxxxx" in stderr_text, (
+                    f"Expected active runtime redaction marker 'xxxxx' for {target_url}, got:\n{stderr_text}"
+                )
+            for tok in must_contain:
+                assert tok in stderr_text, (
+                    f"Expected preserved URL {tok!r} in runtime stderr for {target_url}, got:\n{stderr_text}"
+                )
+
         tasks: list[Callable[[], None]] = []
-        for binary in (general_bin, router_bin):
+        for bin_idx, binary in enumerate((general_bin, router_bin)):
             for args, secrets in legacy_cases:
                 tasks.append(lambda b=binary, a=args, s=secrets: _run_reject_case(b, a, {}, s))
             for flag, env_key, raw_url, secrets in dual_channel_cases:
                 tasks.append(lambda b=binary, f=flag, u=raw_url, s=secrets: _run_reject_case(b, [f, u], {}, s))
                 tasks.append(lambda b=binary, ek=env_key, u=raw_url, s=secrets: _run_reject_case(b, [], {ek: u}, s))
-            for args, expect_ok, must_contain, must_omit in preservation_cases:
+            for case_idx, (args, expect_ok, must_contain, must_omit) in enumerate(preservation_cases):
+                run_args = (
+                    [*args, "--sys-id-file", os.path.join(tmp, f"sid_preserve_{bin_idx}_{case_idx}")]
+                    if expect_ok
+                    else args
+                )
                 tasks.append(
-                    lambda b=binary, a=args, ok=expect_ok, mc=must_contain, mo=must_omit: _run_preserve_case(
+                    lambda b=binary, a=run_args, ok=expect_ok, mc=must_contain, mo=must_omit: _run_preserve_case(
                         b, a, ok, mc, mo
+                    )
+                )
+            for rt_idx, (target_url, secrets, must_contain) in enumerate(runtime_cases):
+                sid_path = os.path.join(tmp, f"sid_rt_{bin_idx}_{rt_idx}")
+                tasks.append(
+                    lambda b=binary, u=target_url, s=secrets, mc=must_contain, sp=sid_path: _run_runtime_case(
+                        b, u, s, mc, sp
                     )
                 )
 

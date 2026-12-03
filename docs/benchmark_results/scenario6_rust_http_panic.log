@@ -1,7 +1,7 @@
-sys id: 48d33a8e0efe15cc919f5f430de5705e
+sys id: 91acd6a3821c971b8b1bd70214908e26
 sys info: {"name":"s6_rust_http","version":"1.8.2","os_name":"linux","os_arch":"x86_64","os_family":"unix","os_release":"Linux (Ubuntu 24.04)","kernel_version":"6.18.65","cpu_num":2,"cpu_brand":"Intel(R) Xeon(R) CPU @ 2.30GHz","cpu_vender_id":"GenuineIntel","host_name":"devbox"}
 feature sysinfo enabled
 
-thread 'main' (913176) panicked at client/src/status.rs:304:10:
+thread 'main' (1054900) panicked at client/src/status.rs:304:10:
 called `Result::unwrap()` on an `Err` value: Custom { kind: Uncategorized, error: "failed to lookup address information: Name or service not known" }
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

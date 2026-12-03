@@ -25,10 +25,10 @@
     "go_general_amd64": {
       "host": "s4_go_general_busybox",
       "online4": true,
-      "tcp_count": 323,
+      "tcp_count": 342,
       "udp_count": 2,
-      "process_count": 79,
-      "thread_count": 128,
+      "process_count": 80,
+      "thread_count": 129,
       "shim_call_count": 0,
       "shim_sample_calls": [],
       "underflow_detected": false
@@ -36,10 +36,10 @@
     "go_router_amd64": {
       "host": "s4_go_router_busybox",
       "online4": true,
-      "tcp_count": 324,
+      "tcp_count": 342,
       "udp_count": 2,
-      "process_count": 79,
-      "thread_count": 128,
+      "process_count": 80,
+      "thread_count": 129,
       "shim_call_count": 0,
       "shim_sample_calls": [],
       "underflow_detected": false
@@ -47,10 +47,10 @@
     "go_router_mipsle_qemu": {
       "host": "s4_go_router_mips_busybox",
       "online4": true,
-      "tcp_count": 323,
+      "tcp_count": 343,
       "udp_count": 2,
-      "process_count": 79,
-      "thread_count": 128,
+      "process_count": 80,
+      "thread_count": 130,
       "shim_call_count": 0,
       "shim_sample_calls": [],
       "underflow_detected": false

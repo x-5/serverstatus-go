@@ -4,18 +4,18 @@
   "offline_window_sec": 3.5,
   "rust_http_boot": {
     "exit_code": 134,
-    "elapsed_ms": 395,
+    "elapsed_ms": 439,
     "log_file": "/home/antigravity/stat_client_go/docs/benchmark_results/scenario6_rust_http_panic.log",
     "stderr_excerpt": [
       "",
-      "thread 'main' (913176) panicked at client/src/status.rs:304:10:",
+      "thread 'main' (1054900) panicked at client/src/status.rs:304:10:",
       "called `Result::unwrap()` on an `Err` value: Custom { kind: Uncategorized, error: \"failed to lookup address information: Name or service not known\" }",
       "note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
     ]
   },
   "rust_grpc_boot": {
     "exit_code": 0,
-    "elapsed_ms": 352,
+    "elapsed_ms": 417,
     "log_file": "/home/antigravity/stat_client_go/docs/benchmark_results/scenario6_rust_grpc_exit.log",
     "stderr_excerpt": [
       "                    message: \"Connection refused\",",
@@ -43,23 +43,23 @@
     },
     "s6_go_general_http": {
       "online": true,
-      "latest_ts": 1796281349,
-      "recovery_sec": 3.026
+      "latest_ts": 1796301612,
+      "recovery_sec": 2.787
     },
     "s6_go_router_http": {
       "online": true,
-      "latest_ts": 1796281349,
-      "recovery_sec": 3.026
+      "latest_ts": 1796301612,
+      "recovery_sec": 2.787
     },
     "s6_go_router_mips_http": {
       "online": true,
-      "latest_ts": 1796281349,
+      "latest_ts": 1796301612,
       "recovery_sec": 0.005
     },
     "s6_go_router_grpc": {
       "online": true,
-      "latest_ts": 1796281349,
-      "recovery_sec": 3.026
+      "latest_ts": 1796301612,
+      "recovery_sec": 2.787
     }
   }
 }

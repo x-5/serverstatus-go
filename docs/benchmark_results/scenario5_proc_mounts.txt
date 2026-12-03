@@ -21,5 +21,5 @@ fusectl /sys/fs/fuse/connections fusectl rw,nosuid,nodev,noexec,relatime 0 0
 binfmt_misc /proc/sys/fs/binfmt_misc binfmt_misc rw,nosuid,nodev,noexec,relatime 0 0
 julesfs /.vm/virtiofs virtiofs rw,nosuid,nodev,relatime 0 0
 /dev/vda /var/lib/disk-mounts ext4 rw,relatime,discard 0 0
-/dev/loop1 /mnt/disks/antigravity_plugins erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
 /dev/loop0 /mnt/disks/gcloud erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0
+/dev/loop1 /mnt/disks/antigravity_plugins erofs ro,nosuid,nodev,relatime,user_xattr,acl,cache_strategy=readaround 0 0

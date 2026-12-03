@@ -5,36 +5,36 @@
     {
       "name": "stat_client-general-linux-386",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-386",
-      "bytes": 6365368,
+      "bytes": 6369464,
       "mib": 6.07,
-      "sha256": "e9b1e08f1858b8d0f93d1cf9de203e07a19979284f053efac340077db0c091bd",
+      "sha256": "e0adbf18f84d9b5843c739953a22d7b01989bc2a291afad8684961a07fb9be58",
       "is_upx": false,
       "source": "dist"
     },
     {
       "name": "stat_client-general-linux-amd64",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-amd64",
-      "bytes": 6570168,
+      "bytes": 6574264,
       "mib": 6.27,
-      "sha256": "c6a8acb765664e067a57474133e9545d45570c37718cd46fbb203f64fbc6f8dc",
+      "sha256": "5c94a7d0e321328bf04baa8486c67a480ea5dbf0e20c9d6859b1994bec33de38",
       "is_upx": false,
       "source": "dist"
     },
     {
       "name": "stat_client-general-linux-amd64-upx",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-amd64-upx",
-      "bytes": 2078876,
+      "bytes": 2080224,
       "mib": 1.98,
-      "sha256": "ac53f2b5370817537e1f0b481fe10c5bc294a361b8ee7d279b3e9ef868a10830",
+      "sha256": "7cad2aa11c2cb2ccdae95d1fd7f3663cf11be351d86b382090bc750ee8873079",
       "is_upx": true,
       "source": "dist"
     },
     {
       "name": "stat_client-general-linux-arm64",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-arm64",
-      "bytes": 6160568,
-      "mib": 5.88,
-      "sha256": "8d0a98426d152089fcd3f0b837cb4026e0f6369889c492efa3bb3fd5622a58ff",
+      "bytes": 6226104,
+      "mib": 5.94,
+      "sha256": "2cea6344c663b9ded3a5b4de71f7e5ac0c17d733c75bdb2fefb0e630b8cc0a5a",
       "is_upx": false,
       "source": "dist"
     },
@@ -43,7 +43,7 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-armv5",
       "bytes": 6488248,
       "mib": 6.19,
-      "sha256": "a1e9eb338379e39b71c783c2cd0c63abd2dbd04486c4a7c04c8d887843582fee",
+      "sha256": "580c204d497f7cf23c971e44f5b6f3b8be830d93f159ad8125abd378b0aabb1f",
       "is_upx": false,
       "source": "dist"
     },
@@ -52,7 +52,7 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-armv7",
       "bytes": 6488248,
       "mib": 6.19,
-      "sha256": "6762693c9b0ab93cb797a58310759d6b53a67fd6a6016e66963c3833c3d97ddf",
+      "sha256": "c7e8181422e82edbefde69bad1230a082dd0473b40555eeb840917a2f32a39ed",
       "is_upx": false,
       "source": "dist"
     },
@@ -61,7 +61,7 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-mips-softfloat",
       "bytes": 7274711,
       "mib": 6.94,
-      "sha256": "9a92a27226e90738d4414847b231dd0ec468a7271b5241c28849e4db471979e7",
+      "sha256": "2d66581c6bbca30e7495edd071d6e1ffa0aab2152b0e7e0dcb88ff6072093238",
       "is_upx": false,
       "source": "dist"
     },
@@ -70,7 +70,7 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-mips64le-softfloat",
       "bytes": 7143608,
       "mib": 6.81,
-      "sha256": "07e381e6c186175fa0607ceb4c2c6671d737caf756491b906897bcaa9c2e4d84",
+      "sha256": "054ccfaf9caeb813d7f29e614bdb3cdc054042f14f37f709d3625960d11a80b6",
       "is_upx": false,
       "source": "dist"
     },
@@ -79,16 +79,16 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-mipsle-softfloat",
       "bytes": 7274711,
       "mib": 6.94,
-      "sha256": "3422951c9459de47aa6e7757ad7f326af90225294a3eacb337ed48a8e7652e59",
+      "sha256": "0fdfe5ed5e94912ddc364574d7e4db1317da7c12a143356e83c0764436fcfb57",
       "is_upx": false,
       "source": "dist"
     },
     {
       "name": "stat_client-general-linux-mipsle-softfloat-upx",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-mipsle-softfloat-upx",
-      "bytes": 1795376,
+      "bytes": 1794556,
       "mib": 1.71,
-      "sha256": "0d69b5469d32980beb38a642313690949acd163c8639903d0ff0410705776fcc",
+      "sha256": "a04eda3dc4fe0c671f7ec876adbfda9aea0af23e815b4544bacb045eb6e72b9f",
       "is_upx": true,
       "source": "dist"
     },
@@ -97,34 +97,34 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-riscv64",
       "bytes": 6291640,
       "mib": 6.0,
-      "sha256": "8ff345cfdb3a02953a07a8644c00ecf799ffb306e44079e1225bbbddcea2479b",
+      "sha256": "1d78c2a6b54e651c045cb5ad4c981c65dff7d9d1789b5865838c39c28fecd7c2",
       "is_upx": false,
       "source": "dist"
     },
     {
       "name": "stat_client-router-linux-386",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-386",
-      "bytes": 6545592,
-      "mib": 6.24,
-      "sha256": "2fb192e760127ab86679f32b388bcde8b5f0e1c9f95292948eb2800dba87438c",
+      "bytes": 6553784,
+      "mib": 6.25,
+      "sha256": "0d622b272adbdcc0aee99c857b1ec86afd4498678dff00e51733529d5d75adac",
       "is_upx": false,
       "source": "dist"
     },
     {
       "name": "stat_client-router-linux-amd64",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-amd64",
-      "bytes": 6754488,
-      "mib": 6.44,
-      "sha256": "24f145226582782cea1b74de9408c5487a2a3c3462be15ed75da4ed20e894e9d",
+      "bytes": 6758584,
+      "mib": 6.45,
+      "sha256": "6b16cba15c166f1fefd6c82be225d5245c671aae190a912a4d71aadb87f53df5",
       "is_upx": false,
       "source": "dist"
     },
     {
       "name": "stat_client-router-linux-amd64-upx",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-amd64-upx",
-      "bytes": 2197564,
+      "bytes": 2199244,
       "mib": 2.1,
-      "sha256": "e1a26a31819f06454266b3911113c2e3c817dbdf9ce71176a1f040d63b5fc8db",
+      "sha256": "c5c87faeb1cc5ef5e78eb4fe6a7939431af3ed3b86b9d092d47500a6e84fcd6f",
       "is_upx": true,
       "source": "dist"
     },
@@ -133,7 +133,7 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-arm64",
       "bytes": 6422712,
       "mib": 6.13,
-      "sha256": "76bf7847e6786a7e50a8f1f262f5a58915d7e48a233d422f20f442cd70ff216e",
+      "sha256": "b34786ad00627534f28cfd8169d6af09b35b43b4c5fcbaa191a34ce32c0e8241",
       "is_upx": false,
       "source": "dist"
     },
@@ -142,7 +142,7 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-armv5",
       "bytes": 6619320,
       "mib": 6.31,
-      "sha256": "939007ecbad25aa83c59480df9220984436b5afee8dbc57726266504df7e2141",
+      "sha256": "979a682660ec0bbb75047c8476f052d2f7a9b7d9c87c481a0f1ade4d7a2788e2",
       "is_upx": false,
       "source": "dist"
     },
@@ -151,7 +151,7 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-armv7",
       "bytes": 6619320,
       "mib": 6.31,
-      "sha256": "2d882cf8d52ab3549da83f8ddbfa052ebab35922f83f96c71c05ac7b7c7c0dd7",
+      "sha256": "8a3e659d82c38d6e90057ec6963ea9e0c5784ceb8966598f05e86cab695a3127",
       "is_upx": false,
       "source": "dist"
     },
@@ -160,7 +160,7 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-mips-softfloat",
       "bytes": 7405783,
       "mib": 7.06,
-      "sha256": "2a212edce4d44f7fe6fc7aa51c9db623f88b2e4d6ba90e762c0fc7f674b9779a",
+      "sha256": "34b53b3e5d12a108d982537e7b4711e5914b824fae619c42491730feefb2862d",
       "is_upx": false,
       "source": "dist"
     },
@@ -169,7 +169,7 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-mips64le-softfloat",
       "bytes": 7405752,
       "mib": 7.06,
-      "sha256": "7a78d6a13bfd2867c29350c9dc063de9cb6801442f1350a0e2e76056c51f732b",
+      "sha256": "7cf4348b29d10e4b5147619747927954769a161d2c9c345e3ab127ad602631a5",
       "is_upx": false,
       "source": "dist"
     },
@@ -178,16 +178,16 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-mipsle-softfloat",
       "bytes": 7405783,
       "mib": 7.06,
-      "sha256": "1d315dbd708c740f7f06c6a0d83fce7910fbd502a4bc54d1aede31af6a76bc79",
+      "sha256": "766572b3709a7813b30a566d514c1770205dc098115adfc69d9939411a0b5c52",
       "is_upx": false,
       "source": "dist"
     },
     {
       "name": "stat_client-router-linux-mipsle-softfloat-upx",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-mipsle-softfloat-upx",
-      "bytes": 1915752,
+      "bytes": 1916540,
       "mib": 1.83,
-      "sha256": "9b4ae759ca8f413e9280c07c00daf01890f8ce544b941261a6e4edc3cf3d2585",
+      "sha256": "3774f9d2fd5f12c381cc19bc99d39768e37d28770f970f3b2269c0bae34decd0",
       "is_upx": true,
       "source": "dist"
     },
@@ -196,7 +196,7 @@
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-riscv64",
       "bytes": 6488248,
       "mib": 6.19,
-      "sha256": "cf5ea90ea3dd5c90d0598725418775e7ca26d717cbb392b445aca97754626365",
+      "sha256": "d3d8691bec661d766b16a85cbf5ab65d65fd8f3d4b80a62c7eeccc5fdeb3e6c9",
       "is_upx": false,
       "source": "dist"
     }
@@ -206,18 +206,18 @@
     "general": {
       "name": "stat_client-general-linux-amd64-upx",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-general-linux-amd64-upx",
-      "bytes": 2078876,
+      "bytes": 2080224,
       "mib": 1.98,
-      "sha256": "ac53f2b5370817537e1f0b481fe10c5bc294a361b8ee7d279b3e9ef868a10830",
+      "sha256": "7cad2aa11c2cb2ccdae95d1fd7f3663cf11be351d86b382090bc750ee8873079",
       "is_upx": true,
       "source": "dist"
     },
     "router": {
       "name": "stat_client-router-linux-amd64-upx",
       "path": "/home/antigravity/stat_client_go/dist/stat_client-router-linux-amd64-upx",
-      "bytes": 2197564,
+      "bytes": 2199244,
       "mib": 2.1,
-      "sha256": "e1a26a31819f06454266b3911113c2e3c817dbdf9ce71176a1f040d63b5fc8db",
+      "sha256": "c5c87faeb1cc5ef5e78eb4fe6a7939431af3ed3b86b9d092d47500a6e84fcd6f",
       "is_upx": true,
       "source": "dist"
     }
@@ -256,13 +256,13 @@
   "comparisons": {
     "rust_x86_64_upx_vs_raw_pct": 24.63,
     "go_general_amd64_upx_vs_raw_pct": 31.64,
-    "go_router_amd64_upx_vs_raw_pct": 32.53,
-    "go_general_mipsle_upx_vs_raw_pct": 24.68,
-    "go_router_mipsle_upx_vs_raw_pct": 25.87,
-    "go_general_amd64_raw_vs_rust_raw_pct": 70.17,
-    "go_router_amd64_raw_vs_rust_raw_pct": 72.14,
-    "go_general_amd64_upx_vs_rust_upx_pct": 90.15,
-    "go_router_amd64_upx_vs_rust_upx_pct": 95.3,
+    "go_router_amd64_upx_vs_raw_pct": 32.54,
+    "go_general_mipsle_upx_vs_raw_pct": 24.67,
+    "go_router_mipsle_upx_vs_raw_pct": 25.88,
+    "go_general_amd64_raw_vs_rust_raw_pct": 70.21,
+    "go_router_amd64_raw_vs_rust_raw_pct": 72.18,
+    "go_general_amd64_upx_vs_rust_upx_pct": 90.21,
+    "go_router_amd64_upx_vs_rust_upx_pct": 95.37,
     "mt7620_router_upx_under_4mib": true,
     "mt7620_router_raw_under_12mib": true,
     "mt7620_router_upx_lt_raw": true,

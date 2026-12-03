@@ -15,7 +15,7 @@
 
 | 需求项 | 要求概述 | 交付实现与实测证据 | 验收状态 |
 |---|---|---|---|
-| **1. MT7620 无 FPU 软浮点静态客户端** | 针对 MediaTek MT7620（MIPS32r2 LSB、无 FPU、无法运行上游 Rust 与 Python 客户端）交付可用客户端 | 产出 `linux-mipsle-softfloat` Raw（`7,405,783 B` / `7.06 MiB`）与 UPX（**`1,915,752 B` / `1.83 MiB`**）纯静态 ELF；`mipsel-linux-gnu-objdump -d` 扫描 **`1,009,982`** 条指令确认 **`COP1 = 0`**；`qemu-mipsel -cpu 24KEc` 实跑 `--version`、`--sys-info`、HTTP/HTTPS/gRPC/mTLS 实时上报全部零异常。 | **PASS** |
+| **1. MT7620 无 FPU 软浮点静态客户端** | 针对 MediaTek MT7620（MIPS32r2 LSB、无 FPU、无法运行上游 Rust 与 Python 客户端）交付可用客户端 | 产出 `linux-mipsle-softfloat` Raw（`7,405,783 B` / `7.06 MiB`）与 UPX（**`1,916,540 B` / `1.83 MiB`**）纯静态 ELF；`mipsel-linux-gnu-objdump -d` 扫描 **`1,010,677`** 条指令确认 **`COP1 = 0`**；`qemu-mipsel -cpu 24KEc` 实跑 `--version`、`--sys-info`、HTTP/HTTPS/gRPC/mTLS 实时上报全部零异常。 | **PASS** |
 | **2. 双版本清晰交付（`router` + `general`）** | 分别提供 OpenWrt/Padavan 路由器专优版与通用 Linux 版 | 通过 Go build tags（`-tags router` vs 默认 `!router`）构建独立命名产物；`general` 为 **`0` 第三方依赖**纯标准库，`router` 默认开启 `GOMEMLIMIT=8MiB`、`GOGC=50`、22 种 FS（含 `overlay`/`jffs2`/`ubifs`/`squashfs`）+ OpenWrt 去重、持久化 `sys_id` 顺序与内置 144 个 Mozilla 回退根证书；配套 OpenWrt `procd` 与 Padavan 守护脚本。 | **PASS** |
 | **3. 全架构一键静态交叉编译** | 支持常见多架构一键构建并产出有效静态 ELF | `Makefile` 一键构建 **9 种原生架构 × 2 版本 = 18 个 Raw 静态 ELF + 4 个 UPX 压缩包 = 22 个产物**（`mipsle`/`mips`/`mips64le` softfloat、`armv5`/`armv7`/`arm64`、`amd64`、`386`、`riscv64`），`dist/SHA256SUMS.txt` `22/22 OK`，洁净重建 `make -j2 build-all` 耗时 **`34.06s`**。 | **PASS** |
 | **4. 与上游 Rust 实测对比** | 实测尝试上游 Rust 交叉编译 MT7620；并在同一真实 `stat_server` 上对比体积、内存、协议一致性、BusyBox/OpenWrt/断网启动差异 | 完成 M4 上游 Rust 交叉编译 3 阶段实证（16 份原始日志）与 `scripts/benchmark_compare.sh` 6 维度同服对比（31 份原始落盘证据，`summary.json` `7/7 PASS`）。 | **PASS** |
@@ -36,9 +36,9 @@
 
 | 验收项目 | 执行命令 | 实测结果 | 证据文件 |
 |---|---|---|---|
-| Go 单元测试与竞态检测（双版本） | `make test` & `make test-router` | **8/8 包通过**：General `653` 项通过 / `0` 失败；Router `653` 项通过 / `0` 失败（共 **1,306** 项 `-race` PASS；原子语句覆盖率 **94.9%**） | `Makefile` 实跑日志 |
+| Go 单元测试与竞态检测（双版本） | `make test` & `make test-router` | **8/8 包通过**：General `684` 项通过 / `0` 失败；Router `684` 项通过 / `0` 失败（共 **1,368** 项 `-race` PASS；原子语句覆盖率 **95.0%**） | `Makefile` 实跑日志 |
 | 多架构静态产物与完整性 | `make -j2 build-all` + `sha256sum -c` | **22/22** 静态 ELF 产出并校验 `OK`（洁净重建耗时 **`34.06s`**；单编 MT7620 Router Raw `< 1s`） | `dist/SHA256SUMS.txt` |
-| MT7620 软浮点 / 零 COP1 / QEMU 审计 | `make audit-mips` | **4/4 PASS**：Router `1,009,982` 指令 `COP1=0`；General `1,009,002` 指令 `COP1=0`；UPX `1.83 MiB` / `1.71 MiB`；`qemu-mipsel -cpu 24KEc` 全部零崩溃 | `docs/benchmark_results/mips_audit.log` |
+| MT7620 软浮点 / 零 COP1 / QEMU 审计 | `make audit-mips` | **4/4 PASS**：Router `1,010,677` 指令 `COP1=0`；General `1,009,697` 指令 `COP1=0`；UPX `1.83 MiB` / `1.71 MiB`；`qemu-mipsel -cpu 24KEc` 全部零崩溃 | `docs/benchmark_results/mips_audit.log` |
 | 同服 6 维度对比 + 双版本核验 | `make compare` | **7/7 PASS**：10 目标内存、19 节点 4 传输协议一致、BusyBox `#361` 复现与修复、OpenWrt `overlay` 去重、断网启动韧性全部实证通过 | `docs/benchmark_results/summary.json` |
 
 ---
@@ -83,30 +83,30 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 
 | # | 文件名（位于 `dist/`） | 版本 | 精确字节数 | MiB | ELF 类型 / 字节序 / 架构 | SHA-256（前 16 位） |
 |---:|---|---|---:|---:|---|---|
-| 1 | `stat_client-router-linux-mipsle-softfloat` | `router` | `7,405,783` | `7.06` | `ELF32 LSB MIPS R3000` | `1d315dbd708c740f` |
-| 2 | `stat_client-router-linux-mipsle-softfloat-upx` | `router` (UPX) | `1,915,752` | `1.83` | `ELF32 LSB MIPS R3000` | `9b4ae759ca8f413e` |
-| 3 | `stat_client-general-linux-mipsle-softfloat` | `general` | `7,274,711` | `6.94` | `ELF32 LSB MIPS R3000` | `3422951c9459de47` |
-| 4 | `stat_client-general-linux-mipsle-softfloat-upx` | `general` (UPX) | `1,795,376` | `1.71` | `ELF32 LSB MIPS R3000` | `0d69b5469d32980b` |
-| 5 | `stat_client-router-linux-mips-softfloat` | `router` | `7,405,783` | `7.06` | `ELF32 MSB MIPS R3000` | `2a212edce4d44f7f` |
-| 6 | `stat_client-general-linux-mips-softfloat` | `general` | `7,274,711` | `6.94` | `ELF32 MSB MIPS R3000` | `9a92a27226e90738` |
-| 7 | `stat_client-router-linux-mips64le-softfloat` | `router` | `7,405,752` | `7.06` | `ELF64 LSB MIPS R3000` | `7a78d6a13bfd2867` |
-| 8 | `stat_client-general-linux-mips64le-softfloat` | `general` | `7,143,608` | `6.81` | `ELF64 LSB MIPS R3000` | `07e381e6c186175f` |
-| 9 | `stat_client-router-linux-armv5` | `router` | `6,619,320` | `6.31` | `ELF32 LSB ARM` | `939007ecbad25aa8` |
-| 10 | `stat_client-general-linux-armv5` | `general` | `6,488,248` | `6.19` | `ELF32 LSB ARM` | `a1e9eb338379e39b` |
-| 11 | `stat_client-router-linux-armv7` | `router` | `6,619,320` | `6.31` | `ELF32 LSB ARM` | `2d882cf8d52ab354` |
-| 12 | `stat_client-general-linux-armv7` | `general` | `6,488,248` | `6.19` | `ELF32 LSB ARM` | `6762693c9b0ab93c` |
-| 13 | `stat_client-router-linux-arm64` | `router` | `6,422,712` | `6.13` | `ELF64 LSB AArch64` | `76bf7847e6786a7e` |
-| 14 | `stat_client-general-linux-arm64` | `general` | `6,160,568` | `5.88` | `ELF64 LSB AArch64` | `8d0a98426d152089` |
-| 15 | `stat_client-router-linux-amd64` | `router` | `6,754,488` | `6.44` | `ELF64 LSB X86-64` | `24f145226582782c` |
-| 16 | `stat_client-router-linux-amd64-upx` | `router` (UPX) | `2,197,564` | `2.10` | `ELF64 LSB X86-64` | `e1a26a31819f0645` |
-| 17 | `stat_client-general-linux-amd64` | `general` | `6,570,168` | `6.27` | `ELF64 LSB X86-64` | `c6a8acb765664e06` |
-| 18 | `stat_client-general-linux-amd64-upx` | `general` (UPX) | `2,078,876` | `1.98` | `ELF64 LSB X86-64` | `ac53f2b537081753` |
-| 19 | `stat_client-router-linux-386` | `router` | `6,545,592` | `6.24` | `ELF32 LSB Intel 80386` | `2fb192e760127ab8` |
-| 20 | `stat_client-general-linux-386` | `general` | `6,365,368` | `6.07` | `ELF32 LSB Intel 80386` | `e9b1e08f1858b8d0` |
-| 21 | `stat_client-router-linux-riscv64` | `router` | `6,488,248` | `6.19` | `ELF64 LSB RISC-V` | `cf5ea90ea3dd5c90` |
-| 22 | `stat_client-general-linux-riscv64` | `general` | `6,291,640` | `6.00` | `ELF64 LSB RISC-V` | `8ff345cfdb3a0295` |
+| 1 | `stat_client-router-linux-mipsle-softfloat` | `router` | `7,405,783` | `7.06` | `ELF32 LSB MIPS R3000` | `766572b3709a7813` |
+| 2 | `stat_client-router-linux-mipsle-softfloat-upx` | `router` (UPX) | `1,916,540` | `1.83` | `ELF32 LSB MIPS R3000` | `3774f9d2fd5f12c3` |
+| 3 | `stat_client-general-linux-mipsle-softfloat` | `general` | `7,274,711` | `6.94` | `ELF32 LSB MIPS R3000` | `0fdfe5ed5e94912d` |
+| 4 | `stat_client-general-linux-mipsle-softfloat-upx` | `general` (UPX) | `1,794,556` | `1.71` | `ELF32 LSB MIPS R3000` | `a04eda3dc4fe0c67` |
+| 5 | `stat_client-router-linux-mips-softfloat` | `router` | `7,405,783` | `7.06` | `ELF32 MSB MIPS R3000` | `34b53b3e5d12a108` |
+| 6 | `stat_client-general-linux-mips-softfloat` | `general` | `7,274,711` | `6.94` | `ELF32 MSB MIPS R3000` | `2d66581c6bbca30e` |
+| 7 | `stat_client-router-linux-mips64le-softfloat` | `router` | `7,405,752` | `7.06` | `ELF64 LSB MIPS R3000` | `7cf4348b29d10e4b` |
+| 8 | `stat_client-general-linux-mips64le-softfloat` | `general` | `7,143,608` | `6.81` | `ELF64 LSB MIPS R3000` | `054ccfaf9caeb813` |
+| 9 | `stat_client-router-linux-armv5` | `router` | `6,619,320` | `6.31` | `ELF32 LSB ARM` | `979a682660ec0bbb` |
+| 10 | `stat_client-general-linux-armv5` | `general` | `6,488,248` | `6.19` | `ELF32 LSB ARM` | `580c204d497f7cf2` |
+| 11 | `stat_client-router-linux-armv7` | `router` | `6,619,320` | `6.31` | `ELF32 LSB ARM` | `8a3e659d82c38d6e` |
+| 12 | `stat_client-general-linux-armv7` | `general` | `6,488,248` | `6.19` | `ELF32 LSB ARM` | `c7e8181422e82edb` |
+| 13 | `stat_client-router-linux-arm64` | `router` | `6,422,712` | `6.13` | `ELF64 LSB AArch64` | `b34786ad00627534` |
+| 14 | `stat_client-general-linux-arm64` | `general` | `6,226,104` | `5.94` | `ELF64 LSB AArch64` | `2cea6344c663b9de` |
+| 15 | `stat_client-router-linux-amd64` | `router` | `6,758,584` | `6.45` | `ELF64 LSB X86-64` | `6b16cba15c166f1f` |
+| 16 | `stat_client-router-linux-amd64-upx` | `router` (UPX) | `2,199,244` | `2.10` | `ELF64 LSB X86-64` | `c5c87faeb1cc5ef5` |
+| 17 | `stat_client-general-linux-amd64` | `general` | `6,574,264` | `6.27` | `ELF64 LSB X86-64` | `5c94a7d0e321328b` |
+| 18 | `stat_client-general-linux-amd64-upx` | `general` (UPX) | `2,080,224` | `1.98` | `ELF64 LSB X86-64` | `7cad2aa11c2cb2cc` |
+| 19 | `stat_client-router-linux-386` | `router` | `6,553,784` | `6.25` | `ELF32 LSB Intel 80386` | `0d622b272adbdcc0` |
+| 20 | `stat_client-general-linux-386` | `general` | `6,369,464` | `6.07` | `ELF32 LSB Intel 80386` | `e0adbf18f84d9b58` |
+| 21 | `stat_client-router-linux-riscv64` | `router` | `6,488,248` | `6.19` | `ELF64 LSB RISC-V` | `d3d8691bec661d76` |
+| 22 | `stat_client-general-linux-riscv64` | `general` | `6,291,640` | `6.00` | `ELF64 LSB RISC-V` | `1d78c2a6b54e651c` |
 
-> 完整 64 位 SHA-256 校验值见 [`../dist/SHA256SUMS.txt`](../dist/SHA256SUMS.txt)（清单自身 SHA-256：`38886af7914a9084579b11635d7a7eaf6a0c664569cc57bdbe6a588be970b0e0`）。所有同架构 `router` 与 `general` 二进制均具有完全不同的 SHA-256（如 `router-mipsle` `1d315dbd...` ≠ `general-mipsle` `3422951c...`）。
+> 完整 64 位 SHA-256 校验值见 [`../dist/SHA256SUMS.txt`](../dist/SHA256SUMS.txt)（清单自身 SHA-256：`77a4aeb8d96bb633415a273bb2ce9dc8dfc5bf90234f9dfa2b95b8ac0732428b`）。所有同架构 `router` 与 `general` 二进制均具有完全不同的 SHA-256（如 `router-mipsle` `766572b3...` ≠ `general-mipsle` `0fdfe5ed...`）。
 
 ### 3.2 MT7620 专项深度体检（`scripts/check_mips_softfloat.sh` 实测）
 
@@ -114,22 +114,22 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 
 1. **ELF 头与软浮点 ABI（`file` & `mipsel-linux-gnu-readelf -h -l -A`）**：
    - `file dist/stat_client-router-linux-mipsle-softfloat`：  
-     `ELF 32-bit LSB executable, MIPS, MIPS32 version 1 (SYSV), statically linked, BuildID[sha1]=521a3880f3764dff2413d770d3e32dc57ec9df60, stripped`
+     `ELF 32-bit LSB executable, MIPS, MIPS32 version 1 (SYSV), statically linked, BuildID[sha1]=b4ef71b142cc57d3fab52e62f02e1ac83825e6d7, stripped`
    - `Flags: 0x50001004, cpic, o32, mips32`（标准 MIPS32 O32 指令集，完全向下兼容 MT7620 MIPS32r2；不含 `FP64`、`NAN2008`、`MIPS16`、`microMIPS` 或 `MIPS32r6` 标志位）。
    - 程序头：`PT_LOAD` 存在，`PT_INTERP` 缺失，Raw 二进制 `PT_DYNAMIC` 缺失（100% 静态无 libc 依赖）。
    - `.MIPS.abiflags` & GNU 属性：`Tag_GNU_MIPS_ABI_FP: Soft float`、`FP ABI: Soft float`、`ISA: MIPS32`、`ASEs: None`（注：Go 链接器元数据段中 `CPR1 size` 字段填写 `32`，但 `FP ABI` 明确为 `Soft float` 且下方全量反汇编确认零 COP1 指令与零 `$f*` 寄存器）。
 2. **全量反汇编零 COP1 硬浮点指令校验（`mipsel-linux-gnu-objdump -d`）**：
-   - `stat_client-router-linux-mipsle-softfloat`：全量解码 **`1,009,982`** 条 MIPS 指令，COP1 浮点指令与 `$f0..$f31`/`$fcc0..$fcc7` 违规数 = **`0`**。
-   - `stat_client-general-linux-mipsle-softfloat`：全量解码 **`1,009,002`** 条 MIPS 指令，COP1 浮点指令与 FPU 寄存器违规数 = **`0`**。
+   - `stat_client-router-linux-mipsle-softfloat`：全量解码 **`1,010,677`** 条 MIPS 指令，COP1 浮点指令与 `$f0..$f31`/`$fcc0..$fcc7` 违规数 = **`0`**。
+   - `stat_client-general-linux-mipsle-softfloat`：全量解码 **`1,009,697`** 条 MIPS 指令，COP1 浮点指令与 FPU 寄存器违规数 = **`0`**。
 3. **UPX 压缩完整性与体积预算（`upx 4.2.2 --best --lzma`）**：
-   - Router UPX：`7,405,783 B` → **`1,915,752 B`（`1.83 MiB`，`25.87%`）**，`upx -t` `[OK]`，远低于 `4 MiB` Flash 预算（占预算 `45.68%`）。
-   - General UPX：`7,274,711 B` → **`1,795,376 B`（`1.71 MiB`，`24.68%`）**，`upx -t` `[OK]`。
+   - Router UPX：`7,405,783 B` → **`1,916,540 B`（`1.83 MiB`，`25.88%`）**，`upx -t` `[OK]`，远低于 `4 MiB` Flash 预算（占预算 `45.69%`）。
+   - General UPX：`7,274,711 B` → **`1,794,556 B`（`1.71 MiB`，`24.67%`）**，`upx -t` `[OK]`。
 4. **`qemu-mipsel -cpu 24KEc` 无 FPU 模型实跑**：
    - 全部 4 个 MT7620 二进制（Router/General × Raw/UPX）在 `qemu-mipsel -cpu 24KEc` 下执行 `--version` 与 `--sys-info --sys-id-file <isolated>` 均以退出码 `0` 通过，无任何 `SIGILL`/`SIGFPE`/`panic` 或 32 位原子对齐错误：
      ```text
-     stat_client 1.8.2-go (edition=router, commit=nogit, built=2026-12-03T06:59:12Z, go1.24.3, linux/mipsle)
+     stat_client 1.8.2-go (edition=router, commit=nogit, built=2026-12-03T12:36:38Z, go1.24.3, linux/mipsle)
      | Edition        | OpenWrt/Padavan Router Edition (router) |
-     | Sys ID         | f53a8da7ac83d7e066ad9799f40c3614        |
+     | Sys ID         | cd77a6adc995dbf9001ea1100cfa8c5f        |
      | OS Arch        | mips                                    |
      ```
 
@@ -145,10 +145,10 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 |---|---|---|---:|---:|---:|---|
 | **上游 Rust `stat_client`（未修改默认 release）** | `x86_64` | 动态 glibc (`not stripped`) | `9,363,512` (`8.93 MiB`) | `2,305,988` (`2.20 MiB`) | `24.63%` | 基准（`100%`） |
 | *（参考：M4 临时 `strip` 对照组）* | *`x86_64`* | *动态 glibc (`stripped`)* | *`7,662,776` (`7.31 MiB`)* | *`2,105,344` (`2.01 MiB`)* | *`27.47%`* | *用于对照 Go `-ldflags="-s -w"`* |
-| **Go `general`（通用 Linux 版）** | `amd64` | **100% 静态零 libc** | **`6,570,168` (`6.27 MiB`)** | **`2,078,876` (`1.98 MiB`)** | `31.64%` | Raw 为 Rust 的 **`70.17%`**（即使比 `strip` 后 Rust 仍小 `1.04 MiB`）；UPX 为 Rust 的 **`90.15%`** |
-| **Go `router`（路由器版，含 144 根证书）** | `amd64` | **100% 静态零 libc** | **`6,754,488` (`6.44 MiB`)** | **`2,197,564` (`2.10 MiB`)** | `32.53%` | Raw 为 Rust 的 **`72.14%`**；UPX 为 Rust 的 **`95.30%`** |
-| **Go `general`（MT7620 软浮点）** | `mipsle` | **100% 静态、0 COP1** | `7,274,711` (`6.94 MiB`) | **`1,795,376` (`1.71 MiB`)** | `24.68%` | 上游 Rust 无可用 MT7620 产物 |
-| **Go `router`（MT7620 软浮点，含 144 根证书）** | `mipsle` | **100% 静态、0 COP1** | `7,405,783` (`7.06 MiB`) | **`1,915,752` (`1.83 MiB`)** | `25.87%` | 上游 Rust 无可用 MT7620 产物；`router` 仅比 `general` 多 `117.6 KiB`（`120,376 B`，UPX）即内置全套回退根证书 |
+| **Go `general`（通用 Linux 版）** | `amd64` | **100% 静态零 libc** | **`6,574,264` (`6.27 MiB`)** | **`2,080,224` (`1.98 MiB`)** | `31.64%` | Raw 为 Rust 的 **`70.21%`**（即使比 `strip` 后 Rust 仍小 `1.04 MiB`）；UPX 为 Rust 的 **`90.21%`** |
+| **Go `router`（路由器版，含 144 根证书）** | `amd64` | **100% 静态零 libc** | **`6,758,584` (`6.45 MiB`)** | **`2,199,244` (`2.10 MiB`)** | `32.54%` | Raw 为 Rust 的 **`72.18%`**；UPX 为 Rust 的 **`95.37%`** |
+| **Go `general`（MT7620 软浮点）** | `mipsle` | **100% 静态、0 COP1** | `7,274,711` (`6.94 MiB`) | **`1,794,556` (`1.71 MiB`)** | `24.67%` | 上游 Rust 无可用 MT7620 产物 |
+| **Go `router`（MT7620 软浮点，含 144 根证书）** | `mipsle` | **100% 静态、0 COP1** | `7,405,783` (`7.06 MiB`) | **`1,916,540` (`1.83 MiB`)** | `25.88%` | 上游 Rust 无可用 MT7620 产物；`router` 仅比 `general` 多 `119.1 KiB`（`121,984 B`，UPX）即内置全套回退根证书 |
 
 ### 4.2 维度 2：稳态运行内存占用对比（`scenario2_memory.json`）
 
@@ -158,30 +158,30 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 
 | 测试对象 | 稳态 `VmRSS` 中位 | 峰值 `VmHWM` | 匿名页 `RssAnon`（末次样本，不可回收） | 文件页 `RssFile`（末次样本，可按需换出） | `VmSize`（末次样本） | 线程数 |
 |---|---:|---:|---:|---:|---:|---:|
-| **上游 Rust `x86_64` Raw** | **`5,964 KiB` (`5.82 MiB`)** | `5,964 KiB` (`5.82 MiB`) | `1,100 KiB` (`1.07 MiB`) | `4,864 KiB` (`4.75 MiB`) | `281,968 KiB` | `5` |
-| **上游 Rust `x86_64` UPX** | `9,112 KiB` (`8.90 MiB`) | `9,304 KiB` (`9.09 MiB`) | **`8,208 KiB` (`8.02 MiB`)** | `904 KiB` (`0.88 MiB`) | `281,968 KiB` | `5` |
-| **Go `general` amd64 Raw** | `8,268 KiB` (`8.07 MiB`) | `8,648 KiB` (`8.45 MiB`) | **`3,048 KiB` (`2.98 MiB`)** | `5,600 KiB` (`5.47 MiB`) | `1,230,520 KiB` | `7` |
-| **Go `general` amd64 UPX** | `9,048 KiB` (`8.84 MiB`) | `9,444 KiB` (`9.22 MiB`) | **`9,436 KiB` (`9.21 MiB`)** | `8 KiB` (`0.01 MiB`) | `1,230,524 KiB` | `7` |
-| **Go `router` amd64 Raw** | `10,244 KiB` (`10.00 MiB`) | `11,820 KiB` (`11.54 MiB`) | **`4,588 KiB` (`4.48 MiB`)** | `5,932 KiB` (`5.79 MiB`) | `1,231,856 KiB` | `8` |
-| **Go `router` amd64 UPX** | `10,664 KiB` (`10.41 MiB`) | `12,288 KiB` (`12.00 MiB`) | **`10,584 KiB` (`10.34 MiB`)** | `8 KiB` (`0.01 MiB`) | `1,231,860 KiB` | `8` |
+| **上游 Rust `x86_64` Raw** | **`5,748 KiB` (`5.61 MiB`)** | `5,748 KiB` (`5.61 MiB`) | `1,100 KiB` (`1.07 MiB`) | `4,648 KiB` (`4.54 MiB`) | `281,972 KiB` | `5` |
+| **上游 Rust `x86_64` UPX** | `9,120 KiB` (`8.91 MiB`) | `9,352 KiB` (`9.13 MiB`) | **`8,216 KiB` (`8.02 MiB`)** | `904 KiB` (`0.88 MiB`) | `281,972 KiB` | `5` |
+| **Go `general` amd64 Raw** | `8,104 KiB` (`7.91 MiB`) | `8,500 KiB` (`8.30 MiB`) | **`3,088 KiB` (`3.02 MiB`)** | `5,412 KiB` (`5.29 MiB`) | `1,230,524 KiB` | `7` |
+| **Go `general` amd64 UPX** | `9,088 KiB` (`8.88 MiB`) | `9,476 KiB` (`9.25 MiB`) | **`9,468 KiB` (`9.25 MiB`)** | `8 KiB` (`0.01 MiB`) | `1,230,528 KiB` | `7` |
+| **Go `router` amd64 Raw** | `10,512 KiB` (`10.27 MiB`) | `11,376 KiB` (`11.11 MiB`) | **`4,240 KiB` (`4.14 MiB`)** | `5,936 KiB` (`5.80 MiB`) | `1,231,860 KiB` | `8` |
+| **Go `router` amd64 UPX** | `10,964 KiB` (`10.71 MiB`) | `12,032 KiB` (`11.75 MiB`) | **`10,960 KiB` (`10.70 MiB`)** | `8 KiB` (`0.01 MiB`) | `1,231,864 KiB` | `7` |
 
-> **采样口径注记**：`VmRSS` 列取 3 次连续采样的中位数，而 `RssAnon`/`RssFile` 取第 3 次（末次）样本快照。以 `Go general amd64 UPX` 为例，3 次 `VmRSS` 样本为 `[8,636, 9,048, 9,444] KiB`（中位数 `9,048 KiB`），末次样本拆解为 `RssAnon 9,436 KiB + RssFile 8 KiB = 9,444 KiB`，因此末次 `RssAnon` 数值略高于 3 次中位 `VmRSS` 属正常口径差异。
+> **采样口径注记**：`VmRSS` 列取 3 次连续采样的中位数，而 `RssAnon`/`RssFile` 取第 3 次（末次）样本快照。以 `Go general amd64 UPX` 为例，3 次 `VmRSS` 样本为 `[8,680, 9,088, 9,476] KiB`（中位数 `9,088 KiB`），末次样本拆解为 `RssAnon 9,468 KiB + RssFile 8 KiB = 9,476 KiB`，因此末次 `RssAnon` 数值略高于 3 次中位 `VmRSS` 属正常口径差异。
 
 #### （B）`qemu-mipsel -cpu 24KEc` 宿主机仿真器进程观测（含 QEMU TCG JIT 翻译开销）
 
-> **重要方法论声明（`includes_qemu_overhead = true`）**：下表读数来自宿主机 `qemu-mipsel` 进程 PID 的 `/proc/<pid>/status`，**包含 QEMU 自身二进制与 TCG JIT 动态二进制翻译代码缓存开销（约 15–22 MiB），严禁将其解读为物理 MT7620 路由器的真实内存占用！** 列示于此仅供验证 QEMU 下 `mipsle` Raw 与 UPX 稳态运行且 `RssAnon` 增量趋势（UPX 比 Raw 增加 `6.35–6.89 MiB`，即 `6,504–7,052 KiB` 匿名内存）与原生进程完全一致。
+> **重要方法论声明（`includes_qemu_overhead = true`）**：下表读数来自宿主机 `qemu-mipsel` 进程 PID 的 `/proc/<pid>/status`，**包含 QEMU 自身二进制与 TCG JIT 动态二进制翻译代码缓存开销（约 15–22 MiB），严禁将其解读为物理 MT7620 路由器的真实内存占用！** 列示于此仅供验证 QEMU 下 `mipsle` Raw 与 UPX 稳态运行且 `RssAnon` 增量趋势（UPX 比 Raw 增加 `6.66–7.65 MiB`，即 `6,816–7,832 KiB` 匿名内存）与原生进程完全一致。
 
 | 测试对象（`qemu-mipsel -cpu 24KEc` 宿主 PID） | 宿主 `VmRSS` 中位 | 宿主 `VmHWM` | 宿主 `RssAnon`（末次样本） | 宿主 `RssFile`（末次样本） | 线程数 |
 |---|---:|---:|---:|---:|---:|
-| `go_general_mipsle_raw` *(含 QEMU TCG 开销)* | `24,756 KiB` (`24.18 MiB`) | `25,140 KiB` (`24.55 MiB`) | `16,092 KiB` (`15.71 MiB`) | `9,048 KiB` (`8.84 MiB`) | `8` |
-| `go_general_mipsle_upx` *(含 QEMU TCG 开销)* | `25,288 KiB` (`24.70 MiB`) | `25,672 KiB` (`25.07 MiB`) | `23,144 KiB` (`22.60 MiB`) | `2,528 KiB` (`2.47 MiB`) | `9` |
-| `go_router_mipsle_raw` *(含 QEMU TCG 开销)* | `32,548 KiB` (`31.79 MiB`) | `32,584 KiB` (`31.82 MiB`) | `23,284 KiB` (`22.74 MiB`) | `9,300 KiB` (`9.08 MiB`) | `9` |
-| `go_router_mipsle_upx` *(含 QEMU TCG 开销)* | `32,492 KiB` (`31.73 MiB`) | `32,716 KiB` (`31.95 MiB`) | `29,788 KiB` (`29.09 MiB`) | `2,488 KiB` (`2.43 MiB`) | `9` |
+| `go_general_mipsle_raw` *(含 QEMU TCG 开销)* | `24,796 KiB` (`24.21 MiB`) | `25,172 KiB` (`24.58 MiB`) | `16,316 KiB` (`15.93 MiB`) | `8,856 KiB` (`8.65 MiB`) | `9` |
+| `go_general_mipsle_upx` *(含 QEMU TCG 开销)* | `25,240 KiB` (`24.65 MiB`) | `25,616 KiB` (`25.02 MiB`) | `23,132 KiB` (`22.59 MiB`) | `2,484 KiB` (`2.43 MiB`) | `8` |
+| `go_router_mipsle_raw` *(含 QEMU TCG 开销)* | `32,512 KiB` (`31.75 MiB`) | `32,572 KiB` (`31.81 MiB`) | `22,200 KiB` (`21.68 MiB`) | `9,308 KiB` (`9.09 MiB`) | `9` |
+| `go_router_mipsle_upx` *(含 QEMU TCG 开销)* | `32,560 KiB` (`31.80 MiB`) | `32,572 KiB` (`31.81 MiB`) | `30,032 KiB` (`29.33 MiB`) | `2,540 KiB` (`2.48 MiB`) | `8` |
 
 #### 内存实测深度洞察
-1. **Rust Raw vs Go Raw**：上游 Rust Raw 原生 `VmRSS`（`5.82 MiB`）低于 Go `general` Raw（`8.07 MiB`，差值 `2.25 MiB`，符合无 GC 运行时 vs Go GC/goroutine 运行时的正常特征）；在 UPX 形态下，Go `general` UPX（`8.84 MiB`）反而略低于上游 Rust UPX（`8.90 MiB`）。
-2. **为何 Go `router` Raw 初始 `VmRSS` 比 `general` 高约 `1.93 MiB`**：`router` 启动时 `golang.org/x/crypto/x509roots/fallback` 的 `init()` 会一次性解析 144 个内嵌 Mozilla X.509 根证书（`VmHWM` 触达 `11.54 MiB` 后被 `GOMEMLIMIT=8MiB` + `GOGC=50` 拉回并稳定在 `10.00 MiB` / `RssAnon 4.48 MiB`）。
-3. **Raw vs UPX 的决定性证据**：所有三组（Rust、Go General、Go Router）在 UPX 化后，`RssFile` 几乎清零（Go UPX 仅剩 `8 KiB`），而不可回收的 `RssAnon` 暴增 **`5.86–6.94 MiB`**（`5,996–7,108 KiB`：Go Router `+5.86 MiB`、Go General `+6.24 MiB`、上游 Rust `+6.94 MiB`）。这直接实证了 `README.md` §3 的建议：**32 MB RAM 或 USB/extroot 场景应优先 Raw，16 MB Flash + 64/128 MB RAM 场景可选 UPX**。
+1. **Rust Raw vs Go Raw**：上游 Rust Raw 原生 `VmRSS`（`5.61 MiB`）低于 Go `general` Raw（`7.91 MiB`，差值 `2.30 MiB`，符合无 GC 运行时 vs Go GC/goroutine 运行时的正常特征）；在 UPX 形态下，Go `general` UPX（`8.88 MiB`）反而略低于上游 Rust UPX（`8.91 MiB`）。
+2. **为何 Go `router` Raw 初始 `VmRSS` 比 `general` 高约 `2.35 MiB`**：`router` 启动时 `golang.org/x/crypto/x509roots/fallback` 的 `init()` 会一次性解析 144 个内嵌 Mozilla X.509 根证书（`VmHWM` 触达 `11.11 MiB` 后被 `GOMEMLIMIT=8MiB` + `GOGC=50` 拉回并稳定在 `10.27 MiB` / `RssAnon 4.14 MiB`）。
+3. **Raw vs UPX 的决定性证据**：所有三组（Rust、Go General、Go Router）在 UPX 化后，`RssFile` 几乎清零（Go UPX 仅剩 `8 KiB`），而不可回收的 `RssAnon` 暴增 **`6.23–6.95 MiB`**（`6,380–7,116 KiB`：Go General `+6.23 MiB`、Go Router `+6.56 MiB`、上游 Rust `+6.95 MiB`）。这直接实证了 `README.md` §3 的建议：**32 MB RAM 或 USB/extroot 场景应优先 Raw，16 MB Flash + 64/128 MB RAM 场景可选 UPX**。
 
 ### 4.3 维度 3：同服线协议字节长度与 4 传输 × 3 接口全字段一致性（`scenario3_parity.json`）
 
@@ -189,12 +189,12 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 
 | 客户端 | HTTP Protobuf 中位字节（`application/octet-stream`） | HTTP JSON 中位字节（`application/json`） | Protobuf / JSON 占比 | 磁盘条目数 | `Content-Encoding` / 禁用 Tag 5 |
 |---|---:|---:|---:|---:|---|
-| **上游 Rust `x86_64`** | `354 B` | `1,230 B` | `28.78%` | `4` | `""`（无压缩）/ `0` |
-| **Go `general` amd64** | `376 B` | `1,230 B` | `30.57%` | `4` | `""`（无压缩）/ `0` |
-| **Go `router` amd64** | `420 B` | `1,350 B` | `31.11%` | `5`（含 `/` `overlay`） | `""`（无压缩）/ `0` |
-| **Go `router` mipsle (`qemu-mipsel`)** | `416 B` | `1,350 B` | `30.81%` | `5`（含 `/` `overlay`） | `""`（无压缩）/ `0` |
+| **上游 Rust `x86_64`** | `354 B` | `1,232 B` | `28.73%` | `4` | `""`（无压缩）/ `0` |
+| **Go `general` amd64** | `376 B` | `1,232 B` | `30.52%` | `4` | `""`（无压缩）/ `0` |
+| **Go `router` amd64** | `420 B` | `1,352 B` | `31.07%` | `5`（含 `/` `overlay`） | `""`（无压缩）/ `0` |
+| **Go `router` mipsle (`qemu-mipsel`)** | `416 B` | `1,352 B` | `30.77%` | `5`（含 `/` `overlay`） | `""`（无压缩）/ `0` |
 
-> Protobuf 二进制上报相比 JSON 节省约 **69%–71%** 带宽；含 11 字段 `sys_info` + 13 字段 `ip_info` 的 Phase 3B 单机报文中，Rust PB 中位 `691 B` / JSON `1,816 B`，Go General PB 中位 `718 B` / JSON `1,818 B`，Go Router amd64 PB 中位 `763 B` / JSON `1,939 B`，Go Router mipsle（`qemu-mipsel`）PB（3 帧）为 `547–767 B`（中位 `767 B`）/ JSON（3 帧）为 `1,621–1,943 B`（中位 `1,940 B`，首帧发于异步 GeoIP 完成前，第 2 帧起均含完整 `ip_info`）；全部报文均无禁用 tag 5 且均为无压缩原始帧。
+> Protobuf 二进制上报相比 JSON 节省约 **69%–71%** 带宽；含 11 字段 `sys_info` + 13 字段 `ip_info` 的 Phase 3B 单机报文中，Rust PB 中位 `691 B` / JSON `1,814 B`，Go General PB 中位 `715 B` / JSON `1,817 B`，Go Router amd64 PB 中位 `759 B` / JSON `1,938 B`，Go Router mipsle（`qemu-mipsel`）PB（3 帧）为 `547–767 B`（中位 `767 B`）/ JSON（3 帧）为 `1,621–1,944 B`（中位 `1,937 B`，首帧发于异步 GeoIP 完成前，第 2 帧起均含完整 `ip_info`）；全部报文均无禁用 tag 5 且均为无压缩原始帧。
 
 #### （B）4 种传输通道 + Group 模式 × 3 个真实服务端接口逐字段一致性（Phase 3B，19/19 节点全通过）
 
@@ -208,17 +208,17 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 | JWT `/api/admin/stats.json` 顶层键集合 | 43 键 | 43 键（完全一致） | 43 键（完全一致） | 43 键（完全一致） | **100% 一致** |
 | `online4` / `si` / `latest_ts > 0` | `true` / `false` / `>0` | `true` / `false` / `>0` | `true` / `false` / `>0` | `true` / `false` / `>0` | **19/19 全通** |
 | `memory_total` / `swap_total` (KiB) | `8,149,968` / `8,388,604` | `8,149,968` / `8,388,604` | `8,149,968` / `8,388,604` | `8,149,968` / `8,388,604` | **完全相等** |
-| `hdd_total` / `hdd_used` (MiB) | `100,220` / `22,687` | `100,220` / `22,687` | `100,220` / `22,687` | `100,220` / `22,687` | **完全相等** |
+| `hdd_total` / `hdd_used` (MiB) | `100,220` / `22,997` | `100,220` / `22,997` | `100,220` / `22,997` | `100,220` / `22,997` | **完全相等** |
 | `sys_info` 11 字段 & `cpu_vender_id` 拼写 | 11 键，`GenuineIntel` | 11 键，`GenuineIntel` | 11 键，`GenuineIntel` | 11 键，`GenuineIntel` | **零错键（无 `cpu_vendor_id`）** |
 | `sys_info.os_arch` | `x86_64` | `x86_64` | `x86_64` | **`mips`** | **准确识别 MIPS** |
-| `ip_info` 13 字段（admin 快照） | `5/5` 已上报（13 键） | `5/5` 已上报（13 键） | `5/5` 已上报（13 键） | `3/4` 快照落库（13 键；线协议第 2 帧起全含 13 键，见注记 2） | **`18/19` 快照落库（全部已上报均严含 13 键）** |
-| `tcp_count` / `udp_count` | `29–34` / `0` *(仅 `ss -t`/`ss -u` 已连接态)* | `287–293` / `2` *(`/proc/net/*` 全状态)* | `293–303` / `2` | `255–316` / `2` | **设计差异说明见下** |
-| `process_count` / `thread_count` | `98–109` / `252–259` | `96–101` / `251–255` | `96–100` / `251–256` | `95–97` / `247–253` | **高度一致** |
+| `ip_info` 13 字段（admin 快照） | `5/5` 已上报（13 键） | `5/5` 已上报（13 键） | `5/5` 已上报（13 键） | `4/4` 已上报（13 键；线协议第 2 帧起全含 13 键，见注记 2） | **`19/19` 快照全落库（全部严含 13 键）** |
+| `tcp_count` / `udp_count` | `30–31` / `0` *(仅 `ss -t`/`ss -u` 已连接态)* | `302–333` / `2` *(`/proc/net/*` 全状态)* | `300–339` / `2` | `304–323` / `2` | **设计差异说明见下** |
+| `process_count` / `thread_count` | `100–105` / `253–256` | `98–108` / `252–262` | `97–100` / `251–255` | `97` / `251` | **高度一致** |
 | Basic Auth `/detail` 磁盘子表 | 4 挂载点（缺 `/`） | 4 挂载点（缺 `/`） | **5 挂载点（含 `/` `overlay`）** | **5 挂载点（含 `/` `overlay`）** | **符合双版本规格** |
 
 > **技术细节注记**：
-> 1. **TCP/UDP 统计口径差异**：正常宿主环境下，上游 Rust 通过 `ss -t | wc -l` 与 `ss -u | wc -l`（均未带 `-a`）仅统计已连接态套接字（本次实测 TCP `29–34`、UDP `0`，漏掉未连接 `UNCONN` 监听态 UDP）；Go 直读 `/proc/net/{tcp,tcp6,udp,udp6}` 统计内核全部 TCP/UDP 套接字（`LISTEN` + `ESTAB` + `TIME-WAIT`，14 个 Go 节点总范围 `255–316` TCP、`2` UDP，其中原生 amd64 为 `287–303` TCP、`2` UDP），不仅更准确，还在 BusyBox 环境下彻底消除了外部命令依赖。
-> 2. **QEMU 异步 GeoIP 抓包时序（`18/19` 快照落库 + 线协议全证）**：`/api/admin/stats.json` 快照采样于 Server A（`updated=1796281327`）与 Server B（`updated=1796281328`），其中 `18/19` 节点（`5/5` Rust、`5/5` Go General、`5/5` Go Router amd64 及 `3/4` QEMU MIPS：`s3b_go_mips_pb`、`s3b_go_mips_json` 与 `s3b_go_mips_mtls`）已携带完整 13 键 `ip_info`；仅 `s3b_go_mips_grpc` 因 QEMU 仿真冷启动耗时较长，采样截停于异步 GeoIP 落库前。原始抓包 `scenario3_wire_tap.jsonl` 第 `47` 行（`frames[46]`，`ts=1796281326.468`，`547 B`）与第 `48` 行（`frames[47]`，`ts=1796281326.469`，`1,621 B`）记录了 QEMU MIPS 首帧在异步 GeoIP 完成前先行上报（`has_ip_info: false`），第 `60` 行（`frames[59]`，`ts=1796281327.572`，`767 B`）、第 `61` 行（`frames[60]`，`ts=1796281327.617`，`1,943 B`）、第 `71` 行（`frames[70]`，`ts=1796281328.608`，`767 B`）与第 `72` 行（`frames[71]`，`ts=1796281328.646`，`1,940 B`）证实第 2 帧起均携带完整 `ip_info`（`has_ip_info: true`），所有记录严格包含全部 13 个键。
+> 1. **TCP/UDP 统计口径差异**：正常宿主环境下，上游 Rust 通过 `ss -t | wc -l` 与 `ss -u | wc -l`（均未带 `-a`）仅统计已连接态套接字（本次实测 TCP `30–31`、UDP `0`，漏掉未连接 `UNCONN` 监听态 UDP）；Go 直读 `/proc/net/{tcp,tcp6,udp,udp6}` 统计内核全部 TCP/UDP 套接字（`LISTEN` + `ESTAB` + `TIME-WAIT`，14 个 Go 节点总范围 `300–339` TCP、`2` UDP，其中原生 amd64 为 `300–339` TCP、`2` UDP），不仅更准确，还在 BusyBox 环境下彻底消除了外部命令依赖。
+> 2. **QEMU 异步 GeoIP 抓包时序（`19/19` 快照全落库 + 线协议全证）**：`/api/admin/stats.json` 快照采样于 Server A（`updated=1796301589`）与 Server B（`updated=1796301590`），全部 `19/19` 节点（`5/5` Rust、`5/5` Go General、`5/5` Go Router amd64 及 `4/4` QEMU MIPS：`s3b_go_mips_pb`、`s3b_go_mips_json`、`s3b_go_mips_grpc` 与 `s3b_go_mips_mtls`）均已携带完整 13 键 `ip_info`。原始抓包 `scenario3_wire_tap.jsonl` 第 `54` 行（`frames[53]`，`ts=1796301587.491`，`547 B`）与第 `57` 行（`frames[56]`，`ts=1796301587.803`，`1,621 B`）记录了 QEMU MIPS 首帧在异步 GeoIP 完成前先行上报（`has_ip_info: false`），第 `65` 行（`frames[64]`，`ts=1796301588.579`，`767 B`）、第 `69` 行（`frames[68]`，`ts=1796301588.916`，`1,944 B`）、第 `76` 行（`frames[75]`，`ts=1796301589.601`，`767 B`）与第 `80` 行（`frames[79]`，`ts=1796301589.948`，`1,937 B`）证实第 2 帧起均携带完整 `ip_info`（`has_ip_info: true`），所有记录严格包含全部 13 个键。
 
 ### 4.4 维度 4：模拟 BusyBox / OpenWrt 剥离 `PATH` 环境对比（Issue `#361`，`scenario4_summary.json`）
 
@@ -227,9 +227,9 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 | 客户端 | `tcp_count` | `udp_count` | `process_count` | `thread_count` | 外部 `ps`/`df` 调用次数（日志） | 结论 |
 |---|---:|---:|---:|---:|---:|---|
 | **上游 Rust `x86_64`** | **`4294967295`** | **`4294967295`** | **`4294967294`** | **`4294967294`** | **`8` 次**（`ps -ef`、`ps -eLf` 循环调用） | **精确复现 Issue `#361` 无符号 32 位下溢** |
-| **Go `general` amd64** | `323` | `2` | `79` | `128` | **`0` 次**（`scenario4_shim_go_general.log` 为 0 字节） | **纯 `/proc` 直读，零子进程，数值准确** |
-| **Go `router` amd64** | `324` | `2` | `79` | `128` | **`0` 次**（`scenario4_shim_go_router.log` 为 0 字节） | **纯 `/proc` 直读，零子进程，数值准确** |
-| **Go `router` mipsle (`qemu`)** | `323` | `2` | `79` | `128` | **`0` 次**（`scenario4_shim_go_router_mips.log` 为 0 字节） | **QEMU 无 FPU 下同样零子进程、数值精确一致** |
+| **Go `general` amd64** | `342` | `2` | `80` | `129` | **`0` 次**（`scenario4_shim_go_general.log` 为 0 字节） | **纯 `/proc` 直读，零子进程，数值准确** |
+| **Go `router` amd64** | `342` | `2` | `80` | `129` | **`0` 次**（`scenario4_shim_go_router.log` 为 0 字节） | **纯 `/proc` 直读，零子进程，数值准确** |
+| **Go `router` mipsle (`qemu`)** | `343` | `2` | `80` | `130` | **`0` 次**（`scenario4_shim_go_router_mips.log` 为 0 字节） | **QEMU 无 FPU 下同样零子进程、数值精确一致** |
 
 ### 4.5 维度 5：路由器闪存磁盘采集与 OpenWrt `/overlay` + `/` 去重对比（`scenario5_summary.json`）
 
@@ -237,12 +237,12 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 
 | 测试配置 | `hdd_total` / `hdd_used` (MiB) | 相对真实容量倍率 | `/detail` 磁盘数 | 是否可见根分区 `/` (`overlay`) | 工程意义 |
 |---|---:|---:|---:|:---:|---|
-| **上游 Rust 默认** | `100,220 / 22,687` | `1.00×` | `4` | **否（完全不可见）** | 遗漏 `overlay`/`jffs2`/`ubifs`/`squashfs`；真实 OpenWrt 路由器上若无 `ext4` 则直接显示 `0 / 0` |
-| **Go `general` 默认** | `100,220 / 22,687` | `1.00×` | `4` | **否** | 对齐上游桌面/VPS 行为（18 种常规 FS：上游 17 种 + `vfat`） |
-| **Go `router` amd64 默认** | **`100,220 / 22,687`** | **`1.00×`** | **`5`** | **是（含 `/` `overlay`）** | **可见 `/` 且两阶段去重避免与 `/overlay` (`/dev/vda`) 重复计容** |
-| **Go `router` mipsle (`qemu`) 默认** | **`100,220 / 22,687`** | **`1.00×`** | **`5`** | **是（含 `/` `overlay`）** | 与 `amd64` 路由器版结果逐字节一致 |
-| **Go `general --include-fs +overlay`** | **`200,441 / 45,375`** | **`2.00×`（翻倍！）** | `5` | 是 | **实证**：仅将 `overlay` 加入白名单而不做 OpenWrt 去重会导致容量严重翻倍 |
-| **Go `general --include-fs overlay`** | `100,220 / 22,687` | `1.00×` | `1`（仅 `["/"]`） | 是 | 验证 `--include-fs` 无 `+` 前缀时的精确覆盖语义 |
+| **上游 Rust 默认** | `100,220 / 22,997` | `1.00×` | `4` | **否（完全不可见）** | 遗漏 `overlay`/`jffs2`/`ubifs`/`squashfs`；真实 OpenWrt 路由器上若无 `ext4` 则直接显示 `0 / 0` |
+| **Go `general` 默认** | `100,220 / 22,997` | `1.00×` | `4` | **否** | 对齐上游桌面/VPS 行为（18 种常规 FS：上游 17 种 + `vfat`） |
+| **Go `router` amd64 默认** | **`100,220 / 22,997`** | **`1.00×`** | **`5`** | **是（含 `/` `overlay`）** | **可见 `/` 且两阶段去重避免与 `/overlay` (`/dev/vda`) 重复计容** |
+| **Go `router` mipsle (`qemu`) 默认** | **`100,220 / 22,997`** | **`1.00×`** | **`5`** | **是（含 `/` `overlay`）** | 与 `amd64` 路由器版结果逐字节一致 |
+| **Go `general --include-fs +overlay`** | **`200,441 / 45,995`** | **`2.00×`（翻倍！）** | `5` | 是 | **实证**：仅将 `overlay` 加入白名单而不做 OpenWrt 去重会导致容量严重翻倍 |
+| **Go `general --include-fs overlay`** | `100,220 / 22,997` | `1.00×` | `1`（仅 `["/"]`） | 是 | 验证 `--include-fs` 无 `+` 前缀时的精确覆盖语义 |
 
 此外，在真实 OpenWrt NOR Flash（`jffs2`）、NAND Flash（`ubifs` + USB `ext4`）、Extroot 绑定挂载与 Padavan `squashfs` 根分区场景下，`internal/collector/collector_test.go:451-704`（`TestDiskOpenWrtAndPadavanDeduplication`，其中 6 组 OpenWrt/Padavan 路由器子测试位于 `465–642` 行）中的 5 组典型硬件拓扑仿真用例在本次 `make test` & `make test-router` 中均 100% 通过：
 - `openwrt_nor_jffs2_dedup`（`4/1 MiB`，3 挂载点：`/` overlay + `/overlay` jffs2 + `/rom` squashfs，不重复计容）
@@ -257,12 +257,12 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 
 | 客户端与模式 | 断网启动表现 | 退出码 / 耗时 | `3.5s` 离线窗口存活 | 服务端拉起后自动恢复 | 实测日志证据 |
 |---|---|---|---:|---:|---|
-| **上游 Rust HTTP**（含不可解析 ping） | 启动即同步 `.to_socket_addrs().unwrap()` panic 崩溃 | **`rc=134` (`SIGABRT`)**，`395 ms` | 否（已死亡） | **否**（`online: false`, `latest_ts: 0`） | `client/src/status.rs:304:10: failed to lookup address information: Name or service not known` |
-| **上游 Rust gRPC**（即使加 `--disable-ping`） | 启动首次连接被拒绝后直接静默退出，永不重试 | **`rc=0`**，`352 ms` | 否（已退出） | **否**（`online: false`, `latest_ts: 0`） | `client/src/main.rs:446:9: tonic::transport::Error(... ConnectionRefused ...)` |
-| **Go `general` HTTP**（含 `.invalid` ping） | 惰性 DNS + 指数退避 `1s → 2s → 4s` | 运行中 | **是** | **是**（恢复耗时 **`3.026s`**） | `scenario6_go_general_http.log` |
-| **Go `router` HTTP**（含 `.invalid` ping） | 惰性 DNS + 指数退避 `1s → 2s → 4s` | 运行中 | **是** | **是**（恢复耗时 **`3.026s`**） | `scenario6_go_router_http.log` |
+| **上游 Rust HTTP**（含不可解析 ping） | 启动即同步 `.to_socket_addrs().unwrap()` panic 崩溃 | **`rc=134` (`SIGABRT`)**，`439 ms` | 否（已死亡） | **否**（`online: false`, `latest_ts: 0`） | `client/src/status.rs:304:10: failed to lookup address information: Name or service not known` |
+| **上游 Rust gRPC**（即使加 `--disable-ping`） | 启动首次连接被拒绝后直接静默退出，永不重试 | **`rc=0`**，`417 ms` | 否（已退出） | **否**（`online: false`, `latest_ts: 0`） | `client/src/main.rs:446:9: tonic::transport::Error(... ConnectionRefused ...)` |
+| **Go `general` HTTP**（含 `.invalid` ping） | 惰性 DNS + 指数退避 `1s → 2s → 4s` | 运行中 | **是** | **是**（恢复耗时 **`2.787s`**） | `scenario6_go_general_http.log` |
+| **Go `router` HTTP**（含 `.invalid` ping） | 惰性 DNS + 指数退避 `1s → 2s → 4s` | 运行中 | **是** | **是**（恢复耗时 **`2.787s`**） | `scenario6_go_router_http.log` |
 | **Go `router` mipsle HTTP**（`qemu-mipsel`） | 惰性 DNS + 指数退避 `1s → 2s → 4s` | 运行中 | **是** | **是**（恢复耗时 **`0.005s`**） | `scenario6_go_router_mips_http.log` |
-| **Go `router` gRPC**（含 `.invalid` ping） | 惰性 DNS + 指数退避 `1s → 2s → 4s` | 运行中 | **是** | **是**（恢复耗时 **`3.026s`**） | `scenario6_go_router_grpc.log` |
+| **Go `router` gRPC**（含 `.invalid` ping） | 惰性 DNS + 指数退避 `1s → 2s → 4s` | 运行中 | **是** | **是**（恢复耗时 **`2.787s`**） | `scenario6_go_router_grpc.log` |
 
 ---
 
@@ -277,7 +277,7 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 3. **内置回退 CA 行为核验**：
    - `internal/edition/edition_test.go` 在 `make test`（`EmbeddedFallbackCA == false`）与 `make test-router`（`EmbeddedFallbackCA == true`）下全部通过；结合 `go version -m` 确认仅 Router 版编译链入 `x509roots/fallback` 并在缺失系统 CA 时自动回退。
 4. **`sys_id` 持久化与只读目录降级核验**：
-   - 显式嵌套路径 `--sys-id-file <dir>/persist/nested/stat_client_sys_id` 自动创建父目录，连续两次启动读取到完全一致的 32 位十六进制 ID（`48d33a8e0efe15cc919f5f430de5705e`）。
+   - 显式嵌套路径 `--sys-id-file <dir>/persist/nested/stat_client_sys_id` 自动创建父目录，连续两次启动读取到完全一致的 32 位十六进制 ID（`91acd6a3821c971b8b1bd70214908e26`）。
    - `0555` 只读工作目录（General）与只读路径显式 `--sys-id-file`（Router）下均优雅打印 `stderr` 警告并保留内存 `sys_id`，退出码均为 `0`（零崩溃）。
 5. **路由器部署与审计脚本 POSIX 合规性核验**：
    - 全部 4 个脚本（`scripts/openwrt/stat_client.init`、`scripts/padavan/start_stat_client.sh`、`scripts/check_mips_softfloat.sh`、`scripts/benchmark_compare.sh`）均通过严格 POSIX `dash` 语法检查（`/bin/sh -n` 退出码 `0`）、`chmod 0755`、零 `\r`（CRLF）、零 `\x00` 字节，且 Shebang 完全符合要求（OpenWrt 为 `#!/bin/sh /etc/rc.common`，其余 3 份为 `#!/bin/sh`）。
@@ -290,7 +290,7 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 ### 6.1 诚实局限性声明
 
 1. **QEMU 仿真 vs 物理 MT7620 硬件边界**：本次 MT7620 运行验证基于 `qemu-mipsel 8.2.2 -cpu 24KEc`（该 CPU 模型已通过 M4 COP1 `mfc1` 触发 `SIGILL` 的差分有效性检验）。物理 MT7620 路由器的真实 SPI Flash 加载速度、单核 580 MHz CPU 占用及 Linux 3.4/4.14 实机内核 `VmRSS` 仍建议部署到真机后通过 `--sys-info` 与 `/proc/<pid>/status` 实测微调 `--mem-limit`。
-2. **UPX 匿名内存权衡**：正如 §4.2 实测所示，UPX 以 `5.86–6.94 MiB`（`5,996–7,108 KiB`）额外不可回收 `RssAnon` 换取约 `74%`（Router MT7620 实测 `74.13%`）闪存体积缩减。32 MB RAM 极低配路由器或 `/tmp` 内存盘运行场景应优先选用 Raw 版。
+2. **UPX 匿名内存权衡**：正如 §4.2 实测所示，UPX 以 `6.23–6.95 MiB`（`6,380–7,116 KiB`）额外不可回收 `RssAnon` 换取约 `74%`（Router MT7620 实测 `74.12%`）闪存体积缩减。32 MB RAM 极低配路由器或 `/tmp` 内存盘运行场景应优先选用 Raw 版。
 3. **跨架构对比边界**：由于上游 Rust 未能产出 MT7620 静态可执行文件，性能与内存的同架构公平对比在 `x86_64` 上进行（Go `amd64` vs Rust `x86_64`），同时将 Go `mipsle-softfloat`（Raw/UPX）置于 `qemu-mipsel -cpu 24KEc` 中纳入全部功能、协议、BusyBox、OpenWrt 磁盘与断网恢复实测。
 
 ### 6.2 原始证据文件完整索引
@@ -311,7 +311,7 @@ M4 同时实测了自编译未修改 `master` (`255ff33`) 的 `stat_server_maste
 
 ### 6.3 M6 端到端回归与白盒对抗验收覆盖
 
-除上述双版本 Go `-race` 单元测试（General `653` + Router `653` = `1,306` 项 PASS，`94.9%` 原子语句覆盖率；含 `internal/config/url.go` 单一权威 fail-closed URL 脱敏模块及双 17,280 元组组合金丝雀属性测试）与 6 维度同服实测对比外，本交付产物同步通过独立端到端测试套件（`/home/antigravity/e2e_tests/`）：
+除上述双版本 Go `-race` 单元测试（General `684` + Router `684` = `1,368` 项 PASS，`95.0%` 原子语句覆盖率；含 `internal/config/url.go` 单一权威 fail-closed URL 脱敏模块、运行时 HTTP `*url.Error.URL` 脱敏防线、RFC 6874 zoned IPv6 HTTPS 严格 IP-SAN 校验与零 SNI 字面量加固及双 17,280 元组组合金丝雀属性测试）与 6 维度同服实测对比外，本交付产物同步通过独立端到端测试套件（`/home/antigravity/e2e_tests/`）：
 - **框架自检**（`test_harness_self.py`）：**`34/34 OK`**（零外部依赖、纯 Python 标准库与严格黑盒约束核验）；
 - **Tiers 1–4 独立黑盒 E2E**（`run_e2e.py --tier all`）：**`134/134 PASS`**（Tier 1 `56` + Tier 2 `54` + Tier 3 `16` + Tier 4 `8`）；
 - **Tier 5 白盒对抗加固 E2E**（`run_e2e.py --tier 5`）：**`8/8 PASS`**（`T5-01`..`T5-08`，合计 **`142`** 项 E2E 用例 + **`34`** 项框架自检）。

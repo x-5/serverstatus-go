@@ -3,11 +3,11 @@
   "errors": [],
   "version_outputs": {
     "general_amd64": [
-      "stat_client 1.8.2-go (edition=general, commit=nogit, built=2026-12-03T06:59:12Z, go1.24.3, linux/amd64)",
+      "stat_client 1.8.2-go (edition=general, commit=nogit, built=2026-12-03T12:36:38Z, go1.24.3, linux/amd64)",
       "edition:            general (General Linux Edition)",
       "version:            1.8.2-go",
       "commit:             nogit",
-      "build_time:         2026-12-03T06:59:12Z",
+      "build_time:         2026-12-03T12:36:38Z",
       "go_version:         go1.24.3",
       "platform:           linux/amd64",
       "default_gomemlimit: default",
@@ -17,11 +17,11 @@
       "persistent_sys_id:  false"
     ],
     "router_amd64": [
-      "stat_client 1.8.2-go (edition=router, commit=nogit, built=2026-12-03T06:59:12Z, go1.24.3, linux/amd64)",
+      "stat_client 1.8.2-go (edition=router, commit=nogit, built=2026-12-03T12:36:38Z, go1.24.3, linux/amd64)",
       "edition:            router (OpenWrt/Padavan Router Edition)",
       "version:            1.8.2-go",
       "commit:             nogit",
-      "build_time:         2026-12-03T06:59:12Z",
+      "build_time:         2026-12-03T12:36:38Z",
       "go_version:         go1.24.3",
       "platform:           linux/amd64",
       "default_gomemlimit: 8MiB",
@@ -31,11 +31,11 @@
       "persistent_sys_id:  true"
     ],
     "general_mipsle_qemu": [
-      "stat_client 1.8.2-go (edition=general, commit=nogit, built=2026-12-03T06:59:12Z, go1.24.3, linux/mipsle)",
+      "stat_client 1.8.2-go (edition=general, commit=nogit, built=2026-12-03T12:36:38Z, go1.24.3, linux/mipsle)",
       "edition:            general (General Linux Edition)",
       "version:            1.8.2-go",
       "commit:             nogit",
-      "build_time:         2026-12-03T06:59:12Z",
+      "build_time:         2026-12-03T12:36:38Z",
       "go_version:         go1.24.3",
       "platform:           linux/mipsle",
       "default_gomemlimit: default",
@@ -45,11 +45,11 @@
       "persistent_sys_id:  false"
     ],
     "router_mipsle_qemu": [
-      "stat_client 1.8.2-go (edition=router, commit=nogit, built=2026-12-03T06:59:12Z, go1.24.3, linux/mipsle)",
+      "stat_client 1.8.2-go (edition=router, commit=nogit, built=2026-12-03T12:36:38Z, go1.24.3, linux/mipsle)",
       "edition:            router (OpenWrt/Padavan Router Edition)",
       "version:            1.8.2-go",
       "commit:             nogit",
-      "build_time:         2026-12-03T06:59:12Z",
+      "build_time:         2026-12-03T12:36:38Z",
       "go_version:         go1.24.3",
       "platform:           linux/mipsle",
       "default_gomemlimit: 8MiB",
@@ -66,12 +66,12 @@
     ]
   },
   "sys_id_persistence": {
-    "explicit_nested_file_run1": "48d33a8e0efe15cc919f5f430de5705e",
-    "explicit_nested_file_run2": "48d33a8e0efe15cc919f5f430de5705e",
+    "explicit_nested_file_run1": "91acd6a3821c971b8b1bd70214908e26",
+    "explicit_nested_file_run2": "91acd6a3821c971b8b1bd70214908e26",
     "identical_across_restarts": true,
     "general_readonly_cwd_rc": 0,
     "general_readonly_cwd_stderr": "failed to persist sys_id to [./.server_status_sys_id] (open ./.server_status_sys_id: no such file or directory); keeping in-memory sys_id",
     "router_unwritable_explicit_rc": 0,
-    "router_unwritable_explicit_stderr": "failed to persist sys_id to [/tmp/ssr_bench.P5iBA1/de/ro_cwd/unwritable_sys_id] (open /tmp/ssr_bench.P5iBA1/de/ro_cwd/unwritable_sys_id: no such file or directory); keeping in-memory sys_id"
+    "router_unwritable_explicit_stderr": "failed to persist sys_id to [/tmp/ssr_bench.l4s4G3/de/ro_cwd/unwritable_sys_id] (open /tmp/ssr_bench.l4s4G3/de/ro_cwd/unwritable_sys_id: no such file or directory); keeping in-memory sys_id"
   }
 }

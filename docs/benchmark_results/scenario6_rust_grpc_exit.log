@@ -1,4 +1,4 @@
-sys id: 48d33a8e0efe15cc919f5f430de5705e
+sys id: 91acd6a3821c971b8b1bd70214908e26
 sys info: {"name":"s6_rust_grpc","version":"1.8.2","os_name":"linux","os_arch":"x86_64","os_family":"unix","os_release":"Linux (Ubuntu 24.04)","kernel_version":"6.18.65","cpu_num":2,"cpu_brand":"Intel(R) Xeon(R) CPU @ 2.30GHz","cpu_vender_id":"GenuineIntel","host_name":"devbox"}
 feature sysinfo enabled
 get_network (ipv4, ipv6) => (true, false)
@@ -8,7 +8,7 @@ get_network (ipv4, ipv6) => (true, false)
         ConnectError(
             ConnectError(
                 "tcp connect error",
-                127.0.0.1:52831,
+                127.0.0.1:58867,
                 Os {
                     code: 111,
                     kind: ConnectionRefused,

@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "generated_utc": "2026-12-03T07:02:33Z",
+  "generated_utc": "2026-12-03T12:40:16Z",
   "environment": {
     "uname": "Linux devbox 6.18.65 #1-NixOS SMP PREEMPT_DYNAMIC @1795419406 x86_64 x86_64 x86_64 GNU/Linux",
     "go_version": "go version go1.24.3 linux/amd64",
@@ -22,10 +22,10 @@
     "dist_binary_count": 22,
     "rust_x86_64_raw_bytes": 9363512,
     "rust_x86_64_upx_bytes": 2305988,
-    "go_general_amd64_raw_bytes": 6570168,
-    "go_router_amd64_raw_bytes": 6754488,
+    "go_general_amd64_raw_bytes": 6574264,
+    "go_router_amd64_raw_bytes": 6758584,
     "go_router_mipsle_raw_bytes": 7405783,
-    "go_router_mipsle_upx_bytes": 1915752,
+    "go_router_mipsle_upx_bytes": 1916540,
     "scenario2_targets_measured": 10,
     "scenario3_hosts_verified": 19,
     "scenario4_rust_underflow": true,

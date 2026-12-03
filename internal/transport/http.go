@@ -322,16 +322,68 @@ func BuildHTTPClient(proxyURL, noProxy string, tlsCfg *tls.Config, timeout time.
 		}
 	}
 
+	// Wrap first-hop TLS dials (direct https://, SOCKS5 -> https://, and https:// proxy hops)
+	// so RFC 6874 IPv6 %zone identifiers are stripped before crypto/tls & crypto/x509 verify
+	// IP SANs (without mutating tr.TLSClientConfig.ServerName, preserving per-hop verification
+	// for CONNECT tunnels to https:// targets behind an https:// proxy).
+	tr.DialTLSContext = newNormalizedTLSDialer(tr, tr.DialContext)
+
 	return &http.Client{
 		Transport: tr,
 		Timeout:   timeout,
 	}, nil
 }
 
+func newNormalizedTLSDialer(
+	tr *http.Transport,
+	dialContext func(ctx context.Context, network, addr string) (net.Conn, error),
+) func(ctx context.Context, network, addr string) (net.Conn, error) {
+	return func(ctx context.Context, network, addr string) (net.Conn, error) {
+		host, _, err := net.SplitHostPort(addr)
+		if err != nil {
+			return nil, err
+		}
+
+		rawConn, err := dialContext(ctx, network, addr)
+		if err != nil {
+			return nil, err
+		}
+
+		var cfg *tls.Config
+		if tr.TLSClientConfig != nil {
+			cfg = tr.TLSClientConfig.Clone()
+		} else {
+			cfg = &tls.Config{}
+			if tr.Protocols != nil && !tr.Protocols.HTTP2() {
+				cfg.NextProtos = []string{"http/1.1"}
+			}
+		}
+		if cfg.ServerName == "" {
+			cfg.ServerName = normalizeTLSServerName(host)
+		} else {
+			cfg.ServerName = normalizeTLSServerName(cfg.ServerName)
+		}
+
+		tlsConn := tls.Client(rawConn, cfg)
+		hsCtx := ctx
+		var cancel context.CancelFunc
+		if tr.TLSHandshakeTimeout > 0 {
+			hsCtx, cancel = context.WithTimeout(ctx, tr.TLSHandshakeTimeout)
+			defer cancel()
+		}
+		if err := tlsConn.HandshakeContext(hsCtx); err != nil {
+			_ = rawConn.Close()
+			return nil, err
+		}
+		return tlsConn, nil
+	}
+}
+
 // HTTPReporter delivers StatRequest snapshots via HTTP/HTTPS POST using either
 // uncompressed Protobuf (application/octet-stream) or strict JSON (application/json).
 type HTTPReporter struct {
 	addr      string
+	safeAddr  string
 	basicAuth string
 	ssrAuth   string
 	userAgent string
@@ -365,10 +417,15 @@ func newHTTPReporter(cfg *config.Config, normalizedAddr string, parsedURL *url.U
 		sanitized.User = nil
 		storedAddr = sanitized.String()
 	}
+	safeAddr := storedAddr
+	if config.IsSuspiciousCredentialURL(normalizedAddr, parsedURL) {
+		safeAddr = config.RedactURL(normalizedAddr, false)
+	}
 
 	basicCreds := cfg.AuthUser() + ":" + cfg.Pass
 	return &HTTPReporter{
 		addr:      storedAddr,
+		safeAddr:  safeAddr,
 		basicAuth: "Basic " + base64.StdEncoding.EncodeToString([]byte(basicCreds)),
 		ssrAuth:   cfg.AuthMode(),
 		userAgent: formatUserAgent(version),
@@ -432,6 +489,14 @@ func (r *HTTPReporter) Report(ctx context.Context, req *proto.StatRequest) error
 
 	resp, err := r.client.Do(httpReq)
 	if err != nil {
+		var ue *url.Error
+		if errors.As(err, &ue) && ue != nil && (strings.Contains(ue.URL, "@") || (r.safeAddr != "" && r.safeAddr != r.addr)) {
+			redactedURL := r.safeAddr
+			if redactedURL == "" || (ue.URL != r.addr && ue.URL != httpReq.URL.String()) {
+				redactedURL = config.RedactURL(ue.URL, false)
+			}
+			err = &url.Error{Op: ue.Op, URL: redactedURL, Err: ue.Err}
+		}
 		return fmt.Errorf("http report: %w", err)
 	}
 

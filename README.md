@@ -2,7 +2,7 @@
 
 `stat_client_go` 是为 [`zdz/ServerStatus-Rust`](https://github.com/zdz/ServerStatus-Rust) 打造的纯 Go 静态监控客户端，重点解决 **MediaTek MT7620（MIPS32r2 小端、无硬件 FPU、32–64 MB RAM、8–16 MB Flash、Linux ≥ 3.2）** 等老旧路由器无法获取上游 Rust 预编译二进制、无法运行 Python 客户端、且在 BusyBox / OpenWrt / Padavan 环境下存在诸多兼容性问题（如 Issue `#361`）的痛点，同时提供零第三方依赖的通用 Linux 服务器版本与全架构一键静态交叉编译能力。
 
-> **预编译二进制下载**：全部 22 份双版本多架构纯静态二进制（含 MT7620 `mipsle-softfloat` Raw 与 UPX `1.83 MiB`）与 `SHA256SUMS.txt` 已上传至 [**`prebuilt-v1.8.2-go` 分支**](https://github.com/x-5/serverstatus-go/tree/prebuilt-v1.8.2-go)（亦可从 [**GitHub Releases (`v1.8.2-go`)**](https://github.com/x-5/serverstatus-go/releases/tag/v1.8.2-go) 直链下载）。完整实测对比报告见 [`docs/COMPARISON_AND_ACCEPTANCE_REPORT.md`](./docs/COMPARISON_AND_ACCEPTANCE_REPORT.md) 与 [`docs/upstream_rust_experiment/UPSTREAM_RUST_MT7620_EXPERIMENT.md`](./docs/upstream_rust_experiment/UPSTREAM_RUST_MT7620_EXPERIMENT.md)。
+> **预编译二进制下载**：全部 22 份双版本多架构纯静态二进制（含 MT7620 `mipsle-softfloat` Raw 与 UPX `1.83 MiB`）与 `SHA256SUMS.txt` 已通过 GitHub Actions 云端自动构建、MT7620 审计并发布在 [**GitHub Releases (`v1.8.2-go`)**](https://github.com/x-5/serverstatus-go/releases/tag/v1.8.2-go)。完整实测对比报告见 [`docs/COMPARISON_AND_ACCEPTANCE_REPORT.md`](./docs/COMPARISON_AND_ACCEPTANCE_REPORT.md) 与 [`docs/upstream_rust_experiment/UPSTREAM_RUST_MT7620_EXPERIMENT.md`](./docs/upstream_rust_experiment/UPSTREAM_RUST_MT7620_EXPERIMENT.md)。
 
 ---
 
@@ -44,15 +44,15 @@
 
 | 制品（`dist/`） | 精确体积（Bytes） | 体积（MiB） | 压缩比 | 同版原生 amd64 实测 `VmRSS`（中位） | `RssAnon`（末次样本，不可回收匿名页） | `RssFile`（末次样本，可按需换出文件页） |
 |---|---:|---:|---:|---:|---:|---:|
-| `stat_client-router-linux-mipsle-softfloat`（**Raw**） | `7,405,783` | `7.06` | `100%` | `10,244 KiB`（`10.00 MiB`） | **`4,588 KiB`（`4.48 MiB`）** | `5,932 KiB`（`5.79 MiB`） |
-| `stat_client-router-linux-mipsle-softfloat-upx`（**UPX**） | **`1,915,752`** | **`1.83`** | **`25.87%`** | `10,664 KiB`（`10.41 MiB`） | **`10,584 KiB`（`10.34 MiB`）** | `8 KiB`（`0.01 MiB`） |
-| `stat_client-general-linux-mipsle-softfloat`（**Raw**） | `7,274,711` | `6.94` | `100%` | `8,268 KiB`（`8.07 MiB`） | **`3,048 KiB`（`2.98 MiB`）** | `5,600 KiB`（`5.47 MiB`） |
-| `stat_client-general-linux-mipsle-softfloat-upx`（**UPX**） | **`1,795,376`** | **`1.71`** | **`24.68%`** | `9,048 KiB`（`8.84 MiB`） | **`9,436 KiB`（`9.21 MiB`）** | `8 KiB`（`0.01 MiB`） |
+| `stat_client-router-linux-mipsle-softfloat`（**Raw**） | `7,405,783` | `7.06` | `100%` | `10,512 KiB`（`10.27 MiB`） | **`4,240 KiB`（`4.14 MiB`）** | `5,936 KiB`（`5.80 MiB`） |
+| `stat_client-router-linux-mipsle-softfloat-upx`（**UPX**） | **`1,916,540`** | **`1.83`** | **`25.88%`** | `10,964 KiB`（`10.71 MiB`） | **`10,960 KiB`（`10.70 MiB`）** | `8 KiB`（`0.01 MiB`） |
+| `stat_client-general-linux-mipsle-softfloat`（**Raw**） | `7,274,711` | `6.94` | `100%` | `8,104 KiB`（`7.91 MiB`） | **`3,088 KiB`（`3.02 MiB`）** | `5,412 KiB`（`5.29 MiB`） |
+| `stat_client-general-linux-mipsle-softfloat-upx`（**UPX**） | **`1,794,556`** | **`1.71`** | **`24.67%`** | `9,088 KiB`（`8.88 MiB`） | **`9,468 KiB`（`9.25 MiB`）** | `8 KiB`（`0.01 MiB`） |
 
 > **关键原理说明**：
-> - **Raw 二进制**在磁盘/USB 上体积约 `7.06 MiB`，但 Linux 内核以只读文件映射（`RssFile`）按需加载代码页；在内存紧张时内核可直接丢弃并按需重读代码页，真正锁死的匿名内存（`RssAnon`）仅约 **3–4.5 MiB**。
-> - **UPX 二进制**体积仅 **`1.83 MiB`**（`router`）/ **`1.71 MiB`**（`general`），可直接装进 16 MB Flash 的 OpenWrt `/overlay`；但启动时 UPX 壳会将整个可执行体解压进**匿名私有内存**（`RssFile` 降至 `8 KiB`，`RssAnon` 增至 **`10.34 MiB`**），无 Swap 时无法被内核回收。
-> - **口径说明**：上表 `VmRSS` 为 3 次稳态采样中位数，而 `RssAnon`/`RssFile` 取自第 3 次（末次）样本（例如 `general` UPX 三次 `VmRSS` 样本为 `[8,636, 9,048, 9,444] KiB`，末次拆解为 `9,436 + 8 = 9,444 KiB`，故末次 `RssAnon` 数值略高于 3 次中位 `VmRSS`）。
+> - **Raw 二进制**在磁盘/USB 上体积约 `7.06 MiB`，但 Linux 内核以只读文件映射（`RssFile`）按需加载代码页；在内存紧张时内核可直接丢弃并按需重读代码页，真正锁死的匿名内存（`RssAnon`）仅约 **3–4.2 MiB**。
+> - **UPX 二进制**体积仅 **`1.83 MiB`**（`router`）/ **`1.71 MiB`**（`general`），可直接装进 16 MB Flash 的 OpenWrt `/overlay`；但启动时 UPX 壳会将整个可执行体解压进**匿名私有内存**（`RssFile` 降至 `8 KiB`，`RssAnon` 增至 **`10.70 MiB`**），无 Swap 时无法被内核回收。
+> - **口径说明**：上表 `VmRSS` 为 3 次稳态采样中位数，而 `RssAnon`/`RssFile` 取自第 3 次（末次）样本（例如 `general` UPX 三次 `VmRSS` 样本为 `[8,680, 9,088, 9,476] KiB`，末次拆解为 `9,468 + 8 = 9,476 KiB`，故末次 `RssAnon` 数值略高于 3 次中位 `VmRSS`）。
 
 ### 常见 MT7620 设备硬件配置推荐矩阵
 
@@ -60,7 +60,7 @@
 |---|---|---|---|
 | **16 MB Flash + 64/128 MB RAM**（OpenWrt `/overlay` 剩余 ≥ 2.5 MB，无 USB） | **Router UPX**（`1.83 MiB`）→ `/usr/bin/stat_client` | `--mem-limit 8MiB --sys-id-file /etc/stat_client_sys_id` | 直接装入板载闪存持久保存，64 MB 以上内存可轻松承载约 10–11 MiB 匿名解压开销。 |
 | **8 MB Flash + 64/128 MB RAM**（OpenWrt `/overlay` < 2 MB 或 Padavan `/etc/storage` 空间极小） | 方案 A（有 USB/TF）：**Router Raw**（`7.06 MiB`）放 `/mnt/sda1/stat_client`<br>方案 B（无 USB，开机下载到 `/tmp`）：优先 **Router Raw**（或若下载带宽/空间极其受限且 ≥ 128 MB RAM 可用 UPX） | `--mem-limit 8MiB --sys-id-file /etc/storage/stat_client_sys_id` | **注意**：把 UPX 放进内存盘 `/tmp`（`tmpfs`）会同时占用 `1.83 MiB` tmpfs 文件 + 解压后的匿名内存；放 USB 用 Raw 内存最省。 |
-| **32 MB RAM 极低内存老路由**（任意 Flash） | **强烈推荐 Router Raw**（外接 USB / extroot）或 **General Raw**（若仅用 HTTP 或自备 `--ca-cert`） | `--mem-limit 4MiB --disable-tupd --disable-extra` | 避免 UPX `5.86 MiB`（`5,996 KiB`，Router 版实测）额外不可回收匿名内存；关闭非必要采集与内置 CA 初始化可进一步压缩内存占用。 |
+| **32 MB RAM 极低内存老路由**（任意 Flash） | **强烈推荐 Router Raw**（外接 USB / extroot）或 **General Raw**（若仅用 HTTP 或自备 `--ca-cert`） | `--mem-limit 4MiB --disable-tupd --disable-extra` | 避免 UPX `6.56 MiB`（`6,720 KiB`，Router 版实测）额外不可回收匿名内存；关闭非必要采集与内置 CA 初始化可进一步压缩内存占用。 |
 
 ---
 
@@ -70,14 +70,14 @@
 
 | 目标架构后缀 | `GOOS` / `GOARCH` / 附加参数 | `router` Raw / UPX（精确体积） | `general` Raw / UPX（精确体积） |
 |---|---|---|---|
-| `linux-mipsle-softfloat`（**MT7620 核心**） | `linux/mipsle` `GOMIPS=softfloat` | `7,405,783 B` (`7.06 MiB`)<br>UPX: **`1,915,752 B` (`1.83 MiB`)** | `7,274,711 B` (`6.94 MiB`)<br>UPX: **`1,795,376 B` (`1.71 MiB`)** |
+| `linux-mipsle-softfloat`（**MT7620 核心**） | `linux/mipsle` `GOMIPS=softfloat` | `7,405,783 B` (`7.06 MiB`)<br>UPX: **`1,916,540 B` (`1.83 MiB`)** | `7,274,711 B` (`6.94 MiB`)<br>UPX: **`1,794,556 B` (`1.71 MiB`)** |
 | `linux-mips-softfloat`（大端 MIPS 路由） | `linux/mips` `GOMIPS=softfloat` | `7,405,783 B` (`7.06 MiB`) | `7,274,711 B` (`6.94 MiB`) |
 | `linux-mips64le-softfloat` | `linux/mips64le` `GOMIPS64=softfloat` | `7,405,752 B` (`7.06 MiB`) | `7,143,608 B` (`6.81 MiB`) |
 | `linux-armv5`（老 ARMv5 路由/NAS） | `linux/arm` `GOARM=5` | `6,619,320 B` (`6.31 MiB`) | `6,488,248 B` (`6.19 MiB`) |
 | `linux-armv7`（ARMv7 路由/树莓派） | `linux/arm` `GOARM=7` | `6,619,320 B` (`6.31 MiB`) | `6,488,248 B` (`6.19 MiB`) |
-| `linux-arm64`（ARM64 路由/云服务器） | `linux/arm64` | `6,422,712 B` (`6.13 MiB`) | `6,160,568 B` (`5.88 MiB`) |
-| `linux-amd64`（x86_64 服务器/软路由） | `linux/amd64` | `6,754,488 B` (`6.44 MiB`)<br>UPX: `2,197,564 B` (`2.10 MiB`) | `6,570,168 B` (`6.27 MiB`)<br>UPX: `2,078,876 B` (`1.98 MiB`) |
-| `linux-386`（32 位 x86 软路由） | `linux/386` | `6,545,592 B` (`6.24 MiB`) | `6,365,368 B` (`6.07 MiB`) |
+| `linux-arm64`（ARM64 路由/云服务器） | `linux/arm64` | `6,422,712 B` (`6.13 MiB`) | `6,226,104 B` (`5.94 MiB`) |
+| `linux-amd64`（x86_64 服务器/软路由） | `linux/amd64` | `6,758,584 B` (`6.45 MiB`)<br>UPX: `2,199,244 B` (`2.10 MiB`) | `6,574,264 B` (`6.27 MiB`)<br>UPX: `2,080,224 B` (`1.98 MiB`) |
+| `linux-386`（32 位 x86 软路由） | `linux/386` | `6,553,784 B` (`6.25 MiB`) | `6,369,464 B` (`6.07 MiB`) |
 | `linux-riscv64` | `linux/riscv64` | `6,488,248 B` (`6.19 MiB`) | `6,291,640 B` (`6.00 MiB`) |
 
 ### `Makefile` 目标一览
@@ -91,8 +91,8 @@
 | `make upx` | 为 `mipsle-softfloat` 和 `amd64` 生成非破坏性 UPX（`--best --lzma`）压缩副本 |
 | `make checksums` | 生成并自检 `dist/SHA256SUMS.txt` |
 | `make audit-mips` | 调用 `scripts/check_mips_softfloat.sh` 全面校验 4 个 MT7620 二进制（ELF32 LSB MIPS、静态链接、Soft float ABI、反汇编 0 条 COP1、`upx -t`、`qemu-mipsel -cpu 24KEc` 实跑） |
-| `make test` | 在通用版下执行 `go test -race -count=1 ./...`（8/8 包、653 项测试/子测试，语句覆盖率 94.9%） |
-| `make test-router` | 在路由器版（`-tags router`）下执行 `go test -race -count=1 -tags router ./...`（8/8 包、653 项测试/子测试，语句覆盖率 94.9%） |
+| `make test` | 在通用版下执行 `go test -race -count=1 ./...`（8/8 包、684 项测试/子测试，语句覆盖率 95.0%） |
+| `make test-router` | 在路由器版（`-tags router`）下执行 `go test -race -count=1 -tags router ./...`（8/8 包、684 项测试/子测试，语句覆盖率 95.0%） |
 | `make compare` | 运行 `scripts/benchmark_compare.sh` 执行 Go 与上游 Rust 同服 6 维度实测对比并输出至 `docs/benchmark_results/` |
 | `make clean` | 清理 `dist/` 目录 |
 
@@ -301,7 +301,7 @@ stat_client_go/
 ## 9. 常见问题与排障指南（Troubleshooting）
 
 - **Q1：32–64 MB 内存路由器上运行 UPX 版内存偏高或担心 OOM 怎么办？**  
-  UPX 会将解压后的二进制常驻在不可回收匿名内存中（实测 Router 版 `RssAnon` 比 Raw 高 `5.86 MiB` / `5,996 KiB`）。若路由器有 USB/TF 存储或 extroot，请直接换用 **Raw 版**（`stat_client-router-linux-mipsle-softfloat`）；同时可降低软内存上限（如 `--mem-limit 6MiB` 或 `4MiB`），极低配设备可追加 `--disable-tupd --disable-extra`。
+  UPX 会将解压后的二进制常驻在不可回收匿名内存中（实测 Router 版 `RssAnon` 比 Raw 高 `6.56 MiB` / `6,720 KiB`）。若路由器有 USB/TF 存储或 extroot，请直接换用 **Raw 版**（`stat_client-router-linux-mipsle-softfloat`）；同时可降低软内存上限（如 `--mem-limit 6MiB` 或 `4MiB`），极低配设备可追加 `--disable-tupd --disable-extra`。
 - **Q2：为什么上游 Rust 客户端在 OpenWrt / BusyBox 上显示 `4294967295` 连接数或进程数（Issue `#361`）？**  
   上游 Rust 依赖调用外部 `/bin/sh -c "ss -t | wc -l"` 与 `ps -ef`/`ps -eLf`，而 BusyBox 默认无 `ss` 且不识别 GNU `ps -ef` 参数，导致释放模式下 `0u32 - 1 = 4294967295`、`0u32 - 2 = 4294967294` 下溢。本客户端直接读取 `/proc/net/{tcp,tcp6,udp,udp6}` 与 `/proc/<pid>/status`，零外部命令调用，彻底消除该问题。
 - **Q3：精简固件没有 `/etc/ssl/certs/ca-certificates.crt`，HTTPS / `grpcs://` 会报错吗？**  

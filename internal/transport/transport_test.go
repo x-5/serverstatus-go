@@ -4144,4 +4144,918 @@ func TestHTTPReporterDefenseInDepthD2(t *testing.T) {
 	if strings.Contains(err.Error(), embeddedSecret) {
 		t.Fatalf("HTTPReporter.Report leaked secret on build request error: %q", err.Error())
 	}
+
+	errMockDial := errors.New("mock dial failure")
+	failingRT := staticRoundTripper(func(*http.Request) (*http.Response, error) {
+		return nil, &net.OpError{Op: "dial", Net: "tcp", Err: errMockDial}
+	})
+
+	// 3. Runtime Report() errors across all 9 R2C-REV2-01 accepted RFC 3986 misconfigured URLs.
+	t.Run("RuntimeClientDoRedactsAllR2CREV201Vectors", func(t *testing.T) {
+		t.Parallel()
+		vectors := []struct {
+			name    string
+			addr    string
+			secrets []string
+		}{
+			{
+				name:    "slash_in_username",
+				addr:    "http://nonexistent.invalid/alice:SECRET_1@127.0.0.1:8080/report",
+				secrets: []string{"SECRET_1"},
+			},
+			{
+				name:    "numeric_prefix_slash_in_password",
+				addr:    "http://nonexistent.invalid:1234/SECRET_2@127.0.0.1:8080/report",
+				secrets: []string{"1234", "SECRET_2"},
+			},
+			{
+				name:    "bracketed_ipv6_slash_in_password",
+				addr:    "http://[::1]:1/SECRET_3@127.0.0.1:8080/report",
+				secrets: []string{"SECRET_3"},
+			},
+			{
+				name:    "query_in_username",
+				addr:    "http://nonexistent.invalid?x:SECRET_4@127.0.0.1:8080/report",
+				secrets: []string{"SECRET_4"},
+			},
+			{
+				name:    "fragment_in_username",
+				addr:    "http://nonexistent.invalid#x:SECRET_5@127.0.0.1:8080/report",
+				secrets: []string{"SECRET_5"},
+			},
+			{
+				name:    "at_and_slash_in_password",
+				addr:    "http://alice:PRE_6@nonexistent.invalid/POST_6@127.0.0.1:8080/report",
+				secrets: []string{"PRE_6", "POST_6"},
+			},
+			{
+				name:    "at_and_query_in_password",
+				addr:    "http://alice:PRE_7@nonexistent.invalid?POST_7@127.0.0.1:8080/report",
+				secrets: []string{"PRE_7", "POST_7"},
+			},
+			{
+				name:    "at_and_fragment_in_password",
+				addr:    "http://alice:PRE_8@nonexistent.invalid#POST_8@127.0.0.1:8080/report",
+				secrets: []string{"PRE_8", "POST_8"},
+			},
+			{
+				name:    "embedded_credentialed_url_in_query",
+				addr:    "http://127.0.0.1:1/foo?x=http://alice:SECRET_9@127.0.0.1:8080/report",
+				secrets: []string{"SECRET_9"},
+			},
+		}
+
+		for _, tc := range vectors {
+			tc := tc
+			t.Run(tc.name, func(t *testing.T) {
+				t.Parallel()
+				r, err := NewReporter(&config.Config{
+					Addr: tc.addr,
+					User: "h1",
+					Pass: "p1",
+				}, "1.0")
+				if err != nil {
+					t.Fatalf("NewReporter(%q) unexpected error: %v", tc.addr, err)
+				}
+				defer r.Close()
+				hr := r.(*HTTPReporter)
+				hr.client.Transport = failingRT
+
+				err = hr.Report(context.Background(), &proto.StatRequest{Name: "n1"})
+				if err == nil {
+					t.Fatalf("Report(%q) expected error, got nil", tc.addr)
+				}
+				msgLower := strings.ToLower(err.Error())
+				for _, sec := range tc.secrets {
+					if strings.Contains(msgLower, strings.ToLower(sec)) {
+						t.Fatalf("Report(%q) leaked secret %q in error: %q", tc.addr, sec, err.Error())
+					}
+				}
+				if !strings.Contains(err.Error(), "xxxxx") {
+					t.Errorf("Report(%q) expected active xxxxx redaction in error: %q", tc.addr, err.Error())
+				}
+				if !errors.Is(err, errMockDial) {
+					t.Errorf("Report(%q) lost errors.Is(errMockDial): %v", tc.addr, err)
+				}
+				var ue *url.Error
+				if !errors.As(err, &ue) || ue == nil {
+					t.Fatalf("Report(%q) lost *url.Error via errors.As: %v", tc.addr, err)
+				}
+				if ue.Op != "Post" {
+					t.Errorf("ue.Op = %q, want %q", ue.Op, "Post")
+				}
+				if ue.URL != hr.safeAddr {
+					t.Errorf("ue.URL = %q, want safeAddr %q", ue.URL, hr.safeAddr)
+				}
+				var opErr *net.OpError
+				if !errors.As(err, &opErr) || opErr == nil || opErr.Op != "dial" {
+					t.Errorf("Report(%q) lost *net.OpError via errors.As: %v", tc.addr, err)
+				}
+			})
+		}
+	})
+
+	// 4. Direct-struct caller with colon-less bearer token (safeAddr == "") must redact client.Do *url.Error.URL.
+	t.Run("DirectStructBearerTokenClientDoRedaction", func(t *testing.T) {
+		t.Parallel()
+		const bearer = "BEARER_TOKEN_D2"
+		hr := &HTTPReporter{
+			addr:   "http://" + bearer + "@127.0.0.1:1/report",
+			client: &http.Client{Transport: failingRT},
+		}
+		err := hr.Report(context.Background(), &proto.StatRequest{Name: "n1"})
+		if err == nil {
+			t.Fatal("expected error from failing RoundTripper")
+		}
+		if strings.Contains(strings.ToLower(err.Error()), strings.ToLower(bearer)) {
+			t.Fatalf("direct-struct Report leaked bearer token: %q", err.Error())
+		}
+		if !strings.Contains(err.Error(), "http://xxxxx@127.0.0.1:1/report") {
+			t.Errorf("expected redacted bearer URL in error, got: %q", err.Error())
+		}
+		if !errors.Is(err, errMockDial) {
+			t.Errorf("lost errors.Is(errMockDial): %v", err)
+		}
+		var ue *url.Error
+		if !errors.As(err, &ue) || ue == nil || ue.URL != "http://xxxxx@127.0.0.1:1/report" {
+			t.Errorf("unexpected *url.Error: %#v", ue)
+		}
+	})
+
+	// 5. Redirect or different ue.URL != r.addr must fall back to config.RedactURL(ue.URL, false).
+	t.Run("DifferentURLErrorFallbackRedaction", func(t *testing.T) {
+		t.Parallel()
+		const redirSecret = "REDIR_SECRET_D2"
+		const redirTarget = "http://other.invalid/bob:" + redirSecret + "@127.0.0.1:8080/report"
+		r, err := NewReporter(&config.Config{
+			Addr: "http://127.0.0.1:8080/report",
+			User: "h1",
+			Pass: "p1",
+		}, "1.0")
+		if err != nil {
+			t.Fatalf("NewReporter failed: %v", err)
+		}
+		defer r.Close()
+		hr := r.(*HTTPReporter)
+		hr.client.CheckRedirect = nil
+		var attempts atomic.Int32
+		hr.client.Transport = staticRoundTripper(func(req *http.Request) (*http.Response, error) {
+			if attempts.Add(1) == 1 {
+				return &http.Response{
+					StatusCode: http.StatusTemporaryRedirect,
+					Status:     "307 Temporary Redirect",
+					Header:     http.Header{"Location": []string{redirTarget}},
+					Body:       io.NopCloser(strings.NewReader("")),
+					Request:    req,
+				}, nil
+			}
+			return nil, &net.OpError{Op: "dial", Net: "tcp", Err: errMockDial}
+		})
+
+		err = hr.Report(context.Background(), &proto.StatRequest{Name: "n1"})
+		if err == nil {
+			t.Fatal("expected error from redirected RoundTripper")
+		}
+		if strings.Contains(strings.ToLower(err.Error()), strings.ToLower(redirSecret)) {
+			t.Fatalf("Report leaked secret from redirected *url.Error.URL: %q", err.Error())
+		}
+		if !strings.Contains(err.Error(), "http://other.invalid/bob:xxxxx@127.0.0.1:8080/report") {
+			t.Errorf("expected redacted fallback URL in error, got: %q", err.Error())
+		}
+		if !errors.Is(err, errMockDial) {
+			t.Errorf("lost errors.Is(errMockDial): %v", err)
+		}
+		var opErr *net.OpError
+		if !errors.As(err, &opErr) || opErr == nil || opErr.Op != "dial" {
+			t.Errorf("lost *net.OpError via errors.As: %v", err)
+		}
+	})
+
+	// 6. Non-credentialed query-'@' target URL must be preserved verbatim on client.Do error.
+	t.Run("PreservesNonCredentialedQueryAtURL", func(t *testing.T) {
+		t.Parallel()
+		const target = "http://127.0.0.1:8080/report?email=a@b"
+		r, err := NewReporter(&config.Config{
+			Addr: target,
+			User: "h1",
+			Pass: "p1",
+		}, "1.0")
+		if err != nil {
+			t.Fatalf("NewReporter(%q) failed: %v", target, err)
+		}
+		defer r.Close()
+		hr := r.(*HTTPReporter)
+		hr.client.Transport = failingRT
+
+		err = hr.Report(context.Background(), &proto.StatRequest{Name: "n1"})
+		if err == nil {
+			t.Fatal("expected error from failing RoundTripper")
+		}
+		if !strings.Contains(err.Error(), target) {
+			t.Errorf("expected verbatim non-credentialed URL %q in error, got: %q", target, err.Error())
+		}
+		if strings.Contains(err.Error(), "xxxxx") {
+			t.Errorf("non-credentialed query-'@' URL should not be masked: %q", err.Error())
+		}
+		if !errors.Is(err, errMockDial) {
+			t.Errorf("lost errors.Is(errMockDial): %v", err)
+		}
+		var ue *url.Error
+		if !errors.As(err, &ue) || ue == nil || ue.URL != target {
+			t.Errorf("unexpected *url.Error: %#v (want URL %q)", ue, target)
+		}
+	})
+}
+
+func loopbackZoneName() string {
+	ifaces, err := net.Interfaces()
+	if err == nil {
+		for _, iface := range ifaces {
+			if iface.Flags&net.FlagLoopback != 0 && iface.Name != "" {
+				return iface.Name
+			}
+		}
+	}
+	return "lo"
+}
+
+func generateIPOnlyPKIWithClient(t *testing.T, cnPrefix string, ips []net.IP) *testPKI {
+	t.Helper()
+	dir := t.TempDir()
+
+	caKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	if err != nil {
+		t.Fatalf("generate CA key: %v", err)
+	}
+	caTmpl := &x509.Certificate{
+		SerialNumber:          big.NewInt(1),
+		Subject:               pkix.Name{CommonName: cnPrefix + "-ca"},
+		NotBefore:             time.Now().Add(-time.Hour),
+		NotAfter:              time.Now().Add(24 * time.Hour),
+		KeyUsage:              x509.KeyUsageCertSign | x509.KeyUsageCRLSign | x509.KeyUsageDigitalSignature,
+		BasicConstraintsValid: true,
+		IsCA:                  true,
+	}
+	caDER, err := x509.CreateCertificate(rand.Reader, caTmpl, caTmpl, &caKey.PublicKey, caKey)
+	if err != nil {
+		t.Fatalf("create CA cert: %v", err)
+	}
+	caCert, err := x509.ParseCertificate(caDER)
+	if err != nil {
+		t.Fatalf("parse CA cert: %v", err)
+	}
+	caPEM := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: caDER})
+	caPath := filepath.Join(dir, "ca.pem")
+	if err := os.WriteFile(caPath, caPEM, 0o600); err != nil {
+		t.Fatalf("write ca.pem: %v", err)
+	}
+
+	writePair := func(serial int64, cn string, eku x509.ExtKeyUsage, certIPs []net.IP, certFile, keyFile string) (tls.Certificate, string, string) {
+		key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+		if err != nil {
+			t.Fatalf("generate %s key: %v", cn, err)
+		}
+		tmpl := &x509.Certificate{
+			SerialNumber: big.NewInt(serial),
+			Subject:      pkix.Name{CommonName: cn},
+			NotBefore:    time.Now().Add(-time.Hour),
+			NotAfter:     time.Now().Add(24 * time.Hour),
+			KeyUsage:     x509.KeyUsageDigitalSignature | x509.KeyUsageKeyEncipherment,
+			ExtKeyUsage:  []x509.ExtKeyUsage{eku},
+			IPAddresses:  certIPs,
+		}
+		der, err := x509.CreateCertificate(rand.Reader, tmpl, caCert, &key.PublicKey, caKey)
+		if err != nil {
+			t.Fatalf("create %s cert: %v", cn, err)
+		}
+		certPEM := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der})
+		keyDER, err := x509.MarshalPKCS8PrivateKey(key)
+		if err != nil {
+			t.Fatalf("marshal %s key: %v", cn, err)
+		}
+		keyPEM := pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: keyDER})
+		cp := filepath.Join(dir, certFile)
+		kp := filepath.Join(dir, keyFile)
+		if err := os.WriteFile(cp, certPEM, 0o600); err != nil {
+			t.Fatalf("write %s: %v", cp, err)
+		}
+		if err := os.WriteFile(kp, keyPEM, 0o600); err != nil {
+			t.Fatalf("write %s: %v", kp, err)
+		}
+		pair, err := tls.X509KeyPair(certPEM, keyPEM)
+		if err != nil {
+			t.Fatalf("load %s keypair: %v", cn, err)
+		}
+		return pair, cp, kp
+	}
+
+	srvPair, srvCertPath, srvKeyPath := writePair(2, cnPrefix+"-server", x509.ExtKeyUsageServerAuth, ips, "server.pem", "server.key")
+	cliPair, cliCertPath, cliKeyPath := writePair(3, cnPrefix+"-client", x509.ExtKeyUsageClientAuth, ips, "client.pem", "client.key")
+
+	pool := x509.NewCertPool()
+	if !pool.AppendCertsFromPEM(caPEM) {
+		t.Fatal("append CA cert failed")
+	}
+	return &testPKI{
+		dir:           dir,
+		caPath:        caPath,
+		serverCert:    srvCertPath,
+		serverKey:     srvKeyPath,
+		clientCert:    cliCertPath,
+		clientKey:     cliKeyPath,
+		caPool:        pool,
+		serverTLSCert: srvPair,
+		clientTLSCert: cliPair,
+		caPEM:         caPEM,
+	}
+}
+
+func TestZonedIPv6HTTPSTLSAndProxy(t *testing.T) {
+	t.Run("NormalizeTLSServerNameUnit", func(t *testing.T) {
+		cases := []struct {
+			in   string
+			want string
+		}{
+			{"", ""},
+			{"   ", ""},
+			{"::1%lo", "::1"},
+			{"[::1%lo]", "::1"},
+			{"0:0:0:0:0:0:0:1%eth0", "::1"},
+			{"FE80::1%br-lan", "fe80::1"},
+			{"::1", "::1"},
+			{"[::1]", "::1"},
+			{"127.0.0.1", "127.0.0.1"},
+			{"localhost", "localhost"},
+			{"target.internal", "target.internal"},
+		}
+		for _, tc := range cases {
+			if got := normalizeTLSServerName(tc.in); got != tc.want {
+				t.Errorf("normalizeTLSServerName(%q) = %q, want %q", tc.in, got, tc.want)
+			}
+		}
+	})
+
+	lnCheck, err := net.Listen("tcp6", "[::1]:0")
+	if err != nil {
+		t.Skipf("IPv6 loopback unavailable: %v", err)
+	}
+	_ = lnCheck.Close()
+
+	zone := loopbackZoneName()
+	zonedHost := "[::1%25" + zone + "]"
+
+	// PKI with IPv6 ::1 IP SAN ONLY (no DNSNames) + client cert for mTLS.
+	pkiV6 := generateIPOnlyPKIWithClient(t, "zoned-v6", []net.IP{net.ParseIP("::1")})
+	// Untrusted CA with valid ::1 IP SAN.
+	pkiUntrusted := generateIPOnlyPKIWithClient(t, "untrusted-v6", []net.IP{net.ParseIP("::1")})
+	// Wrong-SAN certs signed by pkiV6's OWN CA (::2 and 127.0.0.1) to prove strict IP SAN enforcement.
+	pkiWrongV6 := generateCustomSANPKI(t, "wrong-v6", nil, []net.IP{net.ParseIP("::2")})
+	pkiWrongV4 := generateCustomSANPKI(t, "wrong-v4", nil, []net.IP{net.ParseIP("127.0.0.1")})
+
+	startIPv6HTTPSServer := func(t *testing.T, cert tls.Certificate, clientCAs *x509.CertPool) (port string, stateFn func() (helloSNI, connSNI string, protoMajor int, verifiedClient bool, hits int64)) {
+		t.Helper()
+		ln, err := net.Listen("tcp6", "[::1]:0")
+		if err != nil {
+			t.Fatalf("listen tcp6 [::1]:0: %v", err)
+		}
+		var (
+			mu             sync.Mutex
+			gotHelloSNI    string
+			gotConnSNI     string
+			gotProtoMajor  int
+			gotClientChain bool
+			hits           atomic.Int64
+		)
+		srv := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			body, _ := io.ReadAll(r.Body)
+			if _, err := proto.DecodeStatRequest(body); err != nil {
+				http.Error(w, err.Error(), http.StatusBadRequest)
+				return
+			}
+			mu.Lock()
+			gotProtoMajor = r.ProtoMajor
+			if r.TLS != nil {
+				gotConnSNI = r.TLS.ServerName
+				gotClientChain = len(r.TLS.VerifiedChains) > 0
+			}
+			mu.Unlock()
+			hits.Add(1)
+			w.WriteHeader(http.StatusOK)
+		}))
+		srv.Listener = ln
+		srv.EnableHTTP2 = true
+		tlsCfg := &tls.Config{
+			Certificates: []tls.Certificate{cert},
+			NextProtos:   []string{"h2", "http/1.1"},
+			GetConfigForClient: func(chi *tls.ClientHelloInfo) (*tls.Config, error) {
+				mu.Lock()
+				gotHelloSNI = chi.ServerName
+				mu.Unlock()
+				return nil, nil
+			},
+		}
+		if clientCAs != nil {
+			tlsCfg.ClientAuth = tls.RequireAndVerifyClientCert
+			tlsCfg.ClientCAs = clientCAs
+		}
+		srv.TLS = tlsCfg
+		srv.StartTLS()
+		t.Cleanup(srv.Close)
+
+		_, p, _ := net.SplitHostPort(ln.Addr().String())
+		return p, func() (string, string, int, bool, int64) {
+			mu.Lock()
+			defer mu.Unlock()
+			return gotHelloSNI, gotConnSNI, gotProtoMajor, gotClientChain, hits.Load()
+		}
+	}
+
+	// Case A: Direct https://[::1%25lo]:<port>/report with --ca-cert.
+	t.Run("CaseA_DirectCACert", func(t *testing.T) {
+		port, state := startIPv6HTTPSServer(t, pkiV6.serverTLSCert, nil)
+		rep, err := NewReporter(&config.Config{
+			Addr:   "https://" + zonedHost + ":" + port + "/report",
+			User:   "h1",
+			Pass:   "p1",
+			CACert: pkiV6.caPath,
+		}, "1.0")
+		if err != nil {
+			t.Fatalf("NewReporter CaseA: %v", err)
+		}
+		defer rep.Close()
+
+		if err := rep.Report(context.Background(), sampleStatRequest("h1", "", "")); err != nil {
+			t.Fatalf("CaseA Report failed: %v", err)
+		}
+		helloSNI, connSNI, protoMajor, _, hits := state()
+		if hits < 1 {
+			t.Fatalf("CaseA expected hits>=1, got %d", hits)
+		}
+		if helloSNI != "" || connSNI != "" {
+			t.Fatalf("CaseA RFC 6066 SNI violation: helloSNI=%q connSNI=%q (want empty)", helloSNI, connSNI)
+		}
+		if protoMajor != 2 {
+			t.Fatalf("CaseA expected HTTP/2 negotiation, got ProtoMajor=%d", protoMajor)
+		}
+		if ip := rep.LastPeerIP(); !ip.Equal(net.ParseIP("::1")) {
+			t.Fatalf("CaseA LastPeerIP() = %v, want ::1", ip)
+		}
+	})
+
+	// Case B: Direct https://[::1%25lo]:<port>/report with --mtls --tls-dir.
+	t.Run("CaseB_DirectMTLS", func(t *testing.T) {
+		port, state := startIPv6HTTPSServer(t, pkiV6.serverTLSCert, pkiV6.caPool)
+		rep, err := NewReporter(&config.Config{
+			Addr:   "https://" + zonedHost + ":" + port + "/report",
+			User:   "h1",
+			Pass:   "p1",
+			MTLS:   true,
+			TLSDir: pkiV6.dir,
+		}, "1.0")
+		if err != nil {
+			t.Fatalf("NewReporter CaseB: %v", err)
+		}
+		defer rep.Close()
+
+		if err := rep.Report(context.Background(), sampleStatRequest("h1", "", "")); err != nil {
+			t.Fatalf("CaseB mTLS Report failed: %v", err)
+		}
+		helloSNI, connSNI, protoMajor, verifiedClient, hits := state()
+		if hits < 1 || !verifiedClient {
+			t.Fatalf("CaseB expected hits>=1 and verifiedClient=true, got hits=%d verifiedClient=%v", hits, verifiedClient)
+		}
+		if helloSNI != "" || connSNI != "" {
+			t.Fatalf("CaseB RFC 6066 SNI violation: helloSNI=%q connSNI=%q (want empty)", helloSNI, connSNI)
+		}
+		if protoMajor != 2 {
+			t.Fatalf("CaseB expected HTTP/2 negotiation, got ProtoMajor=%d", protoMajor)
+		}
+		if ip := rep.LastPeerIP(); !ip.Equal(net.ParseIP("::1")) {
+			t.Fatalf("CaseB LastPeerIP() = %v, want ::1", ip)
+		}
+	})
+
+	// Case C: socks5:// and socks5h:// -> https://[::1%25lo]:<port>/report with --ca-cert and --mtls.
+	t.Run("CaseC_SOCKS5ToZonedIPv6HTTPS", func(t *testing.T) {
+		port, state := startIPv6HTTPSServer(t, pkiV6.serverTLSCert, pkiV6.caPool)
+		s5Addr, s5Hits := startMockSOCKS5Server(t, mockSOCKS5Opts{
+			requireUser: "s5u",
+			requirePass: "s5p",
+		})
+
+		for _, scheme := range []string{"socks5", "socks5h"} {
+			t.Run(scheme, func(t *testing.T) {
+				before := s5Hits.Load()
+				rep, err := NewReporter(&config.Config{
+					Addr:   "https://" + zonedHost + ":" + port + "/report",
+					User:   "h1",
+					Pass:   "p1",
+					Proxy:  scheme + "://s5u:s5p@" + s5Addr,
+					MTLS:   true,
+					TLSDir: pkiV6.dir,
+				}, "1.0")
+				if err != nil {
+					t.Fatalf("NewReporter CaseC (%s): %v", scheme, err)
+				}
+				defer rep.Close()
+
+				if err := rep.Report(context.Background(), sampleStatRequest("h1", "", "")); err != nil {
+					t.Fatalf("CaseC (%s) Report failed: %v", scheme, err)
+				}
+				if s5Hits.Load() <= before {
+					t.Fatalf("CaseC (%s) expected SOCKS5 proxy hits to increase", scheme)
+				}
+				helloSNI, connSNI, protoMajor, verifiedClient, _ := state()
+				if helloSNI != "" || connSNI != "" {
+					t.Fatalf("CaseC (%s) RFC 6066 SNI violation: helloSNI=%q connSNI=%q", scheme, helloSNI, connSNI)
+				}
+				if protoMajor != 2 {
+					t.Fatalf("CaseC (%s) expected HTTP/2 over SOCKS5, got ProtoMajor=%d", scheme, protoMajor)
+				}
+				if !verifiedClient {
+					t.Fatalf("CaseC (%s) expected verified mTLS client cert", scheme)
+				}
+			})
+		}
+	})
+
+	// Cases D & E: --proxy https://[::1%25lo]:<port> (H2-capable, auth-enforcing) ->
+	// http:// target, https:// DNS SAN target, https:// 127.0.0.1 target, and https:// [::1] target
+	// with disjoint CAs + negative disjoint-CA controls.
+	t.Run("CaseDE_ZonedHTTPSProxyToHTTPAndHTTPSTargets", func(t *testing.T) {
+		pkiTarget := generateCustomSANPKI(
+			t,
+			"zoned-px-target",
+			[]string{"target.internal", "localhost"},
+			[]net.IP{net.ParseIP("127.0.0.1"), net.ParseIP("::1")},
+		)
+		combinedCAPath := filepath.Join(t.TempDir(), "combined-zoned-ca.pem")
+		combinedPEM := append(append([]byte(nil), pkiV6.caPEM...), pkiTarget.caPEM...)
+		if err := os.WriteFile(combinedCAPath, combinedPEM, 0o600); err != nil {
+			t.Fatalf("write combined CA: %v", err)
+		}
+
+		var httpTargetHits atomic.Int64
+		httpTarget := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			body, _ := io.ReadAll(r.Body)
+			if _, err := proto.DecodeStatRequest(body); err != nil {
+				http.Error(w, err.Error(), http.StatusBadRequest)
+				return
+			}
+			httpTargetHits.Add(1)
+			w.WriteHeader(http.StatusOK)
+		}))
+		defer httpTarget.Close()
+
+		var (
+			targetMu        sync.Mutex
+			targetHelloSNI  string
+			targetConnSNI   string
+			httpsTargetHits atomic.Int64
+		)
+		httpsTargetHandler := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			body, _ := io.ReadAll(r.Body)
+			if _, err := proto.DecodeStatRequest(body); err != nil {
+				http.Error(w, err.Error(), http.StatusBadRequest)
+				return
+			}
+			targetMu.Lock()
+			if r.TLS != nil {
+				targetConnSNI = r.TLS.ServerName
+			}
+			targetMu.Unlock()
+			httpsTargetHits.Add(1)
+			w.WriteHeader(http.StatusOK)
+		})
+		makeTargetTLS := func() *tls.Config {
+			return &tls.Config{
+				Certificates: []tls.Certificate{pkiTarget.serverTLSCert},
+				NextProtos:   []string{"h2", "http/1.1"},
+				GetConfigForClient: func(chi *tls.ClientHelloInfo) (*tls.Config, error) {
+					targetMu.Lock()
+					targetHelloSNI = chi.ServerName
+					targetMu.Unlock()
+					return nil, nil
+				},
+			}
+		}
+
+		httpsTargetV4 := httptest.NewUnstartedServer(httpsTargetHandler)
+		httpsTargetV4.EnableHTTP2 = true
+		httpsTargetV4.TLS = makeTargetTLS()
+		httpsTargetV4.StartTLS()
+		defer httpsTargetV4.Close()
+		_, targetV4Port, _ := net.SplitHostPort(httpsTargetV4.Listener.Addr().String())
+		dnsVirtualHostPort := net.JoinHostPort("target.internal", targetV4Port)
+
+		lnTargetV6, err := net.Listen("tcp6", "[::1]:0")
+		if err != nil {
+			t.Fatalf("listen target v6: %v", err)
+		}
+		httpsTargetV6 := httptest.NewUnstartedServer(httpsTargetHandler)
+		httpsTargetV6.Listener = lnTargetV6
+		httpsTargetV6.EnableHTTP2 = true
+		httpsTargetV6.TLS = makeTargetTLS()
+		httpsTargetV6.StartTLS()
+		defer httpsTargetV6.Close()
+		_, targetV6Port, _ := net.SplitHostPort(lnTargetV6.Addr().String())
+
+		const wantProxyAuth = "Basic cHh1OnB4cA==" // pxu:pxp
+		var (
+			proxyMu       sync.Mutex
+			proxyHelloSNI string
+			proxyConnSNI  string
+			proxyALPN     string
+			proxyFwdHits  atomic.Int64
+			proxyConnHits atomic.Int64
+		)
+		lnProxy, err := net.Listen("tcp6", "[::1]:0")
+		if err != nil {
+			t.Fatalf("listen zoned https proxy: %v", err)
+		}
+		proxySrv := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.Header.Get("Proxy-Authorization") != wantProxyAuth {
+				w.Header().Set("Proxy-Authenticate", `Basic realm="zoned-proxy"`)
+				http.Error(w, "proxy auth required", http.StatusProxyAuthRequired)
+				return
+			}
+			proxyMu.Lock()
+			if r.TLS != nil {
+				proxyConnSNI = r.TLS.ServerName
+				proxyALPN = r.TLS.NegotiatedProtocol
+			}
+			proxyMu.Unlock()
+			if r.Method == http.MethodConnect {
+				proxyConnHits.Add(1)
+				dialAddr := r.Host
+				if dialAddr == dnsVirtualHostPort {
+					dialAddr = httpsTargetV4.Listener.Addr().String()
+				}
+				up, err := net.DialTimeout("tcp", dialAddr, 3*time.Second)
+				if err != nil {
+					http.Error(w, err.Error(), http.StatusBadGateway)
+					return
+				}
+				hj, ok := w.(http.Hijacker)
+				if !ok {
+					_ = up.Close()
+					http.Error(w, "hijack unsupported", http.StatusInternalServerError)
+					return
+				}
+				clientConn, rw, err := hj.Hijack()
+				if err != nil {
+					_ = up.Close()
+					return
+				}
+				_, _ = rw.WriteString("HTTP/1.1 200 Connection Established\r\n\r\n")
+				_ = rw.Flush()
+				go func() {
+					defer clientConn.Close()
+					defer up.Close()
+					var wg sync.WaitGroup
+					wg.Add(2)
+					go func() { defer wg.Done(); _, _ = io.Copy(up, rw) }()
+					go func() { defer wg.Done(); _, _ = io.Copy(clientConn, up) }()
+					wg.Wait()
+				}()
+				return
+			}
+			proxyFwdHits.Add(1)
+			outReq := r.Clone(r.Context())
+			outReq.RequestURI = ""
+			outReq.Header.Del("Proxy-Authorization")
+			resp, err := http.DefaultTransport.RoundTrip(outReq)
+			if err != nil {
+				http.Error(w, err.Error(), http.StatusBadGateway)
+				return
+			}
+			defer resp.Body.Close()
+			w.WriteHeader(resp.StatusCode)
+			_, _ = io.Copy(w, resp.Body)
+		}))
+		proxySrv.Listener = lnProxy
+		proxySrv.EnableHTTP2 = true
+		proxySrv.TLS = &tls.Config{
+			Certificates: []tls.Certificate{pkiV6.serverTLSCert},
+			NextProtos:   []string{"h2", "http/1.1"},
+			GetConfigForClient: func(chi *tls.ClientHelloInfo) (*tls.Config, error) {
+				proxyMu.Lock()
+				proxyHelloSNI = chi.ServerName
+				proxyMu.Unlock()
+				return nil, nil
+			},
+		}
+		proxySrv.StartTLS()
+		defer proxySrv.Close()
+
+		_, proxyPort, _ := net.SplitHostPort(lnProxy.Addr().String())
+		zonedProxyURL := "https://pxu:pxp@" + zonedHost + ":" + proxyPort
+
+		// Case D: Zoned HTTPS proxy -> HTTP target.
+		repD, err := NewReporter(&config.Config{
+			Addr:   httpTarget.URL + "/report",
+			User:   "h1",
+			Pass:   "p1",
+			Proxy:  zonedProxyURL,
+			CACert: pkiV6.caPath,
+		}, "1.0")
+		if err != nil {
+			t.Fatalf("NewReporter CaseD: %v", err)
+		}
+		defer repD.Close()
+		if err := repD.Report(context.Background(), sampleStatRequest("h1", "", "")); err != nil {
+			t.Fatalf("CaseD zoned HTTPS proxy -> HTTP target failed: %v", err)
+		}
+		if proxyFwdHits.Load() < 1 || httpTargetHits.Load() < 1 {
+			t.Fatalf("CaseD expected proxyFwd>=1 and httpTarget>=1, got fwd=%d target=%d", proxyFwdHits.Load(), httpTargetHits.Load())
+		}
+		proxyMu.Lock()
+		if proxyHelloSNI != "" || proxyConnSNI != "" || proxyALPN == "h2" {
+			t.Fatalf("CaseD unexpected proxy TLS state: helloSNI=%q connSNI=%q alpn=%q", proxyHelloSNI, proxyConnSNI, proxyALPN)
+		}
+		proxyMu.Unlock()
+
+		// Case E: Zoned HTTPS proxy -> HTTPS targets (DNS SAN, IPv4 SAN, IPv6 SAN) with disjoint CAs.
+		eCases := []struct {
+			name          string
+			addr          string
+			wantTargetSNI string
+		}{
+			{"DNS_SAN_target_internal", "https://" + dnsVirtualHostPort + "/report", "target.internal"},
+			{"DNS_SAN_localhost", "https://localhost:" + targetV4Port + "/report", "localhost"},
+			{"IPv4_SAN_127_0_0_1", "https://127.0.0.1:" + targetV4Port + "/report", ""},
+			{"IPv6_SAN_loopback", "https://[::1]:" + targetV6Port + "/report", ""},
+		}
+		for _, tc := range eCases {
+			t.Run(tc.name, func(t *testing.T) {
+				beforeConn := proxyConnHits.Load()
+				beforeTarget := httpsTargetHits.Load()
+				repE, err := NewReporter(&config.Config{
+					Addr:   tc.addr,
+					User:   "h1",
+					Pass:   "p1",
+					Proxy:  zonedProxyURL,
+					CACert: combinedCAPath,
+				}, "1.0")
+				if err != nil {
+					t.Fatalf("NewReporter CaseE (%s): %v", tc.name, err)
+				}
+				defer repE.Close()
+				if err := repE.Report(context.Background(), sampleStatRequest("h1", "", "")); err != nil {
+					t.Fatalf("CaseE (%s) Report failed: %v", tc.name, err)
+				}
+				if proxyConnHits.Load() <= beforeConn || httpsTargetHits.Load() <= beforeTarget {
+					t.Fatalf("CaseE (%s) expected CONNECT and target hits to increase", tc.name)
+				}
+				proxyMu.Lock()
+				pHello, pConn, pALPN := proxyHelloSNI, proxyConnSNI, proxyALPN
+				proxyMu.Unlock()
+				targetMu.Lock()
+				tHello, tConn := targetHelloSNI, targetConnSNI
+				targetMu.Unlock()
+				if pHello != "" || pConn != "" || pALPN == "h2" {
+					t.Fatalf("CaseE (%s) unexpected proxy TLS: helloSNI=%q connSNI=%q alpn=%q", tc.name, pHello, pConn, pALPN)
+				}
+				if tHello != tc.wantTargetSNI || tConn != tc.wantTargetSNI {
+					t.Fatalf("CaseE (%s) target SNI=(%q,%q), want %q", tc.name, tHello, tConn, tc.wantTargetSNI)
+				}
+			})
+		}
+
+		// Disjoint-CA negative checks on zoned HTTPS proxy.
+		for _, neg := range []struct {
+			name   string
+			caPath string
+		}{
+			{"ProxyCAOnlyRejectsTarget", pkiV6.caPath},
+			{"TargetCAOnlyRejectsProxy", pkiTarget.caPath},
+		} {
+			repNeg, err := NewReporter(&config.Config{
+				Addr:   "https://" + dnsVirtualHostPort + "/report",
+				User:   "h1",
+				Pass:   "p1",
+				Proxy:  zonedProxyURL,
+				CACert: neg.caPath,
+			}, "1.0")
+			if err != nil {
+				t.Fatalf("%s NewReporter: %v", neg.name, err)
+			}
+			if err := repNeg.Report(context.Background(), sampleStatRequest("h1", "", "")); err == nil {
+				_ = repNeg.Close()
+				t.Fatalf("%s: expected TLS failure with single disjoint CA", neg.name)
+			}
+			_ = repNeg.Close()
+		}
+	})
+
+	// Negative security tests: wrong IP SAN (::2 or 127.0.0.1) or untrusted CA MUST BE REJECTED
+	// on both direct https://[::1%25lo] and --proxy https://[::1%25lo] (proving zero TLS weakening).
+	t.Run("NegativeStrictX509Verification", func(t *testing.T) {
+		wrongV6Port, _ := startIPv6HTTPSServer(t, pkiWrongV6.serverTLSCert, nil)
+		wrongV4Port, _ := startIPv6HTTPSServer(t, pkiWrongV4.serverTLSCert, nil)
+		untrustedPort, _ := startIPv6HTTPSServer(t, pkiUntrusted.serverTLSCert, nil)
+
+		directNegs := []struct {
+			name   string
+			port   string
+			caPath string
+		}{
+			{"DirectWrongIPv6SAN_::2", wrongV6Port, pkiWrongV6.caPath},
+			{"DirectWrongIPv4SAN_127.0.0.1", wrongV4Port, pkiWrongV4.caPath},
+			{"DirectUntrustedCA", untrustedPort, pkiV6.caPath},
+		}
+		for _, tc := range directNegs {
+			t.Run(tc.name, func(t *testing.T) {
+				rep, err := NewReporter(&config.Config{
+					Addr:   "https://" + zonedHost + ":" + tc.port + "/report",
+					User:   "h1",
+					Pass:   "p1",
+					CACert: tc.caPath,
+				}, "1.0")
+				if err != nil {
+					t.Fatalf("NewReporter %s: %v", tc.name, err)
+				}
+				defer rep.Close()
+				err = rep.Report(context.Background(), sampleStatRequest("h1", "", ""))
+				if err == nil {
+					t.Fatalf("%s: expected strict x509 rejection, got nil", tc.name)
+				}
+				if !strings.Contains(err.Error(), "x509:") && !strings.Contains(err.Error(), "certificate") {
+					t.Fatalf("%s: expected x509 certificate error, got: %v", tc.name, err)
+				}
+			})
+		}
+
+		// Proxy wrong-IP-SAN (::2) MUST be rejected with proxyconnect + x509 error.
+		t.Run("ProxyWrongIPv6SAN_::2", func(t *testing.T) {
+			rep, err := NewReporter(&config.Config{
+				Addr:   "http://127.0.0.1:8080/report",
+				User:   "h1",
+				Pass:   "p1",
+				Proxy:  "https://" + zonedHost + ":" + wrongV6Port,
+				CACert: pkiWrongV6.caPath,
+			}, "1.0")
+			if err != nil {
+				t.Fatalf("NewReporter ProxyWrongIPv6SAN: %v", err)
+			}
+			defer rep.Close()
+			err = rep.Report(context.Background(), sampleStatRequest("h1", "", ""))
+			if err == nil {
+				t.Fatal("ProxyWrongIPv6SAN: expected strict x509 rejection, got nil")
+			}
+			if !strings.Contains(err.Error(), "proxyconnect") || (!strings.Contains(err.Error(), "x509:") && !strings.Contains(err.Error(), "certificate")) {
+				t.Fatalf("ProxyWrongIPv6SAN: expected proxyconnect + x509 error, got: %v", err)
+			}
+		})
+	})
+
+	// Dialer unit edge cases: explicit zoned ServerName on caller tlsCfg, nil tlsCfg on H1-only proxy,
+	// and malformed host:port fail-fast.
+	t.Run("NormalizedTLSDialerEdgeCases", func(t *testing.T) {
+		port, state := startIPv6HTTPSServer(t, pkiV6.serverTLSCert, nil)
+		explicitTLS, err := BuildTLSConfig(pkiV6.caPath, false, false, "", "")
+		if err != nil {
+			t.Fatalf("BuildTLSConfig: %v", err)
+		}
+		explicitTLS.ServerName = "::1%" + zone
+		hc, err := BuildHTTPClient("", "", explicitTLS, 3*time.Second)
+		if err != nil {
+			t.Fatalf("BuildHTTPClient explicit zoned ServerName: %v", err)
+		}
+		defer hc.CloseIdleConnections()
+		resp, err := hc.Post("https://"+zonedHost+":"+port+"/report", "application/octet-stream", bytes.NewReader(proto.EncodeStatRequest(sampleStatRequest("h1", "", ""))))
+		if err != nil {
+			t.Fatalf("POST with explicit zoned ServerName failed: %v", err)
+		}
+		_, _ = io.Copy(io.Discard, resp.Body)
+		_ = resp.Body.Close()
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("status=%d, want 200", resp.StatusCode)
+		}
+		helloSNI, connSNI, _, _, _ := state()
+		if helloSNI != "" || connSNI != "" {
+			t.Fatalf("explicit zoned ServerName emitted SNI: hello=%q conn=%q", helloSNI, connSNI)
+		}
+
+		// Malformed address without port must fail fast before TCP dial.
+		tr := hc.Transport.(*http.Transport)
+		if _, err := tr.DialTLSContext(context.Background(), "tcp", "missing-port"); err == nil {
+			t.Fatal("expected SplitHostPort error on missing-port")
+		}
+
+		// Nil tlsCfg on H1-only https:// proxy keeps tr.TLSClientConfig == nil and exercises nil-cfg branch.
+		hcNil, err := BuildHTTPClient("https://"+zonedHost+":"+port, "", nil, 2*time.Second)
+		if err != nil {
+			t.Fatalf("BuildHTTPClient nil tlsCfg: %v", err)
+		}
+		defer hcNil.CloseIdleConnections()
+		trNil := hcNil.Transport.(*http.Transport)
+		if trNil.TLSClientConfig != nil {
+			t.Fatal("expected nil TLSClientConfig")
+		}
+		// Handshake against self-signed CA with nil tlsCfg fails strictly with x509 unknown authority (no panic).
+		if _, err := trNil.DialTLSContext(context.Background(), "tcp", "[::1%"+zone+"]:"+port); err == nil {
+			t.Fatal("expected x509 error with nil tlsCfg against private CA")
+		}
+	})
 }

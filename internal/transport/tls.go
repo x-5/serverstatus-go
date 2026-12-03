@@ -26,14 +26,7 @@ func BuildTLSConfig(caCertPath string, insecure bool, mtls bool, tlsDir string, 
 		InsecureSkipVerify: insecure,
 	}
 
-	if sn := strings.TrimSpace(serverName); sn != "" {
-		if strings.HasPrefix(sn, "[") && strings.HasSuffix(sn, "]") && len(sn) >= 2 {
-			sn = sn[1 : len(sn)-1]
-		}
-		if addr, err := netip.ParseAddr(sn); err == nil {
-			// Strip any IPv6 %zone so x509.Certificate.VerifyHostname matches IP SANs cleanly.
-			sn = addr.WithZone("").String()
-		}
+	if sn := normalizeTLSServerName(serverName); sn != "" {
 		cfg.ServerName = sn
 	}
 
@@ -97,6 +90,24 @@ func BuildTLSConfig(caCertPath string, insecure bool, mtls bool, tlsDir string, 
 	}
 
 	return cfg, nil
+}
+
+// normalizeTLSServerName strips surrounding IPv6 brackets and any RFC 6874 IPv6 %zone
+// identifier so crypto/x509 matches IP SANs cleanly and crypto/tls never emits an IP
+// literal in the RFC 6066 SNI extension.
+func normalizeTLSServerName(serverName string) string {
+	sn := strings.TrimSpace(serverName)
+	if sn == "" {
+		return ""
+	}
+	if strings.HasPrefix(sn, "[") && strings.HasSuffix(sn, "]") && len(sn) >= 2 {
+		sn = sn[1 : len(sn)-1]
+	}
+	if addr, err := netip.ParseAddr(sn); err == nil {
+		// Strip any IPv6 %zone so x509.Certificate.VerifyHostname matches IP SANs cleanly.
+		return addr.WithZone("").String()
+	}
+	return sn
 }
 
 func appendCAFile(pool *x509.CertPool, path string) error {
